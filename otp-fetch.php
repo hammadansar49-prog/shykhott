@@ -115,9 +115,9 @@ function fetchNetflixOtp($email, $appPassword) {
         exit;
     }
 
-    // Wide window: the latest code stays valid until Netflix sends a newer one,
-    // so re-checks after 10 minutes still return the current code.
-    $windowSeconds = 86400; // 1 day
+    // Only the last 10 minutes: never return an old code or reset link.
+    $windowSeconds = 600; // 10 minutes
+    // IMAP SINCE is day-granular, so search today and enforce 10 min per message.
     $sinceText = date('d-M-Y', time() - $windowSeconds);
     $ids = @imap_search($imap, 'FROM "info@account.netflix.com" SINCE "' . $sinceText . '"', SE_UID);
     if (!$ids) {
@@ -132,7 +132,8 @@ function fetchNetflixOtp($email, $appPassword) {
         $msgNo = imap_msgno($imap, $uid);
         $header = imap_headerinfo($imap, $msgNo);
         $time = isset($header->udate) ? (int)$header->udate : 0;
-        if ($time && $time < time() - $windowSeconds) continue;
+        // Strictly skip anything without a timestamp or older than 10 minutes.
+        if (!$time || $time < time() - $windowSeconds) continue;
 
         $from = strtolower($header->from[0]->mailbox . '@' . $header->from[0]->host);
         if ($from !== 'info@account.netflix.com') continue;
