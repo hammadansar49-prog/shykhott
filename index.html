@@ -758,7 +758,30 @@
           font-weight: 500;
           color: #A3A3A3;
       }
-      .otp-modal-panel.has-result .otp-modal-desc { display: none; }
+      .otp-modal-panel.has-result .otp-modal-title,
+      .otp-modal-panel.has-result .otp-modal-desc,
+      .otp-modal-panel.has-result #otpPortalForm { display: none; }
+      .otp-modal-panel.has-result .otp-modal-status { margin-top: 6px; }
+      .otp-result-email { margin: -4px 0 12px; font-size: 13px; color: #A3A3A3; }
+      .otp-result-email strong { color: #FFFFFF; font-weight: 700; }
+      .otp-back-btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          width: 100%;
+          min-height: 44px;
+          margin-top: 8px;
+          border: 0;
+          border-radius: 8px;
+          background: transparent;
+          color: #B3B3B3;
+          font-size: 14px;
+          font-weight: 700;
+          transition: background 0.2s ease, color 0.2s ease;
+      }
+      .otp-back-btn:hover { background: #1F1F1F; color: #FFFFFF; }
+      .otp-back-btn:focus { outline: 2px solid rgba(229, 9, 20, 0.65); outline-offset: 2px; }
       .otp-modal-label {
           font-size: 11px;
           font-weight: 800;
@@ -2920,6 +2943,20 @@
         const statusBox = document.getElementById('otpPortalStatus');
         const otpPanel = modal?.querySelector('.otp-modal-panel');
         const setOtpResult = (on) => otpPanel?.classList.toggle('has-result', on);
+        const OTP_BACK_BTN = '<button type="button" class="otp-back-btn" id="otpBackBtn"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>Use another email</button>';
+
+        // Result screen: wire "Use another email" back to the form, and focus the main action.
+        function showOtpResultScreen(focusId) {
+          setOtpResult(true);
+          document.getElementById('otpBackBtn')?.addEventListener('click', () => {
+            stopOtpCountdown();
+            statusBox.innerHTML = '';
+            setOtpResult(false);
+            emailInput?.focus();
+            emailInput?.select();
+          });
+          document.getElementById(focusId)?.focus();
+        }
 
         function escapeOtpText(value) {
           return String(value).replace(/[&<>"']/g, (char) => ({
@@ -3000,27 +3037,30 @@
               statusBox.innerHTML = '<span class="otp-modal-error">Netflix email has Get Code button, but no code yet. Request code from Netflix, then try again.</span>';
             } else if (data.status === 'reset_link' && data.resetLink) {
               if (otpDismissTimer) clearTimeout(otpDismissTimer);
-              setOtpResult(true);
               statusBox.innerHTML = `<div class="otp-result-label">Reset requested</div>
                 <div class="otp-reset-card">
                   <div class="otp-reset-icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF5A62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><path d="M12 15v2"></path></svg></div>
                   <p class="otp-reset-title">Reset your password</p>
                   <p class="otp-reset-text">A Netflix password reset was requested for <strong>${escapeOtpText(email)}</strong>. The button opens the reset page directly.</p>
                 </div>
-                <a href="${escapeOtpText(data.resetLink)}" target="_blank" rel="noopener" class="otp-reset-btn">Reset password<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-                <div class="otp-timer" id="otpTimerLine"></div>`;
+                <a href="${escapeOtpText(data.resetLink)}" target="_blank" rel="noopener" class="otp-reset-btn" id="otpResetBtn">Reset password<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                <div class="otp-timer" id="otpTimerLine"></div>
+                ${OTP_BACK_BTN}`;
               startOtpCountdown(data.receivedAt, document.getElementById('otpTimerLine'));
+              showOtpResultScreen('otpResetBtn');
             } else if (data.status === 'success' && data.otp) {
               if (otpDismissTimer) clearTimeout(otpDismissTimer);
-              setOtpResult(true);
               const otpText = String(data.otp);
               const digitBoxes = otpText.split('').map((d) => `<div class="otp-code-box" aria-hidden="true">${escapeOtpText(d)}</div>`).join('');
               const codeTypeLabel = OTP_CODE_TYPES[data.codeType] || 'Netflix code';
               statusBox.innerHTML = `<div class="otp-result-label otp-code-type">${escapeOtpText(codeTypeLabel)}</div>
+                <p class="otp-result-email">For <strong>${escapeOtpText(email)}</strong></p>
                 <div class="otp-code-boxes" role="img" aria-label="Netflix code ${escapeOtpText(otpText)}" style="--otp-digits: ${otpText.length}">${digitBoxes}</div>
                 <div class="otp-timer" id="otpTimerLine"></div>
-                <button type="button" class="otp-copy-btn" id="otpCopyBtn"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span>Copy code</span></button>`;
+                <button type="button" class="otp-copy-btn" id="otpCopyBtn"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span>Copy code</span></button>
+                ${OTP_BACK_BTN}`;
               startOtpCountdown(data.receivedAt, document.getElementById('otpTimerLine'));
+              showOtpResultScreen('otpCopyBtn');
               const copyBtn = document.getElementById('otpCopyBtn');
               copyBtn?.addEventListener('click', async () => {
                 const label = copyBtn.querySelector('span');
