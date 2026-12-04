@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHYKHOTT Admin Panel</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <script src="./frontend/firebase-config.js?v=admin-password-2"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#050505;--panel:#101010;--line:#262626;--gold:#FFD700;--gold-dark:#B8860B;--text:#fff;--muted:#9CA3AF;--danger:#7f1d1d}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 14% 8%,rgba(255,215,0,.12),transparent 24%),radial-gradient(circle at 92% 12%,rgba(229,9,20,.12),transparent 24%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+    main{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:38px 0}
+    header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}
+    h1{margin:0;font-size:34px;line-height:1.05;letter-spacing:-.02em}.gold{background:linear-gradient(135deg,var(--gold-dark),var(--gold),#fff1a8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.6}.panel{background:rgba(16,16,16,.94);border:1px solid rgba(255,215,0,.18);border-radius:18px;padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+    .login{width:min(440px,calc(100% - 32px));margin:12vh auto 0}.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}.brand img{width:48px;height:48px;border-radius:16px;object-fit:contain}
+    form{display:grid;gap:12px}label{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
+    input,select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:#0a0a0a;color:#fff;font-size:15px;font-weight:700;padding:0 14px}
+    button{border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),#fff1a8);color:#050505;font-weight:900;font-size:12px;letter-spacing:.14em;text-transform:uppercase;min-height:46px;padding:0 16px;cursor:pointer}
+    button.secondary{background:#1a1a1a;color:var(--gold);border:1px solid rgba(255,215,0,.28)}button.danger{background:var(--danger);color:#fff;border:1px solid rgba(255,255,255,.12)}button:disabled{opacity:.7;cursor:not-allowed}
+    input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offset:3px}.grid{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:22px}
+    table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:14px 10px;text-align:left;vertical-align:middle}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em}td{font-size:14px}.status{min-height:24px;margin-top:14px;color:var(--muted);font-size:13px;font-weight:700}
+    .hide{display:none}.email{font-weight:900}.password{font-family:ui-monospace,Consolas,monospace;color:#d8d8d8}.empty{text-align:center;color:var(--muted);padding:28px}.top-actions{display:flex;gap:10px;align-items:center}
+    .modal-backdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(10px)}
+    .modal-backdrop.flex{display:flex}.modal-panel{position:relative;width:min(720px,100%);max-height:calc(100vh - 36px);overflow:auto}.modal-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:14px;background:#1a1a1a;color:#fff;border:1px solid rgba(255,255,255,.16);font-size:24px;line-height:1;z-index:2}
+    @media(max-width:780px){
+      html,body{width:100%;max-width:100%;overflow-x:hidden}
+      main{width:100vw;max-width:100vw;margin:0;padding:22px 12px 92px;overflow:hidden}
+      header{display:block;margin-bottom:16px}
+      h1{font-size:28px;line-height:1.08;word-break:normal;overflow-wrap:normal}
+      p{max-width:100%;font-size:13px;line-height:1.55;overflow-wrap:break-word}
+      .top-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+      .top-actions a,.top-actions button{width:100%}
+      .panel{max-width:100%;border-radius:16px;padding:16px;width:100%;overflow:hidden}
+      .grid{grid-template-columns:1fr;gap:14px;margin-bottom:18px}
+      form{max-width:100%}
+      input,select{min-height:48px;font-size:14px;border-radius:13px}
+      button{min-height:46px;border-radius:13px;font-size:11px;letter-spacing:.12em}
+      table,thead,tbody,tr,td{display:block;width:100%}
+      thead{display:none}
+      tr{border-bottom:1px solid var(--line);padding:14px 0}
+      td{border:0;padding:6px 0;font-size:13px;overflow-wrap:anywhere;word-break:break-word}
+      td.email{font-size:13px;line-height:1.35}
+      td.password{font-size:13px}
+      td:nth-child(1)::before{content:"Email";display:block;margin-bottom:6px;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+      td:nth-child(2)::before{content:"App password";display:block;margin-bottom:6px;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+      td:nth-child(3)::before{content:"Added";display:block;margin-bottom:6px;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+      td:nth-child(4) button{width:100%;margin-top:8px}
+      #generated-link-wrap > div{grid-template-columns:1fr!important}
+      .modal-backdrop{align-items:flex-start;padding:12px;overflow-y:auto}
+      .modal-panel{margin:10px auto;max-height:none}
+    }
+    @media(max-width:420px){
+      main{padding-left:12px;padding-right:12px}
+      h1{font-size:24px}
+      .panel{padding:14px}
+      .top-actions{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <section id="login" class="login panel">
+    <div class="brand">
+      <img src="./logo-96.png" alt="SHYKHOTT" width="48" height="48" decoding="async">
+      <div>
+        <h1><span class="gold">Admin Panel</span></h1>
+        <p>Manage SHYKHOTT tools and Netflix code access.</p>
+      </div>
+    </div>
+    <form id="login-form">
+      <label for="admin-password">Admin password</label>
+      <input id="admin-password" type="password" autocomplete="current-password" required>
+      <button type="submit">Unlock panel</button>
+    </form>
+    <div id="login-status" class="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <main id="app" class="hide">
+    <header>
+      <div>
+        <h1><span class="gold">SHYKHOTT</span> Admin Panel</h1>
+        <p>Add Gmail, Outlook, or Hotmail accounts you want users to fetch Netflix OTP from.</p>
+      </div>
+      <div class="top-actions">
+        <a href="./index.html"><button class="secondary" type="button">Website</button></a>
+        <button id="open-code-modal" class="secondary" type="button">Generate customer OTP</button>
+        <button id="logout" class="secondary" type="button">Log out</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <form id="account-form" class="grid">
+        <div>
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="off" placeholder="user@gmail.com" required>
+        </div>
+        <div>
+          <label for="app-password">App password</label>
+          <input id="app-password" type="text" autocomplete="off" placeholder="App password" required>
+        </div>
+        <button id="add-account" type="submit">Add account</button>
+      </form>
+      <div style="overflow:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>App password</th>
+              <th>Added</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="accounts-body">
+            <tr><td class="empty" colspan="4">Loading accounts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="app-status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <div id="code-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="code-modal-title">
+    <section class="panel modal-panel">
+      <button id="close-code-modal" class="modal-close" type="button" aria-label="Close customer OTP modal">&times;</button>
+      <h2 id="code-modal-title" style="margin:0 48px 8px 0;font-size:24px">Customer OTP Code</h2>
+      <p style="margin-bottom:18px">Select email, choose validity, generate numeric code, give customer this code.</p>
+      <form id="link-form" class="grid">
+        <div>
+          <label for="account-search">Search email</label>
+          <input id="account-search" type="search" autocomplete="off" placeholder="Search account email">
+        </div>
+        <div>
+          <label for="link-email">Select email</label>
+          <select id="link-email" required style="width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:#0a0a0a;color:#fff;font-size:15px;font-weight:700;padding:0 14px"></select>
+        </div>
+        <div>
+          <label for="link-days">Customer code valid for</label>
+          <select id="link-days" required style="width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:#0a0a0a;color:#fff;font-size:15px;font-weight:700;padding:0 14px">
+            <option value="1">1 day</option>
+            <option value="3">3 days</option>
+            <option value="7">7 days</option>
+            <option value="20">20 days</option>
+            <option value="30">30 days</option>
+          </select>
+        </div>
+        <button id="generate-link" type="submit">Generate code</button>
+      </form>
+      <div id="generated-link-wrap" class="hide" style="margin-top:18px">
+        <label for="generated-link">Generated customer code</label>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:8px">
+          <input id="generated-link" type="text" readonly>
+          <button id="copy-link" class="secondary" type="button">Copy code</button>
+        </div>
+      </div>
+      <div id="link-status" class="status" role="status" aria-live="polite"></div>
+    </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, orderBy, query, serverTimestamp, Timestamp, getDocs } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = window.OTP_FIREBASE_CONFIG;
+    const adminPassword = "shykh@hakahaksdhasjkah0546132113134sdasaass@@@";
+    const firebaseApp = initializeApp(firebaseConfig);
+    const db = getFirestore(firebaseApp);
+
+    const login = document.getElementById("login");
+    const appShell = document.getElementById("app");
+    const loginForm = document.getElementById("login-form");
+    const loginStatus = document.getElementById("login-status");
+    const accountForm = document.getElementById("account-form");
+    const accountsBody = document.getElementById("accounts-body");
+    const appStatus = document.getElementById("app-status");
+    const linkForm = document.getElementById("link-form");
+    const accountSearch = document.getElementById("account-search");
+    const linkEmail = document.getElementById("link-email");
+    const linkDays = document.getElementById("link-days");
+    const generatedLinkWrap = document.getElementById("generated-link-wrap");
+    const generatedLink = document.getElementById("generated-link");
+    const linkStatus = document.getElementById("link-status");
+    const copyLink = document.getElementById("copy-link");
+    const codeModal = document.getElementById("code-modal");
+    const openCodeModal = document.getElementById("open-code-modal");
+    const closeCodeModal = document.getElementById("close-code-modal");
+    let accounts = [];
+    let unsubscribe = null;
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (document.getElementById("admin-password").value !== adminPassword) {
+        loginStatus.textContent = "Incorrect password";
+        return;
+      }
+      sessionStorage.setItem("otpAdminUnlocked", "1");
+      showApp();
+    });
+
+    document.getElementById("logout").addEventListener("click", () => {
+      sessionStorage.removeItem("otpAdminUnlocked");
+      if (unsubscribe) unsubscribe();
+      appShell.classList.add("hide");
+      login.classList.remove("hide");
+    });
+
+    openCodeModal.addEventListener("click", () => {
+      renderAccountOptions();
+      codeModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => accountSearch.focus(), 50);
+    });
+
+    closeCodeModal.addEventListener("click", closeCustomerCodeModal);
+    codeModal.addEventListener("click", (event) => {
+      if (event.target === codeModal) closeCustomerCodeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && codeModal.classList.contains("flex")) closeCustomerCodeModal();
+    });
+
+    accountForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = document.getElementById("add-account");
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const appPassword = document.getElementById("app-password").value.trim().replace(/\s+/g, "");
+      button.disabled = true;
+      appStatus.textContent = "Adding account...";
+      try {
+        await addDoc(collection(db, "accounts"), { email, appPassword, addedAt: serverTimestamp() });
+        accountForm.reset();
+        appStatus.textContent = "Account added";
+      } catch (error) {
+        appStatus.textContent = `Failed to add account: ${error.message}`;
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    accountSearch.addEventListener("input", () => renderAccountOptions());
+
+    linkForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = linkEmail.value;
+      const days = Number(linkDays.value);
+      if (!email || !days) {
+        linkStatus.textContent = "Select email and validity";
+        return;
+      }
+
+      document.getElementById("generate-link").disabled = true;
+      linkStatus.textContent = "Generating customer code...";
+      try {
+        const token = createToken();
+        const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+        await addDoc(collection(db, "otpLinks"), {
+          token,
+          email,
+          days,
+          usedCount: 0,
+          lastCode: "",
+          createdAt: serverTimestamp(),
+          expiresAt: Timestamp.fromDate(expiresAt)
+        });
+        generatedLink.value = token;
+        generatedLinkWrap.classList.remove("hide");
+        linkStatus.textContent = `Code generated. Valid ${days} day(s).`;
+      } catch (error) {
+        linkStatus.textContent = `Failed to generate code: ${error.message}`;
+      } finally {
+        document.getElementById("generate-link").disabled = false;
+      }
+    });
+
+    copyLink.addEventListener("click", async () => {
+      generatedLink.select();
+      try {
+        await navigator.clipboard.writeText(generatedLink.value);
+        linkStatus.textContent = "Code copied";
+      } catch {
+        document.execCommand("copy");
+        linkStatus.textContent = "Code copied";
+      }
+    });
+
+    function showApp() {
+      login.classList.add("hide");
+      appShell.classList.remove("hide");
+      subscribeAccounts();
+      cleanupExpiredCodes();
+    }
+
+    function subscribeAccounts() {
+      if (unsubscribe) unsubscribe();
+      unsubscribe = onSnapshot(query(collection(db, "accounts"), orderBy("addedAt", "desc")), (snapshot) => {
+        if (snapshot.empty) {
+          accountsBody.innerHTML = '<tr><td class="empty" colspan="4">No accounts registered yet.</td></tr>';
+          return;
+        }
+        accountsBody.innerHTML = "";
+        accounts = [];
+        snapshot.forEach((accountDoc) => {
+          const account = accountDoc.data();
+          if (account.email) accounts.push(account.email);
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td class="email">${escapeHtml(account.email || "")}</td>
+            <td class="password">${maskPassword(account.appPassword || "")}</td>
+            <td>${formatDate(account.addedAt)}</td>
+            <td><button class="danger" type="button">Delete</button></td>
+          `;
+          row.querySelector("button").addEventListener("click", () => deleteAccount(accountDoc.id, account.email));
+          accountsBody.appendChild(row);
+        });
+        renderAccountOptions();
+      }, (error) => {
+        accountsBody.innerHTML = '<tr><td class="empty" colspan="4">Unable to load accounts.</td></tr>';
+        appStatus.textContent = error.message;
+      });
+    }
+
+    function renderAccountOptions() {
+      const search = accountSearch.value.trim().toLowerCase();
+      const filtered = accounts.filter((email) => email.toLowerCase().includes(search));
+      linkEmail.innerHTML = filtered.length
+        ? filtered.map((email) => `<option value="${escapeHtml(email)}">${escapeHtml(email)}</option>`).join("")
+        : '<option value="">No matching email</option>';
+    }
+
+    function closeCustomerCodeModal() {
+      codeModal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function createToken() {
+      const bytes = new Uint8Array(2);
+      crypto.getRandomValues(bytes);
+      const number = ((bytes[0] << 8) + bytes[1]) % 10000;
+      return String(number).padStart(4, "0");
+    }
+
+    async function cleanupExpiredCodes() {
+      try {
+        const snapshot = await getDocs(collection(db, "otpLinks"));
+        const now = Date.now();
+        snapshot.forEach((linkDoc) => {
+          const data = linkDoc.data();
+          if (data.expiresAt && data.expiresAt.toDate && data.expiresAt.toDate().getTime() <= now) {
+            deleteDoc(doc(db, "otpLinks", linkDoc.id));
+          }
+        });
+      } catch {
+        linkStatus.textContent = "Expired code cleanup skipped";
+      }
+    }
+
+    async function deleteAccount(id, email) {
+      if (!confirm(`Delete ${email}?`)) return;
+      appStatus.textContent = "Deleting account...";
+      try {
+        await deleteDoc(doc(db, "accounts", id));
+        appStatus.textContent = "Account deleted";
+      } catch (error) {
+        appStatus.textContent = `Failed to delete account: ${error.message}`;
+      }
+    }
+
+    function maskPassword(value) {
+      const clean = String(value).replace(/\s+/g, "");
+      if (!clean) return "";
+      return `${escapeHtml(clean.slice(0, 4))}********${escapeHtml(clean.slice(-4))}`;
+    }
+
+    function formatDate(timestamp) {
+      if (!timestamp || !timestamp.toDate) return "Pending";
+      return timestamp.toDate().toLocaleString();
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char]));
+    }
+
+    if (sessionStorage.getItem("otpAdminUnlocked") === "1") showApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#111"/>
+  <circle cx="256" cy="210" r="118" fill="#f97316" opacity=".14"/>
+  <path d="M188 254c0-61 32-111 68-111s68 50 68 111c0 52-28 92-68 92s-68-40-68-92z" fill="#f97316"/>
+  <circle cx="228" cy="239" r="16" fill="#111"/>
+  <circle cx="284" cy="239" r="16" fill="#111"/>
+  <text x="256" y="420" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="900" fill="#fff">ULLU</text>
+</svg>

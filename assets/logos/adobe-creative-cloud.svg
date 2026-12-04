@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#e1251b"/>
+  <path d="M191 330c0-44 33-77 75-77 21 0 40 7 54 19-7-55-43-96-98-96-63 0-114 51-114 114s51 114 114 114c29 0 55-11 75-30-36 1-63-17-76-44-9 1-18 0-30 0z" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 330c44 0 77-33 77-75 0-63-51-114-114-114-29 0-55 11-75 30 36-1 63 17 76 44 9-1 18 0 30 0 44 0 77 33 77 75 0 21-7 40-19 54 55-7 96-43 96-98 0-63-51-114-114-114" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+  <text x="256" y="446" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="800" fill="#fff">Adobe CC</text>
+</svg>

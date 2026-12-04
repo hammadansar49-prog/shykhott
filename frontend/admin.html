@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OTP Admin</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../favicon.png">
+  <script src="./firebase-config.js?v=admin-password-2"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#0a0a0a;--panel:#121212;--line:#2b2b2b;--text:#fff;--muted:#b8b8b8;--red:#e50914}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+    main{width:min(1100px,calc(100% - 32px));margin:0 auto;padding:40px 0}
+    header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px}
+    h1{margin:0;font-size:32px;line-height:1.1;letter-spacing:0}p{margin:8px 0 0;color:var(--muted)}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+    .login{width:min(420px,calc(100% - 32px));margin:12vh auto 0}
+    form{display:grid;gap:12px}label{font-size:13px;font-weight:800;color:#eee}
+    input,select{width:100%;border:1px solid var(--line);border-radius:8px;background:#0f0f0f;color:#fff;font-size:16px;padding:13px 14px}
+    button{border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:900;font-size:15px;min-height:44px;padding:10px 15px;cursor:pointer}
+    button.secondary{background:#242424}button.danger{background:#4b1115}button:disabled{opacity:.7;cursor:not-allowed}
+    input:focus,select:focus,button:focus{outline:2px solid var(--red);outline-offset:2px}
+    .grid{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:20px}
+    table{width:100%;border-collapse:collapse;overflow:hidden}th,td{border-bottom:1px solid var(--line);padding:14px 10px;text-align:left;vertical-align:middle}
+    th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}td{font-size:14px}.status{min-height:24px;margin-top:14px;color:var(--muted)}
+    .hide{display:none}.email{font-weight:800}.password{font-family:ui-monospace,Consolas,monospace;color:#d8d8d8}.empty{text-align:center;color:var(--muted);padding:26px}
+    @media(max-width:760px){header{display:block}.grid{grid-template-columns:1fr}table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:12px 0}td{border:0;padding:7px 0}}
+  </style>
+</head>
+<body>
+  <section id="login" class="login panel">
+    <h1>Admin access</h1>
+    <p>Enter the portal password to manage OTP accounts.</p>
+    <form id="login-form">
+      <label for="admin-password">Password</label>
+      <input id="admin-password" type="password" autocomplete="current-password" required>
+      <button type="submit">Unlock</button>
+    </form>
+    <div id="login-status" class="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <main id="app" class="hide">
+    <header>
+      <div>
+        <h1>OTP accounts</h1>
+        <p>Manage Gmail, Outlook, and Hotmail inboxes used for Netflix OTP lookup.</p>
+      </div>
+      <button id="logout" class="secondary" type="button">Log out</button>
+    </header>
+
+    <section class="panel">
+      <form id="account-form" class="grid">
+        <div>
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="off" placeholder="user@gmail.com" required>
+        </div>
+        <div>
+          <label for="app-password">App password</label>
+          <input id="app-password" type="text" autocomplete="off" placeholder="App password" required>
+        </div>
+        <button id="add-account" type="submit">Add account</button>
+      </form>
+      <div style="overflow:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>App password</th>
+              <th>Added</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="accounts-body">
+            <tr><td class="empty" colspan="4">Loading accounts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="app-status" class="status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      orderBy,
+      query,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = window.OTP_FIREBASE_CONFIG;
+    const adminPassword = "shykh@hakahaksdhasjkah0546132113134sdasaass@@@";
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const login = document.getElementById("login");
+    const appShell = document.getElementById("app");
+    const loginForm = document.getElementById("login-form");
+    const loginStatus = document.getElementById("login-status");
+    const accountForm = document.getElementById("account-form");
+    const accountsBody = document.getElementById("accounts-body");
+    const appStatus = document.getElementById("app-status");
+
+    let unsubscribe = null;
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (document.getElementById("admin-password").value !== adminPassword) {
+        loginStatus.textContent = "Incorrect password";
+        return;
+      }
+      sessionStorage.setItem("otpAdminUnlocked", "1");
+      showApp();
+    });
+
+    document.getElementById("logout").addEventListener("click", () => {
+      sessionStorage.removeItem("otpAdminUnlocked");
+      if (unsubscribe) unsubscribe();
+      appShell.classList.add("hide");
+      login.classList.remove("hide");
+    });
+
+    accountForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = document.getElementById("add-account");
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const appPassword = document.getElementById("app-password").value.trim().replace(/\s+/g, "");
+
+      button.disabled = true;
+      appStatus.textContent = "Adding account...";
+      try {
+        await addDoc(collection(db, "accounts"), {
+          email,
+          appPassword,
+          addedAt: serverTimestamp()
+        });
+        accountForm.reset();
+        appStatus.textContent = "Account added";
+      } catch (error) {
+        appStatus.textContent = `Failed to add account: ${error.message}`;
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    function showApp() {
+      login.classList.add("hide");
+      appShell.classList.remove("hide");
+      subscribeAccounts();
+    }
+
+    function subscribeAccounts() {
+      if (unsubscribe) unsubscribe();
+      unsubscribe = onSnapshot(
+        query(collection(db, "accounts"), orderBy("addedAt", "desc")),
+        (snapshot) => {
+          if (snapshot.empty) {
+            accountsBody.innerHTML = '<tr><td class="empty" colspan="4">No accounts registered yet.</td></tr>';
+            return;
+          }
+
+          accountsBody.innerHTML = "";
+          snapshot.forEach((accountDoc) => {
+            const account = accountDoc.data();
+            const row = document.createElement("tr");
+            row.innerHTML = `
+              <td class="email">${escapeHtml(account.email || "")}</td>
+              <td class="password">${maskPassword(account.appPassword || "")}</td>
+              <td>${formatDate(account.addedAt)}</td>
+              <td><button class="danger" type="button">Delete</button></td>
+            `;
+            row.querySelector("button").addEventListener("click", () => deleteAccount(accountDoc.id, account.email));
+            accountsBody.appendChild(row);
+          });
+        },
+        (error) => {
+          accountsBody.innerHTML = '<tr><td class="empty" colspan="4">Unable to load accounts.</td></tr>';
+          appStatus.textContent = error.message;
+        }
+      );
+    }
+
+    async function deleteAccount(id, email) {
+      if (!confirm(`Delete ${email}?`)) return;
+      appStatus.textContent = "Deleting account...";
+      try {
+        await deleteDoc(doc(db, "accounts", id));
+        appStatus.textContent = "Account deleted";
+      } catch (error) {
+        appStatus.textContent = `Failed to delete account: ${error.message}`;
+      }
+    }
+
+    function maskPassword(value) {
+      const clean = String(value).replace(/\s+/g, "");
+      if (!clean) return "";
+      return `${escapeHtml(clean.slice(0, 4))}********${escapeHtml(clean.slice(-4))}`;
+    }
+
+    function formatDate(timestamp) {
+      if (!timestamp || !timestamp.toDate) return "Pending";
+      return timestamp.toDate().toLocaleString();
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    if (sessionStorage.getItem("otpAdminUnlocked") === "1") showApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  
+  <!-- Main Home Page -->
+  <url>
+    <loc>https://shykhott.com/</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>1.00</priority>
+  </url>
+
+  <!-- OTT/Movies Category -->
+  <url>
+    <loc>https://shykhott.com/#movies</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- AI Tools Category -->
+  <url>
+    <loc>https://shykhott.com/#ai</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Music Category -->
+  <url>
+    <loc>https://shykhott.com/#music</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Main Products -->
+  <url>
+    <loc>https://shykhott.com/netflix-premium</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>0.90</priority>
+  </url>
+
+  <url>
+    <loc>https://shykhott.com/chatgpt-plus</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>0.90</priority>
+  </url>
+
+  <url>
+    <loc>https://shykhott.com/capcut-pro</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
+    <loc>https://shykhott.com/spotify-premium</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
+    <loc>https://shykhott.com/hbo-max</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
+    <loc>https://shykhott.com/canva-pro</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
+    <loc>https://shykhott.com/adobe-cc</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
+    <loc>https://shykhott.com/google-gemini-pro</loc>
+    <lastmod>2026-05-03</lastmod>
+    <priority>0.70</priority>
+  </url>
+
+</urlset>

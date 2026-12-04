@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0f171e"/>
+  <text x="256" y="224" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" fill="#fff">prime</text>
+  <text x="256" y="302" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" fill="#46b8ff">video</text>
+  <path d="M152 344c63 38 145 41 225 8 11-5 22 10 11 18-79 57-183 64-250 18-12-8 1-26 14-18z" fill="#46b8ff"/>
+  <path d="M338 333l39 9-24 30" fill="none" stroke="#46b8ff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

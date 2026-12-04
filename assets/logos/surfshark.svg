@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#17b8a6"/>
+  <path d="M256 122c69 0 126 48 126 107 0 85-61 151-126 188-65-37-126-103-126-188 0-59 57-107 126-107z" fill="#fff"/>
+  <path d="M210 229c26-18 74-18 100 0-12 25-31 39-50 39s-38-14-50-39z" fill="#17b8a6"/>
+  <text x="256" y="424" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="800" fill="#fff">Surfshark</text>
+</svg>

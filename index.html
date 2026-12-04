@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>SHYKHOTT | Luxury Digital Store, OTT Deals & VPN Subscriptions</title>
+
+    <!-- Browser Tab Icon (Favicon) -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Meta & SEO -->
+    <meta
+      name="description"
+      content="SHYKHOTT offers premium digital subscriptions, OTT deals, IPTV, AI tools, design tools, music plans, and affordable VPN subscriptions including Nord VPN, Surfshark VPN, Express VPN, and Proton VPN with instant WhatsApp setup."
+    />
+    <meta
+      name="keywords"
+      content="SHYKHOTT, premium digital store, OTT deals, digital subscriptions, Netflix Premium, Spotify Premium, YouTube Premium, Disney Plus, Prime Video, HBO Max, ChatGPT Plus, Canva Pro, CapCut Pro, Adobe CC, Midjourney, Google AI Pro, IPTV Premium, VPN deals, VPN subscription deals, cheap VPN deals, premium VPN subscription, Nord VPN deals, Cheap Nord VPN, NordVPN subscription, Surfshark VPN deals, Cheap Surfshark VPN, Express VPN deals, Cheap Express VPN, Proton VPN deals, Cheap Proton VPN, VPN for streaming, VPN for Netflix, secure VPN subscription, VPN privacy protection, fast VPN access, private VPN account, online VPN deals, trusted VPN store"
+    />
+
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="SHYKHOTT" />
+    <link rel="canonical" href="https://shykhott.com/" />
+    <meta property="og:title" content="SHYKHOTT | Premium OTT Deals, Digital Subscriptions & VPN Store" />
+    <meta property="og:description" content="Buy affordable OTT subscriptions, VPN accounts, IPTV, AI tools, music premium plans and design tools with instant WhatsApp setup from SHYKHOTT." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://shykhott.com/" />
+    <meta property="og:image" content="favicon.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SHYKHOTT Premium Digital Store" />
+    <meta name="twitter:description" content="OTT deals, VPN subscriptions, IPTV, AI tools, music and design premium accounts with fast WhatsApp support." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "OnlineStore",
+            "name": "SHYKHOTT",
+            "description": "Premium digital subscription store for OTT deals, IPTV, AI tools, design tools, music premium plans, and VPN subscriptions including Nord VPN, Surfshark VPN, Express VPN, and Proton VPN.",
+            "areaServed": "Worldwide",
+            "telephone": "+923357740265",
+            "url": "https://shykhott.com/",
+            "sameAs": [
+              "https://wa.me/923357740265",
+              "https://www.instagram.com/shykhott",
+              "https://www.facebook.com/share/1CcDrH8zH7/",
+              "https://www.tiktok.com/@shykhott"
+            ],
+            "keywords": "SHYKHOTT, OTT subscriptions, digital subscriptions, VPN deals, Nord VPN, Surfshark VPN, Express VPN, Proton VPN, IPTV Premium, AI tools, design tools, WhatsApp support"
+          },
+          {
+            "@type": "WebSite",
+            "name": "SHYKHOTT",
+            "url": "https://shykhott.com/",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://shykhott.com/?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Organization",
+            "name": "SHYKHOTT",
+            "url": "https://shykhott.com/",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+923357740265",
+              "contactType": "customer support",
+              "availableLanguage": ["English", "Urdu"]
+            }
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://upload.wikimedia.org">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="frontend/firebase-config.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" defer></script>
+
+    <style>
+      :root {
+          --lux-bg: #E7DEC8;
+          --lux-card: #FBF7EE;
+          --lux-gold: #C9961A;
+          --lux-gold-light: #E6B832;
+          --lux-gold-dark: #8B6400;
+          --text-main: #1C1812;
+          --text-muted: #6B5C48;
+          --gold-gradient: linear-gradient(135deg, #8B6400 0%, #C9961A 50%, #E6B832 100%);
+          --border-color: rgba(180, 130, 10, 0.16);
+          --card-shadow: 0 4px 24px rgba(140, 100, 0, 0.08), 0 1px 4px rgba(140, 100, 0, 0.06);
+      }
+
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Premium golden / black / cream gradient background */
+      body {
+          font-family: 'Inter', sans-serif;
+          color: var(--text-main);
+          overflow-x: hidden;
+          background-color: var(--lux-bg);
+          background-image:
+              radial-gradient(ellipse 65% 55% at 2% 0%, rgba(230,184,50,0.85), transparent 55%),
+              radial-gradient(ellipse 60% 55% at 100% 100%, rgba(201,150,26,0.80), transparent 55%),
+              radial-gradient(ellipse 55% 50% at 100% 0%, rgba(20,16,10,0.55), transparent 55%),
+              radial-gradient(ellipse 55% 50% at 0% 100%, rgba(20,16,10,0.45), transparent 55%),
+              linear-gradient(135deg, #E8C75A 0%, #F2E6C4 35%, #1a160e 100%);
+          background-attachment: fixed;
+          background-repeat: no-repeat;
+      }
+
+      /* Bold golden crystals over gradient */
+      body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg stroke='%23d4af37' stroke-width='2' stroke-opacity='0.8' fill='%23e6b832' fill-opacity='0.14'%3E%3Cpolygon points='90,25 160,60 135,140 60,125 30,60'/%3E%3Cpolygon points='160,60 255,45 290,120 200,150 135,140'/%3E%3Cpolygon points='290,120 345,175 305,255 225,230 200,150'/%3E%3Cpolygon points='60,125 135,140 150,230 80,265 25,195'/%3E%3Cpolygon points='135,140 200,150 225,230 150,230'/%3E%3Cpolygon points='225,230 305,255 270,335 185,320 150,230'/%3E%3Cpolygon points='25,195 80,265 55,345 -15,310'/%3E%3C/g%3E%3C/svg%3E");
+          background-repeat: repeat;
+          background-size: 360px 360px;
+      }
+
+      body > * {
+          position: relative;
+          z-index: 1;
+      }
+
+      /* Nav */
+      .dark-nav {
+          background: rgba(248, 243, 232, 0.95);
+          backdrop-filter: blur(20px);
+          border-bottom: 1px solid rgba(201, 150, 26, 0.14);
+          box-shadow: 0 1px 0 rgba(201, 150, 26, 0.10), 0 4px 24px rgba(140, 100, 0, 0.06);
+      }
+
+      .gold-glow-text {
+          background: var(--gold-gradient);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          font-weight: 900;
+      }
+
+      /* Gold Luxury Buttons */
+      .btn-gold {
+          background: #FFFFFF;
+          color: var(--lux-gold-dark);
+          font-weight: 800;
+          transition: all 0.28s ease;
+          box-shadow: 0 2px 8px rgba(140, 100, 0, 0.10);
+          border: 1.5px solid rgba(201, 150, 26, 0.55);
+          text-shadow: none;
+      }
+
+      .btn-gold:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 24px rgba(140, 100, 0, 0.18);
+          background: var(--gold-gradient);
+          color: #FFFFFF;
+          border-color: transparent;
+      }
+
+      /* White Cards on Cream */
+      .dark-card {
+          background: var(--lux-card);
+          border: 1px solid var(--border-color);
+          border-radius: 32px;
+          transition: all 0.4s ease;
+          box-shadow: var(--card-shadow);
+      }
+
+      .dark-card:hover {
+          transform: translateY(-8px);
+          border-color: rgba(201, 150, 26, 0.45);
+          box-shadow: 0 20px 48px rgba(140, 100, 0, 0.14), 0 4px 12px rgba(140, 100, 0, 0.08);
+      }
+
+      /* Full glass product cards */
+      .glass-card {
+          background: rgba(255, 252, 244, 0.16);
+          backdrop-filter: blur(16px) saturate(140%);
+          -webkit-backdrop-filter: blur(16px) saturate(140%);
+          border: 1px solid rgba(255, 255, 255, 0.45);
+          box-shadow: 0 8px 32px rgba(140, 100, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      }
+      .glass-card:hover {
+          background: rgba(255, 252, 244, 0.26);
+          border-color: rgba(201, 150, 26, 0.50);
+          box-shadow: 0 18px 44px rgba(140, 100, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      }
+      .glass-card .btn-gold {
+          background: rgba(255, 255, 255, 0.55);
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+          color: var(--lux-gold-dark);
+          font-weight: 900;
+          border-color: rgba(201, 150, 26, 0.55);
+          box-shadow: 0 4px 14px rgba(140, 100, 0, 0.12);
+      }
+      .glass-card .btn-gold:hover {
+          background: var(--gold-gradient);
+          color: #FFFFFF;
+          border-color: transparent;
+          transform: translateY(-1px);
+          box-shadow: 0 10px 26px rgba(140, 100, 0, 0.30);
+      }
+
+      .product-card-media {
+          background:
+              radial-gradient(circle at 50% 16%, rgba(201, 150, 26, 0.30), transparent 62%),
+              linear-gradient(160deg, #17120a 0%, #100d07 55%, #0b0905 100%);
+          border: 1px solid rgba(201, 150, 26, 0.22);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 0 30px rgba(201, 150, 26, 0.08);
+      }
+
+      .product-card-body {
+          padding: 0.4rem 0.5rem 0.5rem;
+      }
+
+      .product-card-title {
+          font-size: 0.82rem;
+          line-height: 1.15;
+      }
+
+      .product-card-copy {
+          font-size: 0.7rem;
+          line-height: 1.4;
+          margin-bottom: 0.6rem !important;
+      }
+
+      .product-card-meta {
+          font-size: 0.7rem;
+      }
+
+      .product-logo {
+          width: 58%;
+          height: 58%;
+          max-width: 58%;
+          max-height: 58%;
+          object-fit: contain;
+          object-position: center;
+      }
+
+      .product-logo--wide {
+          width: 68%;
+          height: 44%;
+          max-width: 68%;
+          max-height: 44%;
+      }
+
+      .product-logo--tall {
+          width: 44%;
+          height: 62%;
+          max-width: 44%;
+          max-height: 62%;
+      }
+
+      /* Hero Slider */
+      .hero-container {
+          background: #FBF7EE;
+          border-radius: 48px;
+          overflow: hidden;
+          border: 1px solid rgba(201, 150, 26, 0.14);
+          box-shadow: 0 8px 40px rgba(140, 100, 0, 0.10), 0 2px 8px rgba(140, 100, 0, 0.06);
+      }
+
+      @keyframes marquee {
+          0% { transform: translateX(0%); }
+          100% { transform: translateX(-50%); }
+      }
+      .animate-marquee { animation: marquee 35s linear infinite; }
+
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+      .badge-gold {
+          background: rgba(201, 150, 26, 0.1);
+          color: var(--lux-gold);
+          border: 1px solid rgba(201, 150, 26, 0.3);
+      }
+
+      /* Modal Overlay */
+      .modal-blur {
+          backdrop-filter: blur(15px);
+          background: rgba(0, 0, 0, 0.85);
+      }
+
+
+      /* Mini Cart System */
+      .cart-scroll-area {
+          max-height: 34vh;
+          overflow-y: auto;
+          padding-right: 4px;
+      }
+      .cart-modal-card {
+          max-height: calc(100dvh - 24px);
+          overflow-y: auto;
+          overscroll-behavior: contain;
+      }
+      .cart-modal-card::-webkit-scrollbar {
+          width: 6px;
+      }
+      .cart-modal-card::-webkit-scrollbar-thumb {
+          background: rgba(201, 150, 26, 0.45);
+          border-radius: 999px;
+      }
+      .cart-scroll-area::-webkit-scrollbar,
+      .inline-product-list::-webkit-scrollbar {
+          width: 6px;
+      }
+      .cart-scroll-area::-webkit-scrollbar-thumb,
+      .inline-product-list::-webkit-scrollbar-thumb {
+          background: rgba(201, 150, 26, 0.45);
+          border-radius: 999px;
+      }
+      .inline-product-list {
+          max-height: 24vh;
+          overflow-y: auto;
+      }
+      .cart-compact-header { margin-bottom: 18px; }
+      .cart-compact-row { padding: 14px !important; }
+      .cart-actions-sticky {
+          position: sticky;
+          bottom: -1px;
+          background: linear-gradient(to top, #FBF7EE 78%, rgba(251,247,238,0));
+          padding-top: 12px;
+      }
+      .cart-qty-btn {
+          width: 42px;
+          height: 42px;
+          border-radius: 14px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 22px;
+          font-weight: 900;
+          line-height: 1;
+      }
+      @media (max-width: 640px) {
+          .cart-scroll-area { max-height: 30vh; }
+          .inline-product-list { max-height: 28vh; }
+          .cart-qty-btn { width: 38px; height: 38px; }
+          .cart-modal-card { max-height: calc(100dvh - 12px); border-radius: 24px !important; }
+          .cart-actions-sticky { grid-template-columns: 1fr; }
+      }
+      @media (max-height: 760px) {
+          .cart-scroll-area { max-height: 24vh; }
+          .inline-product-list { max-height: 24vh; }
+          .cart-modal-card { padding-top: 18px !important; padding-bottom: 18px !important; }
+      }
+
+      @media (max-width: 768px) {
+          main {
+              padding-left: 0.9rem !important;
+              padding-right: 0.9rem !important;
+          }
+          #fullProductGrid {
+              grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+              gap: 0.75rem !important;
+              align-items: stretch;
+          }
+          .dark-card {
+              border-radius: 20px;
+              min-width: 0;
+              overflow: hidden;
+              padding: 0.65rem !important;
+          }
+          .dark-card:hover {
+              transform: translateY(-2px);
+          }
+          .product-card-media {
+              aspect-ratio: 1 / 1;
+              min-height: 118px;
+              border-radius: 16px;
+              margin-bottom: 0.58rem;
+              padding: 0.55rem;
+          }
+          .product-card-media img {
+              width: auto !important;
+              height: auto !important;
+              max-width: 58% !important;
+              max-height: 58% !important;
+              object-fit: contain;
+              object-position: center;
+              transform-origin: center;
+          }
+          .product-card-media img.product-logo--wide {
+              max-width: 72% !important;
+              max-height: 34% !important;
+          }
+          .product-card-media img.product-logo--tall {
+              max-width: 42% !important;
+              max-height: 66% !important;
+          }
+          .product-card-body {
+              min-width: 0;
+              padding: 0.05rem 0.08rem 0.02rem;
+          }
+          .product-card-title {
+              font-size: 0.68rem;
+              line-height: 1.25;
+              margin-bottom: 0.32rem;
+          }
+          .product-card-copy {
+              font-size: 0.6rem;
+              line-height: 1.35;
+              margin-bottom: 0.58rem;
+              display: -webkit-box;
+              -webkit-line-clamp: 2;
+              -webkit-box-orient: vertical;
+              overflow: hidden;
+          }
+          .product-card-actions {
+              gap: 0.28rem;
+              min-width: 0;
+          }
+          .product-card-actions .btn-gold {
+              min-width: 68px;
+              padding: 0.52rem 0.58rem !important;
+              font-size: 0.5rem !important;
+              border-radius: 12px !important;
+          }
+          .product-card-meta {
+              font-size: 0.47rem;
+              letter-spacing: 0.05em;
+              text-align: right;
+              min-width: 0;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+          }
+          .price-stack {
+              top: 6px;
+              right: 6px;
+              gap: 2px;
+              max-width: calc(100% - 12px);
+          }
+          .official-price,
+          .discount-price,
+          .current-price-chip {
+              font-size: 7px;
+              padding: 3px 5px;
+              border-radius: 7px;
+              max-width: 76px;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+          }
+          .filter-btn {
+              padding: 0.7rem 1rem !important;
+              font-size: 0.56rem !important;
+          }
+          .hero-container {
+              border-radius: 28px;
+          }
+      }
+
+
+
+      /* Enhanced Luxury Graphics */
+      body::before {
+          content: "";
+          position: fixed;
+          inset: -20%;
+          pointer-events: none;
+          z-index: -1;
+          background:
+            radial-gradient(circle at 10% 5%, rgba(230, 184, 50, 0.10), transparent 30%),
+            radial-gradient(circle at 90% 15%, rgba(201, 150, 26, 0.07), transparent 28%),
+            radial-gradient(circle at 50% 100%, rgba(230, 184, 50, 0.08), transparent 35%);
+          filter: blur(8px);
+      }
+      .premium-shine {
+          position: relative;
+          overflow: hidden;
+      }
+      .premium-shine::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: -120%;
+          width: 80%;
+          height: 100%;
+          background: linear-gradient(110deg, transparent, rgba(255,255,255,0.15), transparent);
+          transform: skewX(-18deg);
+          transition: left .8s ease;
+      }
+      .premium-shine:hover::after { left: 140%; }
+      .price-stack {
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          z-index: 20;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 4px;
+      }
+      .official-price {
+          background: rgba(255,255,255,0.92);
+          color: #9A8870;
+          border: 1px solid rgba(201,150,26,0.18);
+          text-decoration: line-through;
+          font-size: 9px;
+          font-weight: 900;
+          padding: 4px 8px;
+          border-radius: 9px;
+      }
+      .discount-price,
+      .current-price-chip {
+          background: #FFFFFF;
+          color: var(--lux-gold-dark);
+          font-size: 10px;
+          font-weight: 900;
+          padding: 6px 10px;
+          border-radius: 10px;
+          border: 1.5px solid rgba(201,150,26,.55);
+          box-shadow: 0 4px 14px rgba(140,100,0,.12);
+          backdrop-filter: blur(10px);
+      }
+      .deal-ribbon {
+          display: none !important;
+      }
+      .modal-back-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          color: var(--text-muted);
+          font-size: 10px;
+          font-weight: 900;
+          letter-spacing: .18em;
+          text-transform: uppercase;
+          transition: color .25s ease;
+      }
+      .modal-back-btn:hover { color: var(--lux-gold); }
+      .cart-floating-btn {
+          position: fixed;
+          bottom: 88px;
+          right: 24px;
+          width: 56px;
+          height: 56px;
+          border-radius: 999px;
+          z-index: 90;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--gold-gradient);
+          color: #0A0A0A;
+          box-shadow: 0 12px 35px rgba(255,215,0,.28);
+          border: 1px solid rgba(255,255,255,.25);
+      }
+      .cart-count-badge {
+          position: absolute;
+          top: -4px;
+          right: -4px;
+          min-width: 22px;
+          height: 22px;
+          padding: 0 6px;
+          border-radius: 999px;
+          background: #22c55e;
+          color: white;
+          font-size: 10px;
+          font-weight: 900;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: 2px solid #FDFAF2;
+      }
+      @keyframes popGlow {
+          0%,100% { box-shadow: 0 0 0 rgba(255,215,0,0); }
+          50% { box-shadow: 0 0 45px rgba(255,215,0,.22); }
+      }
+      .exclusive-popup-card { animation: popGlow 2.8s ease-in-out infinite; }
+
+      .search-tag-chip {
+          display: inline-flex;
+          align-items: center;
+          border: 1.5px solid rgba(201, 150, 26, 0.22);
+          background: #FFFFFF;
+          color: var(--text-muted);
+          border-radius: 999px;
+          padding: 10px 14px;
+          font-size: 11px;
+          font-weight: 800;
+          line-height: 1;
+          transition: all .25s ease;
+          box-shadow: 0 2px 6px rgba(140,100,0,0.06);
+      }
+      .search-tag-chip:hover {
+          color: #FFFFFF;
+          border-color: transparent;
+          background: var(--gold-gradient);
+          transform: translateY(-1px);
+          box-shadow: 0 6px 16px rgba(140,100,0,0.18);
+      }
+      html { scroll-behavior: smooth; }
+      .seo-section { scroll-margin-top: 110px; }
+      .seo-card {
+          background: var(--lux-card);
+          border: 1px solid rgba(201, 150, 26, 0.14);
+          border-radius: 28px;
+          padding: 26px;
+          box-shadow: var(--card-shadow);
+      }
+      .seo-card h3 { color: var(--text-main); font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+      .seo-card p, .seo-card li { color: var(--text-muted); font-size: 12px; line-height: 1.85; font-weight: 600; }
+      .seo-keyword-cloud { max-height: 260px; overflow-y: auto; padding-right: 6px; }
+      .seo-keyword-cloud::-webkit-scrollbar { width: 6px; }
+      .seo-keyword-cloud::-webkit-scrollbar-thumb { background: rgba(201, 150, 26, 0.45); border-radius: 999px; }
+
+
+      /* Contact Social Buttons */
+      .contact-btn-outline {
+          background: #FFFFFF !important;
+          border: 1.5px solid rgba(201, 150, 26, 0.50) !important;
+          color: var(--lux-gold-dark) !important;
+          box-shadow: 0 2px 10px rgba(140,100,0,.08) !important;
+          text-shadow: none !important;
+          min-width: 190px;
+      }
+      .contact-btn-outline:hover {
+          background: var(--gold-gradient) !important;
+          border-color: transparent !important;
+          color: #FFFFFF !important;
+          transform: translateY(-2px);
+          box-shadow: 0 10px 28px rgba(140,100,0,.20) !important;
+      }
+      .contact-btn-outline iconify-icon {
+          font-size: 24px;
+          filter: drop-shadow(0 6px 12px rgba(0,0,0,.35));
+      }
+      .contact-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 14px;
+          align-items: center;
+      }
+      @media (max-width: 640px) {
+          .contact-actions { flex-direction: column; align-items: stretch; }
+          .contact-btn-outline { width: 100%; min-width: 0; }
+      }
+
+      .otp-nav-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.45rem;
+          min-height: 38px;
+          padding: 0 1rem;
+          border-radius: 14px;
+          border: 1.5px solid transparent;
+          background: var(--gold-gradient);
+          color: #FFFFFF;
+          box-shadow: 0 4px 14px rgba(140, 100, 0, 0.18);
+          transition: all 0.25s ease;
+      }
+      .otp-nav-btn:hover {
+          color: #FFFFFF;
+          background: var(--gold-gradient);
+          border-color: transparent;
+          transform: translateY(-1px);
+          box-shadow: 0 8px 24px rgba(140, 100, 0, 0.22);
+      }
+      .otp-modal-backdrop {
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          display: none;
+          align-items: center;
+          justify-content: center;
+          padding: 18px;
+          background: rgba(0, 0, 0, 0.78);
+          backdrop-filter: blur(10px);
+      }
+      .otp-modal-backdrop.flex { display: flex; }
+      .otp-modal-panel {
+          position: relative;
+          width: min(100%, 440px);
+          overflow: hidden;
+          border-radius: 28px;
+          border: 1px solid rgba(201, 150, 26, 0.20);
+          background: #FFFFFF;
+          box-shadow: 0 24px 80px rgba(140, 100, 0, 0.16), 0 4px 16px rgba(140, 100, 0, 0.08);
+          padding: 28px;
+      }
+      .otp-modal-close {
+          position: absolute;
+          top: 14px;
+          right: 14px;
+          width: 38px;
+          height: 38px;
+          border-radius: 14px;
+          border: 1.5px solid rgba(201, 150, 26, 0.20);
+          background: #F8F3E8;
+          color: var(--text-muted);
+          font-size: 24px;
+          line-height: 1;
+          transition: all 0.2s ease;
+      }
+      .otp-modal-close:hover {
+          color: var(--lux-gold-dark);
+          border-color: rgba(201, 150, 26, 0.50);
+          background: #F0E8D4;
+      }
+      .otp-modal-kicker {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 16px;
+          color: var(--lux-gold-dark);
+          font-size: 10px;
+          font-weight: 900;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+      }
+      .otp-modal-input {
+          width: 100%;
+          min-height: 54px;
+          border-radius: 18px;
+          border: 1.5px solid rgba(201, 150, 26, 0.22);
+          background: #F8F3E8;
+          color: var(--text-main);
+          padding: 0 16px;
+          font-size: 15px;
+          font-weight: 700;
+      }
+      .otp-modal-input::placeholder { color: var(--text-muted); opacity: 0.7; }
+      .otp-modal-input:focus,
+      .otp-modal-submit:focus,
+      .otp-modal-close:focus,
+      .otp-nav-btn:focus {
+          outline: 2px solid rgba(201, 150, 26, 0.50);
+          outline-offset: 3px;
+      }
+      .otp-modal-submit {
+          width: 100%;
+          min-height: 54px;
+          border-radius: 18px;
+          background: var(--gold-gradient);
+          color: #FFFFFF;
+          font-size: 12px;
+          font-weight: 900;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          box-shadow: 0 8px 24px rgba(140, 100, 0, 0.22);
+      }
+      .otp-modal-submit:disabled {
+          cursor: not-allowed;
+          opacity: 0.65;
+      }
+      .otp-modal-status {
+          min-height: 42px;
+          margin-top: 18px;
+          color: var(--text-muted);
+          font-size: 13px;
+          font-weight: 700;
+          line-height: 1.5;
+      }
+      .otp-modal-code {
+          display: block;
+          margin-top: 6px;
+          color: var(--lux-gold-dark);
+          font-size: 46px;
+          font-weight: 900;
+          letter-spacing: 0.1em;
+      }
+      .otp-modal-error { color: #B91C1C; }
+      .otp-spinner {
+          display: inline-block;
+          width: 18px;
+          height: 18px;
+          margin-right: 8px;
+          border-radius: 999px;
+          border: 2px solid rgba(201, 150, 26, 0.22);
+          border-top-color: var(--lux-gold);
+          vertical-align: -4px;
+          animation: otpSpin 0.8s linear infinite;
+      }
+      @keyframes otpSpin { to { transform: rotate(360deg); } }
+      @media (max-width: 767px) {
+          .dark-nav .max-w-7xl {
+              height: auto;
+              min-height: 88px;
+              flex-wrap: wrap;
+              gap: 10px;
+              padding-top: 14px;
+              padding-bottom: 14px;
+          }
+          .otp-nav-btn {
+              min-height: 42px;
+              border-radius: 16px;
+          }
+          .mobile-otp-nav {
+              order: 3;
+              width: 100%;
+              gap: 0.55rem;
+              padding: 0 1rem;
+              letter-spacing: 0.14em;
+          }
+          .mobile-otp-nav span {
+              display: inline;
+              font-size: 10px;
+              white-space: nowrap;
+          }
+          .mobile-nav-links {
+              order: 4;
+              width: 100%;
+              display: flex;
+              gap: 8px;
+              overflow-x: auto;
+              padding: 2px 0 0;
+              scrollbar-width: none;
+          }
+          .mobile-nav-links::-webkit-scrollbar {
+              display: none;
+          }
+          .mobile-nav-links a {
+              flex: 0 0 auto;
+              min-height: 36px;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              padding: 0 14px;
+              border-radius: 999px;
+              border: 1px solid rgba(201, 150, 26, 0.28);
+              background: rgba(255, 215, 0, 0.06);
+              color: #C9961A;
+              font-size: 9px;
+              font-weight: 900;
+              letter-spacing: 0.16em;
+              text-transform: uppercase;
+              white-space: nowrap;
+          }
+          .dark-nav button[aria-label="Open cart"] {
+              order: 2;
+          }
+          .otp-modal-backdrop {
+              align-items: flex-start;
+              padding: 14px;
+              overflow-y: auto;
+          }
+          .otp-modal-panel {
+              width: 100%;
+              max-width: 440px;
+              margin: 18px auto;
+              border-radius: 22px;
+              padding: 22px 16px;
+          }
+          .otp-modal-panel h2 {
+              font-size: 28px !important;
+              line-height: 1.08 !important;
+          }
+          .otp-modal-panel p {
+              font-size: 13px !important;
+              line-height: 1.55 !important;
+          }
+          .otp-modal-input,
+          .otp-modal-submit {
+              min-height: 52px;
+              border-radius: 16px;
+              font-size: 14px;
+          }
+          .otp-modal-submit {
+              letter-spacing: 0.12em;
+          }
+          .otp-modal-code { font-size: 38px; }
+      }
+
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Announcement Bar -->
+    <div class="bg-[#C9961A] overflow-hidden whitespace-nowrap py-2 border-b border-[#B8960C]">
+      <div class="animate-marquee inline-block flex-shrink-0">
+        <span class="text-white text-[11px] font-black tracking-[0.2em] px-8 uppercase drop-shadow-md">
+          ✨ PREMIUM SERVICE BY SHYKHOTT ✨ INSTANT SETUP VIA WHATSAPP ✨ NO AUTOMATED DELAYS ✨ EXCLUSIVE WARRANTY ✨
+        </span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="dark-nav sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <!-- Logo replaced with your favicon.png -->
+          <img src="logo-96.png" alt="Logo" width="44" height="44" decoding="async" class="w-11 h-11 object-contain rounded-2xl shadow-xl rotate-3">
+          <div class="flex flex-col">
+            <h1 class="text-2xl gold-glow-text tracking-tighter leading-none">SHYKHOTT</h1>
+            <span class="text-[9px] font-black text-[#7A6A52] uppercase tracking-widest mt-1">Premium Digital Store</span>
+          </div>
+        </div>
+        <div class="hidden md:flex gap-8 items-center text-[11px] font-black uppercase tracking-[0.2em] text-[#7A6A52]">
+          <a href="#" class="text-[#C9961A] border-b-2 border-[#C9961A] pb-1">HOME</a>
+          <a href="#fullProductGrid" class="hover:text-[#C9961A] transition">BROWSE</a>
+          <a href="#about-us" class="hover:text-[#C9961A] transition">ABOUT US</a>
+          <a href="#refund-policy" class="hover:text-[#C9961A] transition">REFUND POLICY</a>
+          <a href="#contact-us" class="hover:text-[#C9961A] transition">CONTACT US</a>
+          <button type="button" onclick="openOtpPortal()" class="otp-nav-btn">
+            <iconify-icon icon="solar:shield-keyhole-bold" class="text-lg"></iconify-icon>
+            <span>GET NETFLIX OTP</span>
+          </button>
+        </div>
+        <button type="button" onclick="openOtpPortal()" class="otp-nav-btn mobile-otp-nav md:hidden" aria-label="Get Netflix OTP">
+          <iconify-icon icon="solar:shield-keyhole-bold" class="text-xl"></iconify-icon>
+          <span>GET NETFLIX OTP</span>
+        </button>
+        <div class="mobile-nav-links md:hidden" aria-label="Mobile navigation">
+          <a href="#">HOME</a>
+          <a href="#fullProductGrid">BROWSE</a>
+          <a href="#about-us">ABOUT US</a>
+          <a href="#refund-policy">REFUND POLICY</a>
+          <a href="#contact-us">CONTACT US</a>
+        </div>
+        <button onclick="openCartOnly()" class="relative w-11 h-11 rounded-2xl bg-white border border-[rgba(201,150,26,0.30)] text-[#8B6400] flex items-center justify-center hover:bg-[#C9961A] hover:text-white hover:border-transparent transition shadow-sm" aria-label="Open cart">
+          <iconify-icon icon="solar:cart-large-2-bold" class="text-2xl"></iconify-icon>
+          <span id="navCartCount" class="cart-count-badge hidden">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="otpPortalModal" class="otp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="otpPortalTitle">
+      <div class="otp-modal-panel">
+        <button type="button" class="otp-modal-close" onclick="closeOtpPortal()" aria-label="Close OTP portal">&times;</button>
+        <div class="otp-modal-kicker">
+          <iconify-icon icon="logos:netflix-icon"></iconify-icon>
+          Netflix OTP Portal
+        </div>
+        <h2 id="otpPortalTitle" class="text-3xl sm:text-4xl font-black text-[#1A1410] tracking-tight leading-tight mb-3">Fetch your Netflix code</h2>
+        <p class="text-[#7A6A52] text-sm font-semibold leading-relaxed mb-6">Enter the email assigned by SHYKHOTT. Only Netflix login, sign-in, and household verification codes from the last 10 minutes are checked.</p>
+        <form id="otpPortalForm" class="grid gap-4">
+          <label for="otpPortalEmail" class="text-[11px] font-black text-[#7A6A52] uppercase tracking-[0.18em]">Email address</label>
+          <input id="otpPortalEmail" class="otp-modal-input" type="email" inputmode="email" autocomplete="email" placeholder="user@gmail.com" required>
+          <label for="otpPortalLink" class="text-[11px] font-black text-[#7A6A52] uppercase tracking-[0.18em]">Customer code</label>
+          <input id="otpPortalLink" class="otp-modal-input" type="text" autocomplete="off" placeholder="Enter customer code" required>
+          <button id="otpPortalSubmit" class="otp-modal-submit" type="submit">Get Netflix Code</button>
+        </form>
+        <div id="otpPortalStatus" class="otp-modal-status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+      <!-- Hero Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 lg:items-start gap-6 mb-12">
+        <div class="lg:col-span-2 hero-container relative group overflow-hidden" style="background:#0F0F13;">
+          <video id="heroVideo" class="w-full h-[200px] sm:h-[280px] lg:h-[360px] object-cover block" autoplay muted loop playsinline preload="auto">
+            <source src="assets/video/hero-logos-2.mp4" type="video/mp4" />
+          </video>
+          <div class="absolute inset-x-0 bottom-0 pt-10 p-3 sm:pt-14 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4 bg-gradient-to-t from-black via-black/80 to-transparent z-10">
+            <div class="min-w-0">
+              <span class="badge-gold text-[8px] sm:text-[9px] font-black px-2.5 py-1 rounded-full inline-block mb-1.5 uppercase tracking-widest">Trending Now</span>
+              <h2 class="text-base sm:text-2xl font-black text-white leading-tight tracking-tight"><span id="heroCtaTitle">Netflix Premium</span> <span class="gold-glow-text">Instant Access</span></h2>
+            </div>
+            <button id="heroCtaBtn" onclick="openHeroProduct()" class="btn-gold shrink-0 w-full sm:w-auto px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl text-[9px] sm:text-[11px] uppercase tracking-widest flex items-center justify-center gap-2 shadow-xl">
+              Get Instant Access
+              <iconify-icon icon="solar:arrow-right-bold" class="text-lg sm:text-xl"></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <div class="dark-card p-6 flex-1 border-[#C9961A]/20">
+            <h3 class="text-xs font-black text-[#7A6A52] mb-4 uppercase tracking-widest flex items-center gap-3">
+              <iconify-icon icon="solar:minimalistic-magnifer-bold" class="text-[#C9961A] text-xl"></iconify-icon>
+              Find Deal
+            </h3>
+            <div class="relative">
+              <input type="text" id="searchInput" placeholder="Search product..." class="w-full bg-[#F8F3E8] border border-[rgba(201,150,26,0.20)] text-[#1C1812] rounded-2xl px-6 py-3.5 pr-12 text-xs font-bold focus:outline-none focus:border-[#C9961A] transition-all placeholder-[#9A8870]" />
+              <button type="button" id="searchClearBtn" onclick="clearSearch()" aria-label="Clear search" class="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white border border-[rgba(201,150,26,0.30)] text-[#8B6400] flex items-center justify-center hover:bg-[#C9961A] hover:text-white hover:border-transparent transition text-base leading-none">&times;</button>
+            </div>
+          </div>
+
+          <a href="https://wa.me/923357740265" class="dark-card p-6 flex-1 border-[#C9961A]/20 hover:border-[#C9961A] group relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4">
+              <span class="flex items-center gap-2 text-[9px] font-black text-green-500 uppercase">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_#22c55e]"></span>
+                Online Now
+              </span>
+            </div>
+            <div class="w-12 h-12 bg-[#C9961A]/10 rounded-2xl flex items-center justify-center text-[#C9961A] text-2xl mb-4 group-hover:rotate-12 transition-all border border-[#C9961A]/20">
+              <iconify-icon icon="solar:headphones-round-bold"></iconify-icon>
+            </div>
+            <h3 class="text-lg font-black text-[#1A1410] mb-2">Support Team 24/7</h3>
+            <p class="text-xs text-[#7A6A52] leading-relaxed mb-4 font-medium">Have questions? Chat with our experts for instant account setup.</p>
+            <span class="text-[10px] font-black text-[#C9961A] uppercase tracking-widest flex items-center gap-2">
+              Contact WhatsApp <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="flex items-center gap-3 overflow-x-auto no-scrollbar py-4 mb-8">
+        <button class="filter-btn shrink-0 bg-[#C9961A] text-white px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-[0_0_15px_rgba(201,150,26,0.3)]" data-filter="all">All Items</button>
+        <button class="filter-btn shrink-0 bg-white border border-[rgba(201,150,26,0.22)] text-[#6B5C48] hover:text-[#8B6400] hover:border-[rgba(201,150,26,0.55)] px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition" data-filter="movies">Movies/OTT</button>
+        <button class="filter-btn shrink-0 bg-white border border-[rgba(201,150,26,0.22)] text-[#6B5C48] hover:text-[#8B6400] hover:border-[rgba(201,150,26,0.55)] px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition" data-filter="iptv">IPTV</button>
+        <button class="filter-btn shrink-0 bg-white border border-[rgba(201,150,26,0.22)] text-[#6B5C48] hover:text-[#8B6400] hover:border-[rgba(201,150,26,0.55)] px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition" data-filter="music">Music</button>
+        <button class="filter-btn shrink-0 bg-white border border-[rgba(201,150,26,0.22)] text-[#6B5C48] hover:text-[#8B6400] hover:border-[rgba(201,150,26,0.55)] px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition" data-filter="ai">AI Tools</button>
+        <button class="filter-btn shrink-0 bg-white border border-[rgba(201,150,26,0.22)] text-[#6B5C48] hover:text-[#8B6400] hover:border-[rgba(201,150,26,0.55)] px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition" data-filter="design">Design</button>
+        <button class="filter-btn shrink-0 bg-white border border-[rgba(201,150,26,0.22)] text-[#6B5C48] hover:text-[#8B6400] hover:border-[rgba(201,150,26,0.55)] px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition" data-filter="vpn">VPNs</button>
+      </div>
+
+      <!-- PRODUCT GRID -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-7" id="fullProductGrid">
+        <!-- 1. CapCut Pro -->
+        <div class="dark-card p-3 flex flex-col group premium-shine" data-category="design" data-official-price="5.00 $">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9d9d9%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23050505%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M132%20151h248L132%20361h248%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2237%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M380%20151H132l248%20210H132%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2237%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22440%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2254%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%3ECapCut%3C%2Ftext%3E%0A%3C%2Fsvg%3E" class="w-[55%] h-[55%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-700" alt="CapCut Pro Official App Icon" />
+            <div class="price-stack"><span class="official-price">5.00 $</span><span class="discount-price">2.90 $</span></div>
+            <span class="deal-ribbon">Today Discount</span>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/70 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2 tracking-tight">CapCut Pro</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6 leading-relaxed">Today Discount: official price 5$, discount price 2.9$. Premium templates &amp; 4K export without watermark.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('CapCut Pro', '2.90 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">Video Edit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Netflix Premium -->
+        <div class="dark-card p-3 flex flex-col group" data-category="movies">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" class="w-[65%] h-[65%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="Netflix Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">3.99 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2 tracking-tight">Netflix Premium</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6 leading-relaxed">1 Month Ultra HD access on your personal profile.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Netflix Premium', '3.99 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">Movies</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Spotify Premium -->
+        <div class="dark-card p-3 flex flex-col group" data-category="music">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" class="w-[45%] h-[45%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="Spotify Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">3.00 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2 tracking-tight">Spotify Premium</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6 leading-relaxed">Ad-free music, offline playback, high-res audio.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Spotify Premium', '3.00 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">Music</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Canva Pro -->
+        <div class="dark-card p-3 flex flex-col group" data-category="design">
+          <div class="aspect-[4/3] rounded-[24px] overflow-hidden mb-6 relative bg-black flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/canva.png" onerror="this.src='assets/logos/canva.svg'" class="w-[55%] h-[55%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-700" alt="Canva Official App Icon" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">2.49 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2 tracking-tight">Canva Pro</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6 leading-relaxed">Access millions of premium assets &amp; AI tools.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Canva Pro', '2.49 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">Design</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Midjourney V6 -->
+        <div class="dark-card p-3 flex flex-col group" data-category="ai">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Midjourney_Emblem.png" class="w-16 h-16 object-contain bg-white rounded-2xl p-2 drop-shadow-xl group-hover:scale-110 transition duration-500" alt="Midjourney Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">8.99 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">Midjourney V6</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Generate breathtaking AI art images.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Midjourney V6', '8.99 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">AI Tools</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Adobe CC All Apps -->
+        <div class="dark-card p-3 flex flex-col group" data-category="design">
+          <div class="aspect-[4/3] rounded-[24px] overflow-hidden mb-6 relative bg-black flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/adobe-creative-cloud.png" onerror="this.src='assets/logos/adobe-creative-cloud.svg'" class="w-[55%] h-[55%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-700" alt="Adobe Creative Cloud Official App Icon" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">9.99 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">Adobe CC</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Complete creative suite for professionals.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Adobe CC', '9.99 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">Studio</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Prime Video -->
+        <div class="dark-card p-3 flex flex-col group" data-category="movies">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Prime_Video.png" class="w-[60%] h-[60%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="Prime Video Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">1.99 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">Prime Video</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Full private account with 4K streaming.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Prime Video', '1.99 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">Movies</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. HBO Max -->
+        <div class="dark-card p-3 flex flex-col group" data-category="movies">
+          <div class="aspect-[4/3] rounded-[24px] overflow-hidden mb-6 relative bg-[#0B0A10] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/1/17/HBO_Max_Logo.svg" class="w-[60%] h-[60%] object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.1)] group-hover:scale-110 transition duration-500" alt="HBO Max Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">3.00 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">HBO Max</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Warner Bros, HBO &amp; DC content.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('HBO Max', '3.00 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">OTT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Disney+ -->
+        <div class="dark-card p-3 flex flex-col group" data-category="movies">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" class="w-[60%] h-[60%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="Disney+ Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">3.59 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">Disney+</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Marvel, Star Wars &amp; Pixar magic.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Disney+', '3.59 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">Movies</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Private Netflix -->
+        <div class="dark-card p-3 flex flex-col group" data-category="movies">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" class="w-[65%] h-[65%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="Netflix VIP Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">9.00 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2 tracking-tight">Private Netflix</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6 leading-relaxed">Fully private 4K UHD account. All access.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Private Netflix', '9.00 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#C9961A] uppercase tracking-widest drop-shadow-[0_0_5px_rgba(201,150,26,0.5)]">VIP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. YouTube Premium -->
+        <div class="dark-card p-3 flex flex-col group" data-category="music">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" class="w-[50%] h-[50%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="YouTube Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">3.00 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">YT Premium</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Ad-free videos &amp; YT Music access.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('YT Premium', '3.00 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">Music</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. ChatGPT Plus (Private) -->
+        <div class="dark-card p-3 flex flex-col group" data-category="ai">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" class="w-[45%] h-[45%] object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] group-hover:rotate-180 transition duration-700" alt="ChatGPT Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">8.50 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">GPT Plus Private</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Fully private GPT-4o &amp; DALL-E 3.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('GPT Plus Private', '8.50 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">AI Tools</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 13. GPT Plus Shared -->
+        <div class="dark-card p-3 flex flex-col group" data-category="ai">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" class="w-[40%] h-[40%] object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] group-hover:scale-110 transition duration-500" alt="ChatGPT Shared Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">3.59 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">GPT Plus Shared</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Premium AI access at budget price.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('GPT Plus Shared', '3.59 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">AI Tools</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14. Gemini Pro 1Y -->
+        <div class="dark-card p-3 flex flex-col group premium-shine" data-category="ai" data-official-price="100.00 $">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg" class="w-[45%] h-[45%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="Google AI Pro Official Icon" />
+            <div class="price-stack"><span class="official-price">100.00 $</span><span class="discount-price">33.30 $</span></div>
+            <span class="deal-ribbon">Today Discount</span>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">Google AI Pro 12M</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Today Discount: official price 100$, discount price 33.3$. Bonus: Amazon Prime full account free.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Google AI Pro 12M', '33.30 $', '12 Months')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">Yearly</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 15. Gemini Pro 1M -->
+        <div class="dark-card p-3 flex flex-col group premium-shine" data-category="ai" data-official-price="150.00 $">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg" class="w-[42%] h-[42%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="Google AI Pro Official Icon" />
+            <div class="price-stack"><span class="official-price">150.00 $</span><span class="discount-price">49.90 $</span></div>
+            <span class="deal-ribbon">Today Discount</span>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">Google AI Pro 18M</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Today Discount: official price 150$, discount price 49.9$. Bonus: Amazon Prime full account free.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Google AI Pro 18M', '49.90 $', '18 Months')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">AI Tools</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16. 11LABS Voice -->
+        <div class="dark-card p-3 flex flex-col group" data-category="ai">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2292%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%3Crect%20x%3D%2254%22%20y%3D%2258%22%20width%3D%22408%22%20height%3D%22396%22%20rx%3D%2254%22%20fill%3D%22%23050505%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23ffffff%22%3E%0A%20%20%20%20%3Crect%20x%3D%22102%22%20y%3D%22143%22%20width%3D%2230%22%20height%3D%22226%22%20rx%3D%228%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22155%22%20y%3D%22114%22%20width%3D%2230%22%20height%3D%22285%22%20rx%3D%228%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22210%22%20y%3D%22167%22%20width%3D%2230%22%20height%3D%22179%22%20rx%3D%228%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22265%22%20y%3D%22132%22%20width%3D%2230%22%20height%3D%22249%22%20rx%3D%228%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Ctext%20x%3D%22320%22%20y%3D%22253%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2282%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%3E11%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2298%22%20y%3D%22424%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2266%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%3ELabs%3C%2Ftext%3E%0A%3C%2Fsvg%3E" class="w-[45%] h-[45%] object-contain rounded-2xl drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="11Labs Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">10.70 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">11LABS Voice</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Premium AI voice cloning &amp; speech with 131K credits.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('11LABS Voice', '10.70 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#9A8870] uppercase tracking-widest">AI Tools</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 17. Ultimate Combo -->
+        <div class="dark-card p-3 flex flex-col group" data-category="movies">
+          <div class="aspect-[4/3] rounded-[24px] overflow-hidden mb-6 relative bg-[#1A1A1A] flex items-center justify-center gap-4">
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" class="w-[30%] object-contain drop-shadow-2xl group-hover:-translate-y-2 transition duration-500" alt="Netflix" />
+            <span class="text-white/50 font-black text-xl">+</span>
+            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Prime_Video.png" class="w-[30%] object-contain drop-shadow-2xl group-hover:translate-y-2 transition duration-500" alt="Prime Video" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">4.30 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/70 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:crown-star-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">Ultimate Combo</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Netflix + Prime Video in one bundle.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Ultimate Combo', '4.30 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#C9961A] uppercase tracking-widest animate-pulse">Hot Deal</span>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- 18. IPTV Premium -->
+        <div class="dark-card p-3 flex flex-col group premium-shine" data-category="iptv">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300d4ff%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.52%22%20stop-color%3D%22%2322c55e%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffd700%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23050505%22%2F%3E%0A%20%20%3Crect%20x%3D%2276%22%20y%3D%22110%22%20width%3D%22360%22%20height%3D%22240%22%20rx%3D%2232%22%20fill%3D%22none%22%20stroke%3D%22url%28%23a%29%22%20stroke-width%3D%2224%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M180%20400h152M256%20350v50%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M124%20182c38-34%2090-52%20132-52s94%2018%20132%2052%22%20fill%3D%22none%22%20stroke%3D%22%23ffd700%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.95%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M158%20220c26-22%2062-34%2098-34s72%2012%2098%2034%22%20fill%3D%22none%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.95%22%2F%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22302%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2270%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%3EIPTV%3C%2Ftext%3E%0A%3C%2Fsvg%3E" class="w-[48%] h-[48%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="IPTV Official App Icon" />
+            <div class="price-stack"><span class="discount-price">3.00 $</span></div>
+            <span class="deal-ribbon">Today Discount</span>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/70 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:tv-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">IPTV Premium</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Today Discount: IPTV monthly plan from 3$. Contact on WhatsApp for longer plans and custom setup.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('IPTV Premium', '3.00 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#C9961A] uppercase tracking-widest">IPTV</span>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- 19. Nord VPN -->
+        <div class="dark-card p-3 flex flex-col group premium-shine" data-category="vpn">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nordvpn.png" onerror="this.src='assets/logos/nordvpn.svg'" class="w-[58%] h-[58%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="Nord VPN Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">3.00 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:shield-check-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">Nord VPN</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Fast secure VPN access for privacy, streaming, and safe browsing.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Nord VPN', '3.00 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#C9961A] uppercase tracking-widest">VPN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20. Surfshark VPN -->
+        <div class="dark-card p-3 flex flex-col group premium-shine" data-category="vpn">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/surfshark.png" onerror="this.src='assets/logos/surfshark.svg'" class="w-[58%] h-[58%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="Surfshark VPN Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">3.00 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:shield-check-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">Surfshark VPN</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Affordable VPN subscription for private browsing and streaming support.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Surfshark VPN', '3.00 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#C9961A] uppercase tracking-widest">VPN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 21. Express VPN -->
+        <div class="dark-card p-3 flex flex-col group premium-shine" data-category="vpn">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23e4002b'/%3E%3Ccircle cx='256' cy='256' r='178' fill='none' stroke='white' stroke-width='28' opacity='.95'/%3E%3Cpath d='M164 320L234 136h54l-44 112h100L206 392l42-112h-84z' fill='white'/%3E%3C/svg%3E" class="w-[58%] h-[58%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="Express VPN Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">3.00 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:shield-check-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">Express VPN</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Premium VPN access for fast servers, privacy, and streaming use.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Express VPN', '3.00 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#C9961A] uppercase tracking-widest">VPN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 22. Proton VPN -->
+        <div class="dark-card p-3 flex flex-col group premium-shine" data-category="vpn">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden mb-3 relative bg-[#0F0F13] flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/proton-vpn.png" onerror="this.src='assets/logos/proton-vpn.svg'" class="w-[58%] h-[58%] object-contain drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="Proton VPN Logo" />
+            <div class="absolute top-4 right-4 bg-[#E6B832] text-[#1A1A1A] text-[10px] font-black px-3 py-1.5 rounded-lg z-20 shadow-md">3.00 $</div>
+            <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+              <iconify-icon icon="solar:shield-check-bold" class="text-[#C9961A] text-[10px]"></iconify-icon>
+              <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex flex-col flex-1">
+            <h3 class="text-sm font-black uppercase text-[#1C1812] mb-2">Proton VPN</h3>
+            <p class="text-[11px] text-[#7A6A52] mb-6">Secure VPN subscription for encrypted browsing and privacy protection.</p>
+            <div class="mt-auto flex items-center justify-between">
+              <button onclick="openOrderModal('Proton VPN', '3.00 $', '1 Month')" class="btn-gold px-6 py-2.5 rounded-xl text-[9px] uppercase">Buy Now</button>
+              <span class="text-[9px] font-bold text-[#C9961A] uppercase tracking-widest">VPN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Search Tags + SEO Content -->
+      <section class="mt-10 seo-section" aria-label="Popular Search Tags">
+        <h2 class="text-2xl font-black text-[#1C1812] mb-3 tracking-tight">Popular Search Tags</h2>
+        <p class="text-sm text-[#7A6A52] font-semibold leading-relaxed mb-6 max-w-4xl">
+          Searchable product tags for SHYKHOTT digital subscriptions, OTT deals, VPN plans, IPTV, AI tools, design tools, music premium accounts and instant WhatsApp setup.
+        </p>
+        <div class="seo-keyword-cloud flex flex-wrap gap-3">
+          <span class="search-tag-chip">SHYKHOTT</span>
+          <span class="search-tag-chip">Premium digital store</span>
+          <span class="search-tag-chip">OTT subscription website</span>
+          <span class="search-tag-chip">Subscription based website</span>
+          <span class="search-tag-chip">Affordable digital subscriptions</span>
+          <span class="search-tag-chip">Streaming account deals</span>
+          <span class="search-tag-chip">Cheap Netflix deals</span>
+          <span class="search-tag-chip">Netflix Premium</span>
+          <span class="search-tag-chip">Private Netflix account</span>
+          <span class="search-tag-chip">Spotify Premium deals</span>
+          <span class="search-tag-chip">YouTube Premium deals</span>
+          <span class="search-tag-chip">YT Premium account</span>
+          <span class="search-tag-chip">Disney Plus deals</span>
+          <span class="search-tag-chip">Prime Video deals</span>
+          <span class="search-tag-chip">HBO Max deals</span>
+          <span class="search-tag-chip">Netflix Prime combo</span>
+          <span class="search-tag-chip">Ultimate Combo deal</span>
+          <span class="search-tag-chip">ChatGPT Plus deals</span>
+          <span class="search-tag-chip">GPT Plus Private</span>
+          <span class="search-tag-chip">GPT Plus Shared</span>
+          <span class="search-tag-chip">AI tools subscription</span>
+          <span class="search-tag-chip">Google AI Pro deals</span>
+          <span class="search-tag-chip">Google AI Pro 12M</span>
+          <span class="search-tag-chip">Google AI Pro 18M</span>
+          <span class="search-tag-chip">Canva Pro deals</span>
+          <span class="search-tag-chip">CapCut Pro deals</span>
+          <span class="search-tag-chip">Adobe CC deals</span>
+          <span class="search-tag-chip">Midjourney deals</span>
+          <span class="search-tag-chip">ElevenLabs subscription</span>
+          <span class="search-tag-chip">11LABS Voice</span>
+          <span class="search-tag-chip">IPTV Premium deals</span>
+          <span class="search-tag-chip">IPTV monthly plan</span>
+          <span class="search-tag-chip">Instant WhatsApp support</span>
+          <span class="search-tag-chip">Fast activation support</span>
+          <span class="search-tag-chip">Best VPN deals</span>
+          <span class="search-tag-chip">VPN subscription deals</span>
+          <span class="search-tag-chip">Cheap VPN deals</span>
+          <span class="search-tag-chip">Premium VPN subscription</span>
+          <span class="search-tag-chip">Nord VPN deals</span>
+          <span class="search-tag-chip">Cheap Nord VPN</span>
+          <span class="search-tag-chip">NordVPN subscription</span>
+          <span class="search-tag-chip">Surfshark VPN deals</span>
+          <span class="search-tag-chip">Cheap Surfshark VPN</span>
+          <span class="search-tag-chip">Express VPN deals</span>
+          <span class="search-tag-chip">Cheap Express VPN</span>
+          <span class="search-tag-chip">Proton VPN deals</span>
+          <span class="search-tag-chip">Cheap Proton VPN</span>
+          <span class="search-tag-chip">VPN for streaming</span>
+          <span class="search-tag-chip">VPN for Netflix</span>
+          <span class="search-tag-chip">VPN privacy protection</span>
+          <span class="search-tag-chip">Secure VPN subscription</span>
+          <span class="search-tag-chip">Fast VPN access</span>
+          <span class="search-tag-chip">Private VPN account</span>
+          <span class="search-tag-chip">Online VPN deals</span>
+          <span class="search-tag-chip">Trusted VPN store</span>
+        </div>
+      </section>
+
+      <!-- SEO Content Under Products -->
+      <section id="seo-content" class="seo-section mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6" aria-label="SHYKHOTT SEO Content">
+        <div class="seo-card lg:col-span-2">
+          <h2 class="text-3xl sm:text-4xl font-black gold-glow-text mb-5 tracking-tight">SHYKHOTT Premium OTT Deals & Digital Subscriptions</h2>
+          <p>
+            SHYKHOTT is a premium digital store for affordable OTT subscriptions, streaming accounts, IPTV Premium, VPN subscriptions, AI tools, design tools and music premium plans. Customers can browse Netflix Premium, Private Netflix, Prime Video, Disney Plus, HBO Max, Spotify Premium, YouTube Premium, Canva Pro, CapCut Pro, Adobe CC, Midjourney, ChatGPT Plus, Google AI Pro, 11LABS Voice, Nord VPN, Surfshark VPN, Express VPN and Proton VPN in one clean store.
+          </p>
+          <p class="mt-4">
+            Every product is organized with searchable categories and product tags so users can quickly find movies, OTT accounts, IPTV, AI tools, design subscriptions, music plans and VPN deals. Orders are handled through WhatsApp for quick support, easy confirmation and fast setup guidance.
+          </p>
+        </div>
+        <div class="seo-card">
+          <h3>Why Choose SHYKHOTT?</h3>
+          <ul class="space-y-2 list-disc pl-5">
+            <li>Premium digital subscriptions at affordable prices.</li>
+            <li>Instant WhatsApp support and manual setup guidance.</li>
+            <li>OTT, VPN, IPTV, AI, design and music plans in one place.</li>
+            <li>Clean category filters and searchable product cards.</li>
+          </ul>
+        </div>
+        <div class="seo-card">
+          <h3>OTT & Streaming Accounts</h3>
+          <p>Find Netflix Premium, Private Netflix, Prime Video, Disney Plus, HBO Max and combo streaming deals for movies, shows and entertainment lovers.</p>
+        </div>
+        <div class="seo-card">
+          <h3>VPN Subscriptions</h3>
+          <p>Get affordable VPN deals including Nord VPN, Surfshark VPN, Express VPN and Proton VPN for privacy, safe browsing and streaming support.</p>
+        </div>
+        <div class="seo-card">
+          <h3>AI, Design & Music Tools</h3>
+          <p>Browse ChatGPT Plus, Google AI Pro, Midjourney, 11LABS Voice, Canva Pro, CapCut Pro, Adobe CC, Spotify Premium and YouTube Premium.</p>
+        </div>
+      </section>
+
+      <!-- About Us -->
+      <section id="about-us" class="seo-section mt-10 seo-card" aria-label="About SHYKHOTT">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          <div>
+            <span class="badge-gold text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest">About Us</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-[#1C1812] mt-5 mb-4 tracking-tight">About SHYKHOTT</h2>
+          </div>
+          <div class="lg:col-span-2">
+            <p>
+              SHYKHOTT is a luxury digital subscription store built for customers who want quick access to premium entertainment, productivity and privacy services. Our goal is to provide a simple shopping experience for OTT deals, VPN subscriptions, IPTV, AI tools, design tools and music premium accounts with fast WhatsApp assistance.
+            </p>
+            <p class="mt-4">
+              From Netflix Premium and Prime Video to Nord VPN, Surfshark VPN, Express VPN, Proton VPN, ChatGPT Plus, Canva Pro and Google AI Pro, SHYKHOTT keeps popular digital products in one searchable catalog.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Refund Policy -->
+      <section id="refund-policy" class="seo-section mt-8 seo-card" aria-label="Refund Policy">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          <div>
+            <span class="badge-gold text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest">Refund Policy</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-[#1C1812] mt-5 mb-4 tracking-tight">Refund Policy</h2>
+          </div>
+          <div class="lg:col-span-2">
+            <p>
+              If a purchased digital product is not working after delivery, contact SHYKHOTT support on WhatsApp with your order details and proof of issue. Our team will check the account or subscription and provide a replacement, support fix or refund decision according to the product condition.
+            </p>
+            <ul class="space-y-2 list-disc pl-5 mt-4">
+              <li>Refund requests should be made as soon as the issue appears.</li>
+              <li>Used, changed, misused or shared account details may not qualify for refund.</li>
+              <li>For digital products, replacement or support fix is preferred when possible.</li>
+              <li>Final refund approval depends on verification by SHYKHOTT support.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Us -->
+      <section id="contact-us" class="seo-section mt-8 seo-card" aria-label="Contact SHYKHOTT">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          <div>
+            <span class="badge-gold text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest">Contact Us</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-[#1C1812] mt-5 mb-4 tracking-tight">Contact SHYKHOTT</h2>
+          </div>
+          <div class="lg:col-span-2">
+            <p>
+              Need help with Netflix, IPTV, VPN, AI tools, design subscriptions or music premium accounts? Contact SHYKHOTT on WhatsApp for product details, availability and quick order support.
+            </p>
+            <div class="mt-6 contact-actions">
+              <a href="https://wa.me/923357740265" target="_blank" rel="noopener noreferrer" class="contact-btn-outline px-7 py-4 rounded-2xl text-[10px] uppercase tracking-widest text-center flex items-center justify-center gap-3 font-black transition">
+                <iconify-icon icon="logos:whatsapp-icon"></iconify-icon>
+                WhatsApp
+              </a>
+              <a href="#fullProductGrid" class="contact-btn-outline px-7 py-4 rounded-2xl text-[10px] uppercase tracking-widest text-center flex items-center justify-center gap-3 font-black transition">
+                Browse Products
+              </a>
+              <a href="https://www.instagram.com/shykhott?igsh=MW5zbnRxNHk5NnkxaA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="contact-btn-outline px-7 py-4 rounded-2xl text-[10px] uppercase tracking-widest text-center flex items-center justify-center gap-3 font-black transition">
+                <iconify-icon icon="skill-icons:instagram"></iconify-icon>
+                Instagram
+              </a>
+              <a href="https://www.facebook.com/share/1CcDrH8zH7/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="contact-btn-outline px-7 py-4 rounded-2xl text-[10px] uppercase tracking-widest text-center flex items-center justify-center gap-3 font-black transition">
+                <iconify-icon icon="logos:facebook"></iconify-icon>
+                Facebook
+              </a>
+              <a href="https://www.tiktok.com/@shykhott" target="_blank" rel="noopener noreferrer" class="contact-btn-outline px-7 py-4 rounded-2xl text-[10px] uppercase tracking-widest text-center flex items-center justify-center gap-3 font-black transition">
+                <iconify-icon icon="logos:tiktok-icon"></iconify-icon>
+                TikTok
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-[#FBF7EE] py-10 sm:py-12 mt-12 border-t border-[rgba(201,150,26,0.18)]">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-2xl gold-glow-text mb-2">SHYKHOTT</h2>
+        <p class="text-[10px] font-black text-[#9A8870] uppercase tracking-[0.3em] mb-6">Luxury Partner of SHYKHOTT Ecosystem</p>
+        <div class="flex flex-wrap justify-center gap-5 sm:gap-10 mb-6 text-[10px] font-black uppercase tracking-[0.2em]">
+          <a href="#about-us" class="text-[#7A6A52] hover:text-[#C9961A] transition">About Us</a>
+          <a href="#refund-policy" class="text-[#7A6A52] hover:text-[#C9961A] transition">Refund Policy</a>
+          <a href="#contact-us" class="text-[#7A6A52] hover:text-[#C9961A] transition">Contact Us</a>
+          <a href="https://wa.me/923357740265" class="text-[#7A6A52] hover:text-[#C9961A] transition">WhatsApp</a>
+        </div>
+        <p class="text-[10px] text-[#9A8870] font-bold tracking-[0.2em]">© 2026 SHYKHOTT. ALL RIGHTS RESERVED.</p>
+      </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="productDetailModal" class="fixed inset-0 z-[100] hidden flex-col modal-blur overflow-y-auto w-full h-full p-6">
+      <div class="max-w-4xl mx-auto w-full bg-[#FBF7EE] rounded-[48px] shadow-[0_24px_80px_rgba(140,100,0,0.18)] p-8 sm:p-16 relative border border-[rgba(201,150,26,0.22)]">
+        <button onclick="closeProductModal()" class="modal-back-btn mb-6"><span class="text-lg">←</span> Back</button>
+        <button onclick="closeProductModal()" class="absolute top-8 right-8 text-[#9A8870] hover:text-[#C9961A] transition">
+          <iconify-icon icon="solar:close-circle-bold" class="text-3xl"></iconify-icon>
+        </button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div class="bg-[#0F0F13] rounded-[40px] aspect-[4/3] flex items-center justify-center overflow-hidden shadow-inner relative border border-[rgba(201,150,26,0.12)]">
+            <img loading="lazy" decoding="async" id="detailImg" src="" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <span class="text-[#C9961A] text-[10px] font-black uppercase tracking-[0.3em] mb-4 block">Premium Service</span>
+            <h2 id="detailTitle" class="text-4xl font-black text-[#1C1812] mb-6 uppercase tracking-tighter"></h2>
+            <div id="durationContainer" class="space-y-3 mb-10"></div>
+            <div class="flex items-end justify-between mb-8 pb-8 border-b border-[rgba(201,150,26,0.14)]">
+              <span class="text-xs font-bold text-[#7A6A52] uppercase">Total Price</span>
+              <span id="detailPrice" class="text-4xl gold-glow-text"></span>
+            </div>
+            <button onclick="showConfirmModal()" class="w-full btn-gold py-5 rounded-2xl text-[10px] uppercase tracking-widest">Continue to WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Modal / Mini Cart -->
+    <div id="confirmModal" class="fixed inset-0 z-[200] hidden items-start justify-center bg-[#0A0A0A]/90 backdrop-blur-md p-2 sm:p-4 overflow-y-auto">
+      <div class="cart-modal-card bg-[#FBF7EE] border border-[rgba(201,150,26,0.22)] w-full max-w-3xl rounded-[28px] sm:rounded-[36px] p-4 sm:p-7 shadow-[0_24px_80px_rgba(140,100,0,0.18)] relative my-2 sm:my-4">
+        <button onclick="hideConfirmModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full border border-[rgba(201,150,26,0.22)] bg-[#F8F3E8] text-[#6B5C48] hover:text-[#8B6400] hover:border-[rgba(201,150,26,0.55)] transition flex items-center justify-center text-2xl leading-none" aria-label="Close cart">×</button>
+
+        <button onclick="hideConfirmModal()" class="modal-back-btn mb-2"><span class="text-lg">←</span> Back</button>
+        <div class="cart-compact-header flex items-start gap-4 pr-10">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 bg-[#C9961A]/10 rounded-2xl flex items-center justify-center text-[#C9961A] text-2xl sm:text-3xl border border-[#C9961A]/20 shrink-0">
+            <iconify-icon icon="solar:bag-check-bold"></iconify-icon>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-[#1C1812] mb-1 uppercase tracking-tighter">Confirm Your Order</h3>
+            <p class="text-[10px] sm:text-xs text-[#7A6A52] uppercase tracking-widest font-bold leading-relaxed">Mini cart: add multiple products, change quantity, then send one WhatsApp order.</p>
+          </div>
+        </div>
+
+        <div id="cartItemsWrap" class="cart-scroll-area space-y-3 mb-3"></div>
+
+        <div id="emptyCartNotice" class="hidden bg-[#F8F3E8] rounded-3xl border border-[rgba(201,150,26,0.16)] p-8 text-center mb-5">
+          <p class="text-sm font-black text-[#1C1812] uppercase tracking-widest mb-2">Your cart is empty</p>
+          <p class="text-xs text-[#9A8870] font-bold">Click Add More Products and select products from the list below.</p>
+        </div>
+
+        <div class="bg-[#F8F3E8] rounded-2xl p-4 border border-[rgba(201,150,26,0.16)] flex items-center justify-between mb-3">
+          <span class="text-xs sm:text-sm text-[#6B5C48] font-black uppercase tracking-widest">Grand Total:</span>
+          <span id="cartGrandTotal" class="text-2xl sm:text-3xl text-[#8B6400] font-black">0.00 $</span>
+        </div>
+
+        <div id="inlineProductPanel" class="hidden bg-[#F8F3E8] rounded-2xl p-4 border border-[rgba(201,150,26,0.16)] mb-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h4 class="text-[#1C1812] text-sm font-black uppercase tracking-widest">Add Products</h4>
+              <p class="text-[10px] text-[#9A8870] font-bold uppercase tracking-widest mt-1">Select products here, without leaving this window.</p>
+            </div>
+            <button onclick="toggleProductList(false)" class="text-[#9A8870] hover:text-[#8B6400] text-[10px] font-black uppercase tracking-widest">Close List</button>
+          </div>
+          <input id="cartProductSearch" type="text" placeholder="Search product..." class="w-full bg-[#FDF8EC] border border-[#E0CFA0] text-[#1A1410] rounded-2xl px-5 py-4 text-xs font-bold focus:outline-none focus:border-[#8B6400] transition-all placeholder-[#B0A080] mb-4" oninput="renderInlineProducts()" />
+          <div id="inlineProductList" class="inline-product-list space-y-3"></div>
+        </div>
+
+        <div class="cart-actions-sticky grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button onclick="toggleProductList(true)" class="w-full py-4 rounded-2xl text-xs uppercase tracking-widest font-black border border-[rgba(201,150,26,0.3)] bg-white text-[#6B5C48] hover:border-[#C9961A] hover:text-[#8B6400] transition flex items-center justify-center gap-2">
+            <span class="text-xl leading-none">+</span> Add More Products
+          </button>
+          <button id="finalConfirmBtn" onclick="sendCartToWhatsApp()" class="w-full py-4 btn-gold rounded-2xl text-xs uppercase tracking-widest flex items-center justify-center gap-2">
+            <iconify-icon icon="ic:baseline-whatsapp" class="text-xl"></iconify-icon> Send Order
+          </button>
+        </div>
+
+        <button onclick="clearCart()" class="block mx-auto text-[#9A8870] text-[10px] font-black uppercase tracking-widest hover:text-[#8B6400] transition">Clear Cart</button>
+      </div>
+    </div>
+
+
+
+    <!-- Today Discounts are now shown directly on product cards. -->
+    <!-- Cart Floating Button -->
+    <button onclick="openCartOnly()" class="cart-floating-btn" aria-label="Open mini cart">
+      <iconify-icon icon="solar:cart-large-2-bold" class="text-3xl"></iconify-icon>
+      <span id="floatingCartCount" class="cart-count-badge hidden">0</span>
+    </button>
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/923357740265" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(37,211,102,0.3)] hover:-translate-y-2 transition-all z-[90] group border border-white/10">
+      <iconify-icon icon="ic:baseline-whatsapp" class="text-3xl group-hover:scale-110 transition-transform"></iconify-icon>
+    </a>
+
+    <script>
+      const WHATSAPP_NUMBER = '923357740265';
+      let orderData = { name: '', price: '', duration: '1 Month' };
+      let cartItems = [];
+
+      const GOOGLE_BONUS_PRODUCT = 'Amazon Prime Full Account FREE';
+      const PLAN_OVERRIDES = {
+          'Google AI Pro 12M': [
+              { l: '12 Months', p: '33.30', official: '100.00', bonus: GOOGLE_BONUS_PRODUCT }
+          ],
+          'Google AI Pro 18M': [
+              { l: '18 Months', p: '49.90', official: '150.00', bonus: GOOGLE_BONUS_PRODUCT }
+          ],
+          'IPTV Premium': [
+              { l: '1 Month', p: '3.00' },
+              { l: '3 Months', p: '9.00' },
+              { l: '6 Months', p: '18.00' },
+              { l: '12 Months', p: '36.00' }
+          ],
+          'CapCut Pro': [
+              { l: '1 Month', p: '2.90', official: '5.00' }
+          ],
+          'Nord VPN': [
+              { l: '1 Month', p: '3.00' }
+          ],
+          'Surfshark VPN': [
+              { l: '1 Month', p: '3.00' }
+          ],
+          'Express VPN': [
+              { l: '1 Month', p: '3.00' }
+          ],
+          'Proton VPN': [
+              { l: '1 Month', p: '3.00' }
+          ]
+      };
+
+
+      function moneyToNumber(price) {
+          const parsed = parseFloat(String(price).replace(/[^0-9.]/g, ''));
+          return isNaN(parsed) ? 0 : parsed;
+      }
+
+      function formatMoney(amount) {
+          return Number(amount || 0).toFixed(2) + ' $';
+      }
+
+      function safeText(value) {
+          return String(value || '').replace(/'/g, "\\'");
+      }
+
+      function getProductImageByName(name) {
+          let foundSrc = '';
+          let isCover = false;
+          document.querySelectorAll('#fullProductGrid .dark-card').forEach(c => {
+              const titleEl = c.querySelector('h3');
+              if (!titleEl) return;
+              const h3Text = titleEl.textContent.trim().toLowerCase();
+              if (h3Text === String(name).toLowerCase()) {
+                  const imgEl = c.querySelector('img');
+                  if (imgEl) {
+                      foundSrc = imgEl.src;
+                      if (imgEl.classList.contains('object-cover')) isCover = true;
+                  }
+              }
+          });
+          return { src: foundSrc, isCover };
+      }
+
+      function getAllProductsFromCards() {
+          const products = [];
+          document.querySelectorAll('#fullProductGrid .dark-card').forEach(card => {
+              const titleEl = card.querySelector('h3');
+              const priceEl = card.querySelector('.discount-price') || card.querySelector('.absolute.top-4.right-4');
+              const buttonEl = card.querySelector('button[onclick*="openOrderModal"]');
+              const imgEl = card.querySelector('img');
+              if (!titleEl || !priceEl || !buttonEl) return;
+
+              const title = titleEl.textContent.trim();
+              const price = priceEl.textContent.trim();
+              const onclickText = buttonEl.getAttribute('onclick') || '';
+              const durationMatch = onclickText.match(/openOrderModal\('.*?',\s*'.*?',\s*'(.*?)'\)/);
+              const duration = durationMatch ? durationMatch[1] : '1 Month';
+              const category = card.getAttribute('data-category') || '';
+              const officialPrice = card.getAttribute('data-official-price') || '';
+              products.push({
+                  name: title,
+                  price,
+                  duration,
+                  category,
+                  officialPrice,
+                  img: imgEl ? imgEl.src : ''
+              });
+          });
+          return products;
+      }
+
+      function openOrderModal(name, price, duration) {
+          orderData.name = name;
+          orderData.price = price;
+          orderData.duration = duration || '1 Month';
+          orderData.bonus = (name.includes('Google AI Pro')) ? GOOGLE_BONUS_PRODUCT : '';
+          document.getElementById('detailTitle').innerText = name;
+          document.getElementById('detailPrice').innerText = price;
+
+          const imageData = getProductImageByName(name);
+          const detailImg = document.getElementById('detailImg');
+          if (imageData.src) {
+              detailImg.src = imageData.src;
+              detailImg.style.display = 'block';
+              if (imageData.isCover) {
+                  detailImg.className = 'w-full h-full object-cover opacity-90';
+              } else {
+                  detailImg.className = 'w-[60%] h-[60%] object-contain drop-shadow-2xl absolute';
+              }
+          } else {
+              detailImg.style.display = 'none';
+          }
+
+          const container = document.getElementById('durationContainer');
+          container.innerHTML = '';
+          const basePrice = moneyToNumber(price);
+          const plans = PLAN_OVERRIDES[name] || [
+              { l: '1 Month', p: basePrice.toFixed(2) },
+              { l: '3 Months', p: (basePrice * 3 * 0.9).toFixed(2) },
+              { l: '6 Months', p: (basePrice * 6 * 0.85).toFixed(2) }
+          ];
+
+          plans.forEach((p, i) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = `w-full plan-btn flex justify-between p-5 rounded-2xl border transition-all ${i === 0 ? 'border-[#C9961A] bg-[rgba(201,150,26,0.08)]' : 'border-[rgba(201,150,26,0.2)] hover:border-[#C9961A]'}`;
+              btn.onclick = () => {
+                  document.querySelectorAll('.plan-btn').forEach(b => b.className = 'w-full plan-btn flex justify-between p-5 rounded-2xl border border-[rgba(201,150,26,0.2)] hover:border-[#C9961A] transition-all');
+                  btn.className = 'w-full plan-btn flex justify-between p-5 rounded-2xl border border-[#C9961A] bg-[rgba(201,150,26,0.08)] transition-all';
+                  document.getElementById('detailPrice').innerText = p.p + ' $';
+                  orderData.price = p.p + ' $';
+                  orderData.duration = p.l;
+                  orderData.bonus = p.bonus || ((name.includes('Google AI Pro')) ? GOOGLE_BONUS_PRODUCT : '');
+              };
+              btn.innerHTML = `<span class="text-[10px] font-black uppercase text-[#1C1812]">${p.l}${p.bonus ? '<span class="block text-[8px] text-green-600 mt-1">+ FREE PRIME</span>' : ''}</span><span class="text-right"><span class="text-[#8B6400] font-black">${p.p} $</span>${p.official ? '<span class="block text-[9px] text-[#9A8870] line-through">' + p.official + ' $</span>' : ''}</span>`;
+              container.appendChild(btn);
+          });
+
+          const detailButton = document.querySelector('#productDetailModal button[onclick="showConfirmModal()"]');
+          if (detailButton) detailButton.innerText = 'Add to Cart / Continue';
+
+          document.getElementById('productDetailModal').classList.remove('hidden');
+          document.getElementById('productDetailModal').classList.add('flex');
+          document.body.style.overflow = 'hidden';
+      }
+
+      function closeProductModal() {
+          document.getElementById('productDetailModal').classList.add('hidden');
+          document.getElementById('productDetailModal').classList.remove('flex');
+          if (document.getElementById('confirmModal').classList.contains('hidden')) {
+              document.body.style.overflow = '';
+          }
+      }
+
+      function addToCart(name, price, duration, qty = 1, bonus = '') {
+          const itemBonus = bonus || ((String(name).includes('Google AI Pro')) ? GOOGLE_BONUS_PRODUCT : '');
+          const itemKey = `${name}__${duration}__${moneyToNumber(price).toFixed(2)}__${itemBonus}`;
+          const existing = cartItems.find(item => item.key === itemKey);
+          if (existing) {
+              existing.qty += qty;
+          } else {
+              cartItems.push({
+                  key: itemKey,
+                  name,
+                  price: moneyToNumber(price),
+                  duration: duration || '1 Month',
+                  bonus: itemBonus,
+                  qty
+              });
+          }
+          renderCart();
+      }
+
+      function showConfirmModal() {
+          const activeOrderData = window.orderData && window.orderData.name ? window.orderData : orderData;
+          const addItem = typeof window.addToCart === 'function' ? window.addToCart : addToCart;
+          if (activeOrderData.name) {
+              addItem(activeOrderData.name, activeOrderData.price, activeOrderData.duration, 1, activeOrderData.bonus || '');
+          }
+          closeProductModal();
+          toggleProductList(false);
+          document.getElementById('confirmModal').classList.remove('hidden');
+          document.getElementById('confirmModal').classList.add('flex');
+          document.body.style.overflow = 'hidden';
+      }
+
+      function openCartOnly() {
+          renderCart();
+          document.getElementById('confirmModal').classList.remove('hidden');
+          document.getElementById('confirmModal').classList.add('flex');
+          document.body.style.overflow = 'hidden';
+      }
+
+      function hideConfirmModal() {
+          document.getElementById('confirmModal').classList.add('hidden');
+          document.getElementById('confirmModal').classList.remove('flex');
+          toggleProductList(false);
+          document.body.style.overflow = '';
+      }
+
+      function changeCartQty(key, delta) {
+          const item = cartItems.find(i => i.key === key);
+          if (!item) return;
+          item.qty += delta;
+          if (item.qty <= 0) {
+              cartItems = cartItems.filter(i => i.key !== key);
+          }
+          renderCart();
+      }
+
+      function removeCartItem(key) {
+          cartItems = cartItems.filter(i => i.key !== key);
+          renderCart();
+      }
+
+      function clearCart() {
+          cartItems = [];
+          renderCart();
+      }
+
+      function getCartTotal() {
+          return cartItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      }
+
+      function renderCart() {
+          const wrap = document.getElementById('cartItemsWrap');
+          const emptyNotice = document.getElementById('emptyCartNotice');
+          const grandTotal = document.getElementById('cartGrandTotal');
+          const sendBtn = document.getElementById('finalConfirmBtn');
+          wrap.innerHTML = '';
+
+          if (cartItems.length === 0) {
+              emptyNotice.classList.remove('hidden');
+              sendBtn.disabled = true;
+              sendBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          } else {
+              emptyNotice.classList.add('hidden');
+              sendBtn.disabled = false;
+              sendBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+          }
+
+          cartItems.forEach(item => {
+              const itemTotal = item.price * item.qty;
+              const imageData = getProductImageByName(item.name);
+              const row = document.createElement('div');
+              row.className = 'cart-compact-row bg-[#F4EDD8] rounded-2xl p-4 border border-[#E0CFA0]';
+              row.innerHTML = `
+                <div class="flex items-start justify-between gap-4 mb-4">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-12 h-12 rounded-2xl bg-[#0F0F13] border border-[rgba(201,150,26,0.15)] flex items-center justify-center overflow-hidden shrink-0">
+                      ${imageData.src ? `<img loading="lazy" decoding="async" src="${imageData.src}" class="w-full h-full object-contain p-1" alt="${item.name}">` : '<iconify-icon icon="solar:box-bold" class="text-[#E6B832] text-2xl"></iconify-icon>'}
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="text-sm sm:text-base font-black text-[#1C1812] tracking-tight truncate">${item.name}</h4>
+                      <p class="text-[11px] text-[#9A8870] font-bold mt-1">${item.duration} • ${formatMoney(item.price)} each</p>
+                      ${item.bonus ? `<p class="text-[10px] text-green-600 font-black mt-1">+ ${item.bonus}</p>` : ''}
+                    </div>
+                  </div>
+                  <button onclick="removeCartItem('${safeText(item.key)}')" class="w-8 h-8 rounded-xl bg-white border border-[rgba(201,150,26,0.25)] text-[#9A8870] hover:text-[#8B6400] hover:border-[#C9961A] transition text-lg leading-none">×</button>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <button onclick="changeCartQty('${safeText(item.key)}', -1)" class="cart-qty-btn bg-white border border-[rgba(201,150,26,0.25)] text-[#6B5C48] hover:border-[#C9961A] hover:text-[#8B6400] transition" aria-label="Decrease quantity">−</button>
+                    <span class="min-w-[28px] text-center text-lg font-black text-[#1C1812]">${item.qty}</span>
+                    <button onclick="changeCartQty('${safeText(item.key)}', 1)" class="cart-qty-btn bg-[#C9961A] text-white hover:bg-[#8B6400] transition" aria-label="Increase quantity">+</button>
+                  </div>
+                  <span class="text-[#C9961A] text-lg font-black">${formatMoney(itemTotal)}</span>
+                </div>
+              `;
+              wrap.appendChild(row);
+          });
+
+          grandTotal.innerText = formatMoney(getCartTotal());
+          updateCartBadges();
+      }
+
+      function toggleProductList(show) {
+          const panel = document.getElementById('inlineProductPanel');
+          if (!panel) return;
+          if (show) {
+              panel.classList.remove('hidden');
+              renderInlineProducts();
+              setTimeout(() => {
+                  const input = document.getElementById('cartProductSearch');
+                  if (input) input.focus();
+              }, 50);
+          } else {
+              panel.classList.add('hidden');
+          }
+      }
+
+      function renderInlineProducts() {
+          const list = document.getElementById('inlineProductList');
+          const search = (document.getElementById('cartProductSearch')?.value || '').toLowerCase().trim();
+          if (!list) return;
+          list.innerHTML = '';
+          const products = getAllProductsFromCards().filter(product => {
+              return product.name.toLowerCase().includes(search) || product.category.toLowerCase().includes(search);
+          });
+
+          if (products.length === 0) {
+              list.innerHTML = '<div class="text-center text-[#9A8870] text-xs font-bold py-6">No products found.</div>';
+              return;
+          }
+
+          products.forEach(product => {
+              const row = document.createElement('div');
+              row.className = 'flex items-center justify-between gap-3 bg-[#F4EDD8] rounded-2xl border border-[#E0CFA0] p-2.5';
+              row.innerHTML = `
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-12 h-12 rounded-xl bg-[#F0EAD8] border border-[rgba(201,150,26,0.2)] flex items-center justify-center overflow-hidden shrink-0">
+                    ${product.img ? `<img loading="lazy" decoding="async" src="${product.img}" class="w-full h-full object-contain p-1" alt="${product.name}">` : ''}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[#1C1812] text-xs font-black truncate">${product.name}</p>
+                    <p class="text-[#9A8870] text-[10px] font-bold mt-1">${product.duration} • ${product.officialPrice ? '<span class="line-through">' + product.officialPrice + '</span> → ' : ''}${product.price}</p>
+                    ${product.name.includes('Google AI Pro') ? '<p class="text-green-600 text-[9px] font-black mt-1 uppercase">Free Amazon Prime Full Account</p>' : ''}
+                  </div>
+                </div>
+                <button onclick="addToCart('${safeText(product.name)}', '${safeText(product.price)}', '${safeText(product.duration)}', 1, '${product.name.includes('Google AI Pro') ? GOOGLE_BONUS_PRODUCT : ''}')" class="shrink-0 bg-[#C9961A] text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase hover:bg-[#8B6400] transition">Add</button>
+              `;
+              list.appendChild(row);
+          });
+      }
+
+      function sendCartToWhatsApp() {
+          if (cartItems.length === 0) {
+              toggleProductList(true);
+              return;
+          }
+
+          const lines = cartItems.map((item, index) => {
+              return `${index + 1}. ${item.name}\n   Duration: ${item.duration}\n   Quantity: ${item.qty}\n   Price Each: ${formatMoney(item.price)}\n   Item Total: ${formatMoney(item.price * item.qty)}`;
+          }).join('\n\n');
+
+          const msg = `Hi SHYKHOTT, I want to order\n\n--- Order Details ---\n${lines}\n\nGrand Total: ${formatMoney(getCartTotal())}\n\n--- Payment Details ---\n🧾 Binance ID: 800330962\n🧾 PAYPAL ID: AbdullahAhmed527228\n\nSCREENSHOT MUST AFTER PAYMENT`;
+          window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      }
+
+
+      function updateCartBadges() {
+          const count = cartItems.reduce((sum, item) => sum + item.qty, 0);
+          ['navCartCount', 'floatingCartCount'].forEach(id => {
+              const el = document.getElementById(id);
+              if (!el) return;
+              el.innerText = count;
+              if (count > 0) el.classList.remove('hidden');
+              else el.classList.add('hidden');
+          });
+      }
+
+
+      // Today discounts are displayed directly on product cards. No launch popup or side tab is used.
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+              document.querySelectorAll('.filter-btn').forEach(b => {
+                  b.className = 'filter-btn shrink-0 bg-white border border-[rgba(201,150,26,0.22)] text-[#6B5C48] hover:text-[#8B6400] hover:border-[rgba(201,150,26,0.55)] px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition';
+              });
+              btn.className = 'filter-btn shrink-0 bg-[#C9961A] text-white px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-[0_0_15px_rgba(201,150,26,0.3)]';
+              const filter = btn.getAttribute('data-filter');
+              document.querySelectorAll('#fullProductGrid .dark-card').forEach(card => {
+                  if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                      card.style.display = 'flex';
+                  } else {
+                      card.style.display = 'none';
+                  }
+              });
+          });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+          const val = e.target.value.toLowerCase();
+          document.querySelectorAll('#fullProductGrid .dark-card').forEach(card => {
+              const title = card.querySelector('h3').innerText.toLowerCase();
+              card.style.display = title.includes(val) ? 'flex' : 'none';
+          });
+      });
+
+      function clearSearch() {
+          const input = document.getElementById('searchInput');
+          if (!input) return;
+          input.value = '';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.focus();
+      }
+      window.clearSearch = clearSearch;
+
+      const heroSlidesData = [
+          {
+              title: 'Netflix <br><span class="gold-glow-text">4K Premium</span>',
+              desc: 'Experience cinema-quality entertainment with Ultra HD. Secure your spot today for the ultimate viewing experience.',
+              bgStyle: 'radial-gradient(circle at 82% 22%, rgba(220, 38, 38, 0.16), transparent 20%), radial-gradient(circle at 92% 55%, rgba(220, 38, 38, 0.10), transparent 18%), linear-gradient(110deg, #EFE8D8 0%, #FBF7EE 50%, #F0E9DA 100%)',
+              art: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg',
+              glow: 'rgba(220, 38, 38, 0.45)',
+              btnName: 'Netflix Premium',
+              btnPrice: '3.99 $'
+          },
+          {
+              title: 'Spotify <br><span class="gold-glow-text">Premium</span>',
+              desc: 'Ad-free music, offline playback, high-res audio. Listen anywhere without interruptions.',
+              bgStyle: 'radial-gradient(circle at 82% 22%, rgba(34, 197, 94, 0.22), transparent 20%), radial-gradient(circle at 92% 55%, rgba(16, 185, 129, 0.16), transparent 18%), linear-gradient(110deg, #080808 0%, #0b1410 48%, #0c1018 100%)',
+              art: 'https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg',
+              glow: 'rgba(34, 197, 94, 0.45)',
+              btnName: 'Spotify Premium',
+              btnPrice: '3.00 $'
+          },
+          {
+              title: 'ChatGPT <br><span class="gold-glow-text">Plus</span>',
+              desc: 'Fully private GPT-4o & DALL-E 3. Enhance your productivity with next-gen AI.',
+              bgStyle: 'radial-gradient(circle at 82% 22%, rgba(34, 197, 94, 0.20), transparent 20%), radial-gradient(circle at 92% 55%, rgba(255, 255, 255, 0.10), transparent 18%), linear-gradient(110deg, #080808 0%, #0e1512 48%, #0c1018 100%)',
+              art: 'https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg',
+              glow: 'rgba(34, 197, 94, 0.35)',
+              btnName: 'GPT Plus Private',
+              btnPrice: '8.50 $'
+          }
+      ];
+
+      let currentHeroSlide = 0;
+      const heroSlideEl = document.getElementById('heroSlide');
+      const heroArtImgEl = document.getElementById('heroArtImg');
+      const heroArtGlowEl = document.getElementById('heroArtGlow');
+      let heroSlideTimer = null;
+
+      function updateHeroSlide(index) {
+          const slide = heroSlidesData[index];
+          if (!heroSlideEl || !slide) return;
+          heroSlideEl.style.opacity = '0.35';
+          setTimeout(() => {
+              heroSlideEl.style.background = slide.bgStyle;
+              if (heroArtImgEl) heroArtImgEl.src = slide.art;
+              if (heroArtGlowEl) heroArtGlowEl.style.background = slide.glow;
+              const heading = heroSlideEl.querySelector('h2');
+              const desc = heroSlideEl.querySelector('p');
+              const cta = heroSlideEl.querySelector('button');
+              if (heading) heading.innerHTML = slide.title;
+              if (desc) desc.innerHTML = slide.desc;
+              if (cta) cta.setAttribute('onclick', `openOrderModal('${slide.btnName}', '${slide.btnPrice}', '1 Month')`);
+              heroSlideEl.style.opacity = '1';
+          }, 280);
+      }
+
+      function nextSlide() {}
+      function prevSlide() {}
+
+      // Hero video → product sync. Order matches the video animation: Netflix, ChatGPT, Spotify.
+      const heroProducts = [
+          { name: 'Netflix Premium', price: '3.99 $' },
+          { name: 'GPT Plus Private', price: '8.50 $' },
+          { name: 'Spotify Premium', price: '3.00 $' }
+      ];
+      let currentHeroProduct = heroProducts[0];
+
+      function openHeroProduct() {
+          openOrderModal(currentHeroProduct.name, currentHeroProduct.price, '1 Month');
+      }
+      window.openHeroProduct = openHeroProduct;
+
+      (function syncHeroVideo() {
+          const video = document.getElementById('heroVideo');
+          const titleEl = document.getElementById('heroCtaTitle');
+          if (!video) return;
+          function update() {
+              const d = video.duration;
+              if (!d || isNaN(d)) return;
+              let idx = Math.floor((video.currentTime / d) * heroProducts.length);
+              if (idx < 0) idx = 0;
+              if (idx >= heroProducts.length) idx = heroProducts.length - 1;
+              if (heroProducts[idx] !== currentHeroProduct) {
+                  currentHeroProduct = heroProducts[idx];
+                  if (titleEl) titleEl.textContent = currentHeroProduct.name;
+              }
+          }
+          video.addEventListener('timeupdate', update);
+          video.addEventListener('loadedmetadata', update);
+      })();
+
+      renderCart();
+    </script>
+    <script>
+      (() => {
+        const DEFAULT_STATE = { code: 'USD', country: 'global', countryCode: 'GLOBAL', isPakistan: false };
+        const GEO_CACHE_KEY = 'shykhott-geo-v2';
+        const GEO_SESSION_KEY = 'shykhott-geo-session-v2';
+        const GEO_CACHE_MS = 6 * 60 * 60 * 1000;
+        const GEO_SESSION_MS = 6 * 60 * 60 * 1000;
+        const USD_PER_PKR_RATE = 285;
+        let activeFilter = 'all';
+        window.orderData = window.orderData || { name: '', price: '', duration: '1 Month', currencyCode: DEFAULT_STATE.code };
+        window.cartItems = Array.isArray(window.cartItems) ? window.cartItems : [];
+
+        const currentHost = String(window.location?.hostname || '').toLowerCase();
+        const currentProtocol = String(window.location?.protocol || '').toLowerCase();
+        const shouldCanonicalRedirect =
+          currentHost === 'www.shykhott.com' ||
+          (currentHost === 'shykhott.com' && currentProtocol !== 'https:');
+
+        if (shouldCanonicalRedirect) {
+          window.location.replace(`https://shykhott.com${window.location.pathname}${window.location.search}${window.location.hash}`);
+          return;
+        }
+
+        try {
+          localStorage.removeItem('shykhott-geo-v1');
+          sessionStorage.removeItem('shykhott-geo-session-v1');
+          localStorage.removeItem(GEO_CACHE_KEY);
+          sessionStorage.removeItem(GEO_SESSION_KEY);
+        } catch {}
+
+        const toUsd = (pkr) => Number((Number(pkr || 0) / USD_PER_PKR_RATE).toFixed(2));
+        const toPkr = (usd) => Math.round(Number(usd || 0) * USD_PER_PKR_RATE);
+        const formatUsd = (amount) => `${Number(amount || 0).toFixed(2)} $`;
+        const formatPkr = (amount) => `${Math.round(Number(amount || 0)).toLocaleString('en-PK')} PKR`;
+        const formatByCode = (amount, code) => code === 'PKR' ? formatPkr(amount) : formatUsd(amount);
+        const currentCurrencyCode = () => window.TheOttDealsCurrency?.state?.code || DEFAULT_STATE.code;
+        const escapeText = (value) => String(value || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+        const products = [
+          { name: 'CapCut Pro', aliases: [], category: 'design', duration: '1 Month', usdPrice: 2.9, pkrPrice: 999, officialUsdPrice: 5, officialPkrPrice: toPkr(5), description: 'Today Discount: official price 5$, discount price 2.9$. Premium templates & 4K export without watermark.', image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9d9d9%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23050505%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M132%20151h248L132%20361h248%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2237%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M380%20151H132l248%20210H132%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2237%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22440%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2254%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%3ECapCut%3C%2Ftext%3E%0A%3C%2Fsvg%3E", badge: 'Video Edit', featured: true },
+          { name: 'Netflix Premium', aliases: [], category: 'movies', duration: '1 Month', usdPrice: 3.99, pkrPrice: 350, description: '1 Month Ultra HD access on your personal profile.', image: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg', badge: 'Movies', logoClass: 'product-logo--wide' },
+          { name: 'Spotify Premium', aliases: [], category: 'music', duration: '1 Month', usdPrice: 3, pkrPrice: 300, description: 'Ad-free music, offline playback, high-res audio.', image: 'https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg', badge: 'Music', logoClass: 'product-logo--tall' },
+          { name: 'Canva Pro', aliases: [], category: 'design', duration: '1 Month', usdPrice: 2.49, pkrPrice: 350, description: 'Access millions of premium assets & AI tools.', image: 'https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/canva.png', badge: 'Design' },
+          { name: 'Midjourney V6', aliases: [], category: 'ai', duration: '1 Month', usdPrice: 8.99, pkrPrice: toPkr(8.99), description: 'Generate breathtaking AI art images.', image: 'https://upload.wikimedia.org/wikipedia/commons/e/e6/Midjourney_Emblem.png', badge: 'AI Tools' },
+          { name: 'Adobe CC', aliases: [], category: 'design', duration: '1 Month', usdPrice: 9.99, pkrPrice: toPkr(9.99), description: 'Complete creative suite for professionals.', image: 'https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/adobe-creative-cloud.png', badge: 'Studio' },
+          { name: 'Prime Video', aliases: [], category: 'movies', duration: '1 Month', usdPrice: 1.99, pkrPrice: 150, description: 'Full private account with 4K streaming.', image: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Prime_Video.png', badge: 'Movies', logoClass: 'product-logo--wide' },
+          { name: 'HBO Max', aliases: [], category: 'movies', duration: '1 Month', usdPrice: 3, pkrPrice: 450, description: 'Warner Bros, HBO & DC content.', image: 'https://upload.wikimedia.org/wikipedia/commons/1/17/HBO_Max_Logo.svg', badge: 'OTT', logoClass: 'product-logo--wide' },
+          { name: 'Disney+', aliases: [], category: 'movies', duration: '1 Month', usdPrice: 3.59, pkrPrice: 650, description: 'Marvel, Star Wars & Pixar magic.', image: 'https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg', badge: 'Movies', logoClass: 'product-logo--wide' },
+          { name: 'Private Netflix', aliases: [], category: 'movies', duration: '1 Month', usdPrice: 9, pkrPrice: 1800, description: 'Fully private 4K UHD account. All access.', image: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg', badge: 'VIP', logoClass: 'product-logo--wide' },
+          { name: 'YT Premium', aliases: [], category: 'music', duration: '1 Month', usdPrice: 3, pkrPrice: 400, description: 'Ad-free videos & YT Music access.', image: 'https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg', badge: 'Music', logoClass: 'product-logo--wide' },
+          { name: 'GPT Plus Private', aliases: [], category: 'ai', duration: '1 Month', usdPrice: 8.5, pkrPrice: toPkr(8.5), description: 'Fully private GPT-4o & DALL-E 3.', image: 'https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg', badge: 'AI Tools', logoClass: 'product-logo--tall' },
+          { name: 'GPT Plus Shared', aliases: [], category: 'ai', duration: '1 Month', usdPrice: 3.59, pkrPrice: toPkr(3.59), description: 'Premium AI access at budget price.', image: 'https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg', badge: 'AI Tools', logoClass: 'product-logo--tall' },
+          { name: 'Google AI Pro 12M', aliases: [], category: 'ai', duration: '12 Months', usdPrice: 33.3, pkrPrice: toPkr(33.3), officialUsdPrice: 100, officialPkrPrice: toPkr(100), description: 'Today Discount: official price 100$, discount price 33.3$. Bonus: Amazon Prime full account free.', image: 'https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg', badge: 'Yearly', bonus: 'Amazon Prime Full Account FREE', featured: true, logoClass: 'product-logo--tall' },
+          { name: 'Google AI Pro 18M', aliases: [], category: 'ai', duration: '18 Months', usdPrice: 49.9, pkrPrice: toPkr(49.9), officialUsdPrice: 150, officialPkrPrice: toPkr(150), description: 'Today Discount: official price 150$, discount price 49.9$. Bonus: Amazon Prime full account free.', image: 'https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg', badge: 'AI Tools', bonus: 'Amazon Prime Full Account FREE', featured: true, logoClass: 'product-logo--tall' },
+          { name: '11LABS Voice', aliases: [], category: 'ai', duration: '1 Month', usdPrice: 10.7, pkrPrice: toPkr(10.7), description: 'Premium AI voice cloning & speech with 131K credits.', image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2292%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%3Crect%20x%3D%2254%22%20y%3D%2258%22%20width%3D%22408%22%20height%3D%22396%22%20rx%3D%2254%22%20fill%3D%22%23050505%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23ffffff%22%3E%0A%20%20%20%20%3Crect%20x%3D%22102%22%20y%3D%22143%22%20width%3D%2230%22%20height%3D%22226%22%20rx%3D%228%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22155%22%20y%3D%22114%22%20width%3D%2230%22%20height%3D%22285%22%20rx%3D%228%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22210%22%20y%3D%22167%22%20width%3D%2230%22%20height%3D%22179%22%20rx%3D%228%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22265%22%20y%3D%22132%22%20width%3D%2230%22%20height%3D%22249%22%20rx%3D%228%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Ctext%20x%3D%22320%22%20y%3D%22253%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2282%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%3E11%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2298%22%20y%3D%22424%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2266%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%3ELabs%3C%2Ftext%3E%0A%3C%2Fsvg%3E", badge: 'AI Tools', logoClass: 'product-logo--wide' },
+          { name: 'Ultimate Combo', aliases: [], category: 'movies', duration: '1 Month', usdPrice: 4.3, pkrPrice: toPkr(4.3), description: 'Netflix + Prime Video in one bundle.', image: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Prime_Video.png', badge: 'Hot Deal', featured: true, logoClass: 'product-logo--wide' },
+          { name: 'IPTV Premium', aliases: [], category: 'iptv', duration: '1 Month', usdPrice: 3, pkrPrice: 400, description: 'Today Discount: IPTV monthly plan from 3$. Contact on WhatsApp for longer plans and custom setup.', image: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300d4ff%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.52%22%20stop-color%3D%22%2322c55e%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffd700%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23050505%22%2F%3E%0A%20%20%3Crect%20x%3D%2276%22%20y%3D%22110%22%20width%3D%22360%22%20height%3D%22240%22%20rx%3D%2232%22%20fill%3D%22none%22%20stroke%3D%22url%28%23a%29%22%20stroke-width%3D%2224%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M180%20400h152M256%20350v50%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M124%20182c38-34%2090-52%20132-52s94%2018%20132%2052%22%20fill%3D%22none%22%20stroke%3D%22%23ffd700%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.95%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M158%20220c26-22%2062-34%2098-34s72%2012%2098%2034%22%20fill%3D%22none%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.95%22%2F%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22302%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2270%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%3EIPTV%3C%2Ftext%3E%0A%3C%2Fsvg%3E", badge: 'IPTV', featured: true },
+          { name: 'Nord VPN', aliases: [], category: 'vpn', duration: '1 Month', usdPrice: 3, pkrPrice: 350, description: 'Fast secure VPN access for privacy, streaming, and safe browsing.', image: 'https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nordvpn.png', badge: 'VPN', featured: true, logoClass: 'product-logo--wide' },
+          { name: 'Surfshark VPN', aliases: [], category: 'vpn', duration: '1 Month', usdPrice: 3, pkrPrice: 400, description: 'Affordable VPN subscription for private browsing and streaming support.', image: 'https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/surfshark.png', badge: 'VPN', featured: true, logoClass: 'product-logo--wide' },
+          { name: 'Express VPN', aliases: [], category: 'vpn', duration: '1 Month', usdPrice: 3, pkrPrice: 400, description: 'Premium VPN access for fast servers, privacy, and streaming use.', image: "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23e4002b'/%3E%3Ccircle cx='256' cy='256' r='178' fill='none' stroke='white' stroke-width='28' opacity='.95'/%3E%3Cpath d='M164 320L234 136h54l-44 112h100L206 392l42-112h-84z' fill='white'/%3E%3C/svg%3E", badge: 'VPN', featured: true },
+          { name: 'Proton VPN', aliases: [], category: 'vpn', duration: '1 Month', usdPrice: 3, pkrPrice: 400, description: 'Secure VPN subscription for encrypted browsing and privacy protection.', image: 'https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/proton-vpn.png', badge: 'VPN', featured: true, logoClass: 'product-logo--wide' }
+        ];
+
+        const productIndex = new Map();
+        products.forEach((product) => {
+          productIndex.set(product.name, product);
+          (product.aliases || []).forEach((alias) => productIndex.set(alias, product));
+        });
+
+        const fallbackImages = {
+          'Netflix Premium': 'assets/logos/netflix.svg',
+          'Spotify Premium': 'assets/logos/spotify.svg',
+          'Canva Pro': 'assets/logos/canva.svg',
+          'Midjourney V6': 'assets/logos/midjourney.svg',
+          'Adobe CC': 'assets/logos/adobe-creative-cloud.svg',
+          'Prime Video': 'assets/logos/prime-video.svg',
+          'HBO Max': 'assets/logos/hbo-max.svg',
+          'Disney+': 'assets/logos/disneyplus.svg',
+          'Private Netflix': 'assets/logos/netflix.svg',
+          'YT Premium': 'assets/logos/youtube.svg',
+          'GPT Plus Private': 'assets/logos/chatgpt.svg',
+          'GPT Plus Shared': 'assets/logos/chatgpt.svg',
+          'Google AI Pro 12M': 'assets/logos/gemini.svg',
+          'Google AI Pro 18M': 'assets/logos/gemini.svg',
+          'Ultimate Combo': 'assets/logos/prime-video.svg',
+          'Nord VPN': 'assets/logos/nordvpn.svg',
+          'Surfshark VPN': 'assets/logos/surfshark.svg',
+          'Proton VPN': 'assets/logos/proton-vpn.svg'
+        };
+
+        function fallbackImageFor(product) {
+          return fallbackImages[product?.name] || 'favicon.png';
+        }
+
+        const planOverrides = {
+          'CapCut Pro': [{ l: '1 Month', usdPrice: 2.9, pkrPrice: 999, officialUsdPrice: 5, officialPkrPrice: toPkr(5) }],
+          'Google AI Pro 12M': [{ l: '12 Months', usdPrice: 33.3, pkrPrice: toPkr(33.3), officialUsdPrice: 100, officialPkrPrice: toPkr(100), bonus: 'Amazon Prime Full Account FREE' }],
+          'Google AI Pro 18M': [{ l: '18 Months', usdPrice: 49.9, pkrPrice: toPkr(49.9), officialUsdPrice: 150, officialPkrPrice: toPkr(150), bonus: 'Amazon Prime Full Account FREE' }],
+          'IPTV Premium': [
+            { l: '1 Month', usdPrice: 3, pkrPrice: 400 },
+            { l: '3 Months', usdPrice: 9, pkrPrice: 1100 },
+            { l: '6 Months', usdPrice: 18, pkrPrice: 2100 },
+            { l: '12 Months', usdPrice: 36, pkrPrice: 4000 }
+          ],
+          'Ultimate Combo': [{ l: '1 Month', usdPrice: 4.3, pkrPrice: toPkr(4.3) }],
+          'Nord VPN': [{ l: '1 Month', usdPrice: 3, pkrPrice: 350 }]
+        };
+
+        function getProduct(name) {
+          return productIndex.get(name) || null;
+        }
+
+        function readSessionCache(key, ttlMs) {
+          try {
+            const raw = sessionStorage.getItem(key);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed.savedAt !== 'number') return null;
+            if (typeof ttlMs === 'number' && ttlMs >= 0 && Date.now() - parsed.savedAt > ttlMs) return null;
+            return parsed.value ?? null;
+          } catch {
+            return null;
+          }
+        }
+
+        function writeSessionCache(key, value) {
+          try {
+            sessionStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), value }));
+          } catch {}
+        }
+
+        function readLocalGeo() {
+          try {
+            const raw = localStorage.getItem(GEO_CACHE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed.savedAt !== 'number') return null;
+            if (Date.now() - parsed.savedAt > GEO_CACHE_MS) return null;
+            return parsed;
+          } catch {
+            return null;
+          }
+        }
+
+        function writeLocalGeo(value) {
+          try {
+            localStorage.setItem(GEO_CACHE_KEY, JSON.stringify({ ...value, savedAt: Date.now() }));
+          } catch {}
+        }
+
+        function inferGeo() {
+          try {
+            const localeText = [...(navigator.languages || []), navigator.language || ''].join(' ').toUpperCase();
+            const timeZone = String(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+            const offset = new Date().getTimezoneOffset();
+            const isPakistanLocale = /(^|\s)[A-Z]{2}[-_]PK(\s|$)/.test(localeText) || /(^|\s)PK(\s|$)/.test(localeText);
+            if (isPakistanLocale || timeZone === 'Asia/Karachi' || offset === -300) {
+              return { countryCode: 'PK', country: 'Pakistan' };
+            }
+          } catch {}
+          return null;
+        }
+
+        function normalizeGeo(payload) {
+          return {
+            countryCode: String(payload?.country_code || payload?.countryCode || payload?.country || '').toUpperCase(),
+            country: payload?.country || payload?.country_name || payload?.countryName || 'global'
+          };
+        }
+
+        async function fetchGeo() {
+          const inferredGeo = inferGeo();
+          const host = String(window.location?.hostname || '').toLowerCase();
+          const isLocalHost = host === 'localhost' || host === '127.0.0.1' || host === '::1' || host.endsWith('.local');
+          const isFilePreview = window.location?.protocol === 'file:';
+          if ((isLocalHost || isFilePreview) && inferredGeo?.countryCode === 'PK') {
+            return inferredGeo;
+          }
+          const endpoints = [
+            'https://ipwho.is/?fields=country_code,country',
+            'https://ipapi.co/json/',
+            'https://api.country.is/',
+            'https://get.geojs.io/v1/ip/country.json'
+          ];
+          for (const url of endpoints) {
+            try {
+              const response = await fetch(url, { cache: 'no-store' });
+              if (!response.ok) continue;
+              const geo = normalizeGeo(await response.json());
+              if (!geo.countryCode) continue;
+              return geo;
+            } catch {}
+          }
+          return { countryCode: 'GLOBAL', country: 'global' };
+        }
+
+        function displayAmount(product, official = false) {
+          const code = currentCurrencyCode();
+          if (official) {
+            return code === 'PKR' ? Number(product.officialPkrPrice ?? 0) : Number(product.officialUsdPrice ?? 0);
+          }
+          return code === 'PKR' ? Number(product.pkrPrice ?? 0) : Number(product.usdPrice ?? 0);
+        }
+
+        function displayPrice(product, official = false) {
+          return formatByCode(displayAmount(product, official), currentCurrencyCode());
+        }
+
+        function planPrice(plan) {
+          return currentCurrencyCode() === 'PKR' ? formatPkr(plan.pkrPrice) : formatUsd(plan.usdPrice);
+        }
+
+        function planOfficial(plan) {
+          const amount = currentCurrencyCode() === 'PKR' ? plan.officialPkrPrice : plan.officialUsdPrice;
+          return Number.isFinite(Number(amount)) ? formatByCode(amount, currentCurrencyCode()) : '';
+        }
+
+        function renderGrid() {
+          const grid = document.getElementById('fullProductGrid');
+          if (!grid) return;
+          grid.innerHTML = products.map((product) => {
+            const currentPrice = displayPrice(product);
+            const officialPrice = Number.isFinite(Number(product.officialUsdPrice)) ? displayPrice(product, true) : '';
+            const priceMarkup = officialPrice
+              ? `<div class="price-stack"><span class="official-price">${officialPrice}</span><span class="discount-price">${currentPrice}</span></div>`
+              : `<div class="price-stack"><span class="current-price-chip">${currentPrice}</span></div>`;
+            const badgeIcon = product.category === 'vpn' ? 'solar:shield-check-bold' : product.category === 'iptv' ? 'solar:tv-bold' : 'solar:crown-star-bold';
+            return `
+              <div class="dark-card glass-card p-2 sm:p-2.5 flex flex-col group ${product.featured || officialPrice ? 'premium-shine' : ''}" data-category="${product.category}" data-product-name="${product.name}" ${officialPrice ? `data-official-price="${officialPrice}"` : ''}>
+                <div class="product-card-media aspect-[16/10] rounded-[16px] overflow-hidden mb-2 relative flex items-center justify-center">
+                  <img loading="lazy" decoding="async" src="${product.image}" onerror="this.onerror=null;this.src='${escapeText(fallbackImageFor(product))}'" class="product-logo ${product.logoClass || ''} drop-shadow-2xl group-hover:scale-110 transition duration-500" alt="${product.name}" />
+                  ${priceMarkup}
+                  <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-black/55 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-lg z-20">
+                    <iconify-icon icon="${badgeIcon}" class="text-[#E6B832] text-[10px]"></iconify-icon>
+                    <span class="text-white/90 text-[8px] font-black tracking-widest uppercase">SHYKHOTT</span>
+                  </div>
+                </div>
+                <div class="product-card-body flex flex-col flex-1">
+                  <h3 class="product-card-title font-black uppercase text-[#1C1812] mb-1 tracking-tight">${product.name}</h3>
+                  <p class="product-card-copy text-[#7A6A52] mb-3 leading-relaxed">${product.description}</p>
+                  <button onclick="openOrderModal('${escapeText(product.name)}', '${escapeText(currentPrice)}', '${escapeText(product.duration)}')" class="btn-gold w-full mt-auto py-2.5 rounded-xl text-[8px] sm:text-[9px] uppercase tracking-widest flex items-center justify-center gap-2">
+                    Buy Now
+                    <iconify-icon icon="solar:arrow-right-bold" class="text-base"></iconify-icon>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+          applyFilters();
+        }
+
+        function applyFilters(searchValue = (document.getElementById('searchInput')?.value || '').toLowerCase().trim()) {
+          document.querySelectorAll('#fullProductGrid .dark-card').forEach((card) => {
+            const title = card.querySelector('h3')?.innerText.toLowerCase() || '';
+            const matchesFilter = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
+            const matchesSearch = !searchValue || title.includes(searchValue);
+            card.style.display = matchesFilter && matchesSearch ? 'flex' : 'none';
+          });
+        }
+
+        window.getProductImageByName = function getProductImageByName(name) {
+          const product = getProduct(name);
+          return { src: product?.image || '', isCover: false };
+        };
+
+        window.getAllProductsFromCards = function getAllProductsFromCards() {
+          return products.map((product) => ({
+            name: product.name,
+            price: displayPrice(product),
+            duration: product.duration,
+            category: product.category,
+            officialPrice: Number.isFinite(Number(product.officialUsdPrice)) ? displayPrice(product, true) : '',
+            img: product.image
+          }));
+        };
+
+        window.openOrderModal = function openOrderModal(name, price, duration) {
+          const product = getProduct(name);
+          window.orderData = {
+            name,
+            price,
+            duration: duration || '1 Month',
+            currencyCode: currentCurrencyCode(),
+            bonus: product?.bonus || (name.includes('Google AI Pro') ? 'Amazon Prime Full Account FREE' : '')
+          };
+          orderData.name = window.orderData.name;
+          orderData.price = window.orderData.price;
+          orderData.duration = window.orderData.duration;
+          orderData.bonus = window.orderData.bonus;
+          document.getElementById('detailTitle').innerText = name;
+          document.getElementById('detailPrice').innerText = price;
+
+          const imageData = window.getProductImageByName(name);
+          const detailImg = document.getElementById('detailImg');
+          if (imageData.src) {
+            detailImg.src = imageData.src;
+            detailImg.style.display = 'block';
+            detailImg.className = 'w-[60%] h-[60%] object-contain drop-shadow-2xl absolute';
+          } else {
+            detailImg.style.display = 'none';
+          }
+
+          const basePlan = product ? {
+            l: product.duration,
+            usdPrice: product.usdPrice,
+            pkrPrice: product.pkrPrice,
+            officialUsdPrice: product.officialUsdPrice,
+            officialPkrPrice: product.officialPkrPrice,
+            bonus: product.bonus
+          } : { l: duration || '1 Month', usdPrice: moneyToNumber(price), pkrPrice: toPkr(moneyToNumber(price)) };
+          const plans = planOverrides[product?.name || name] || [basePlan];
+          const container = document.getElementById('durationContainer');
+          container.innerHTML = '';
+          plans.forEach((plan, index) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `w-full plan-btn flex justify-between p-5 rounded-2xl border transition-all ${index === 0 ? 'border-[#C9961A] bg-[rgba(201,150,26,0.08)]' : 'border-[rgba(201,150,26,0.2)] hover:border-[#C9961A]'}`;
+            btn.onclick = () => {
+              document.querySelectorAll('.plan-btn').forEach((item) => {
+                item.className = 'w-full plan-btn flex justify-between p-5 rounded-2xl border border-[rgba(201,150,26,0.2)] hover:border-[#C9961A] transition-all';
+              });
+              btn.className = 'w-full plan-btn flex justify-between p-5 rounded-2xl border border-[#C9961A] bg-[rgba(201,150,26,0.08)] transition-all';
+              window.orderData.price = planPrice(plan);
+              window.orderData.duration = plan.l;
+              window.orderData.currencyCode = currentCurrencyCode();
+              window.orderData.bonus = plan.bonus || product?.bonus || '';
+              orderData.price = window.orderData.price;
+              orderData.duration = window.orderData.duration;
+              orderData.bonus = window.orderData.bonus;
+              document.getElementById('detailPrice').innerText = window.orderData.price;
+            };
+            btn.innerHTML = `<span class="text-[10px] font-black uppercase text-[#1C1812]">${plan.l}${plan.bonus ? '<span class="block text-[8px] text-green-600 mt-1">+ FREE PRIME</span>' : ''}</span><span class="text-right"><span class="text-[#8B6400] font-black">${planPrice(plan)}</span>${planOfficial(plan) ? '<span class="block text-[9px] text-[#9A8870] line-through">' + planOfficial(plan) + '</span>' : ''}</span>`;
+            container.appendChild(btn);
+          });
+
+          const detailButton = document.querySelector('#productDetailModal button[onclick="showConfirmModal()"]');
+          if (detailButton) detailButton.innerText = 'Add to Cart / Continue';
+          document.getElementById('productDetailModal').classList.remove('hidden');
+          document.getElementById('productDetailModal').classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        };
+
+        window.addToCart = function addToCart(name, price, duration, qty = 1, bonus = '') {
+          const product = getProduct(name);
+          const currencyCode = currentCurrencyCode();
+          const itemBonus = bonus || product?.bonus || '';
+          const itemKey = `${name}__${duration}__${moneyToNumber(price).toFixed(2)}__${currencyCode}__${itemBonus}`;
+          const existing = window.cartItems.find((item) => item.key === itemKey);
+          if (existing) {
+            existing.qty += qty;
+          } else {
+            window.cartItems.push({ key: itemKey, name, price: moneyToNumber(price), duration: duration || '1 Month', bonus: itemBonus, currencyCode, qty });
+          }
+          window.renderCart();
+        };
+
+        window.renderCart = function renderCart() {
+          const wrap = document.getElementById('cartItemsWrap');
+          const emptyNotice = document.getElementById('emptyCartNotice');
+          const grandTotal = document.getElementById('cartGrandTotal');
+          const sendBtn = document.getElementById('finalConfirmBtn');
+          wrap.innerHTML = '';
+          if (window.cartItems.length === 0) {
+            emptyNotice.classList.remove('hidden');
+            sendBtn.disabled = true;
+            sendBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          } else {
+            emptyNotice.classList.add('hidden');
+            sendBtn.disabled = false;
+            sendBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+          }
+          window.cartItems.forEach((item) => {
+            const itemTotal = item.price * item.qty;
+            const imageData = window.getProductImageByName(item.name);
+            const row = document.createElement('div');
+            row.className = 'cart-compact-row bg-[#F4EDD8] rounded-2xl p-4 border border-[#E0CFA0]';
+            row.innerHTML = `
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-12 h-12 rounded-2xl bg-[#0F0F13] border border-[rgba(201,150,26,0.15)] flex items-center justify-center overflow-hidden shrink-0">
+                    ${imageData.src ? `<img loading="lazy" decoding="async" src="${imageData.src}" class="w-full h-full object-contain p-1" alt="${item.name}">` : '<iconify-icon icon="solar:box-bold" class="text-[#E6B832] text-2xl"></iconify-icon>'}
+                  </div>
+                  <div class="min-w-0">
+                    <h4 class="text-sm sm:text-base font-black text-[#1C1812] tracking-tight truncate">${item.name}</h4>
+                    <p class="text-[11px] text-[#9A8870] font-bold mt-1">${item.duration} • ${formatByCode(item.price, item.currencyCode)} each</p>
+                    ${item.bonus ? `<p class="text-[10px] text-green-600 font-black mt-1">+ ${item.bonus}</p>` : ''}
+                  </div>
+                </div>
+                <button onclick="removeCartItem('${escapeText(item.key)}')" class="w-8 h-8 rounded-xl bg-white border border-[rgba(201,150,26,0.25)] text-[#9A8870] hover:text-[#8B6400] hover:border-[#C9961A] transition text-lg leading-none">×</button>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <button onclick="changeCartQty('${escapeText(item.key)}', -1)" class="cart-qty-btn bg-white border border-[rgba(201,150,26,0.25)] text-[#6B5C48] hover:border-[#C9961A] hover:text-[#8B6400] transition" aria-label="Decrease quantity">−</button>
+                  <span class="min-w-[28px] text-center text-lg font-black text-[#1C1812]">${item.qty}</span>
+                  <button onclick="changeCartQty('${escapeText(item.key)}', 1)" class="cart-qty-btn bg-[#C9961A] text-white hover:bg-[#8B6400] transition" aria-label="Increase quantity">+</button>
+                </div>
+                <span class="text-[#C9961A] text-lg font-black">${formatByCode(itemTotal, item.currencyCode)}</span>
+              </div>
+            `;
+            wrap.appendChild(row);
+          });
+          const total = window.cartItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+          grandTotal.innerText = formatByCode(total, window.cartItems[0]?.currencyCode || currentCurrencyCode());
+          window.updateCartBadges();
+        };
+
+        window.renderInlineProducts = function renderInlineProducts() {
+          const list = document.getElementById('inlineProductList');
+          const search = (document.getElementById('cartProductSearch')?.value || '').toLowerCase().trim();
+          if (!list) return;
+          list.innerHTML = '';
+          const items = window.getAllProductsFromCards().filter((product) => product.name.toLowerCase().includes(search) || product.category.toLowerCase().includes(search));
+          if (items.length === 0) {
+            list.innerHTML = '<div class="text-center text-[#9A8870] text-xs font-bold py-6">No products found.</div>';
+            return;
+          }
+          items.forEach((product) => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-3 bg-[#F4EDD8] rounded-2xl border border-[#E0CFA0] p-2.5';
+            row.innerHTML = `
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-xl bg-[#F0EAD8] border border-[rgba(201,150,26,0.2)] flex items-center justify-center overflow-hidden shrink-0">
+                  ${product.img ? `<img loading="lazy" decoding="async" src="${product.img}" class="w-full h-full object-contain p-1" alt="${product.name}">` : ''}
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[#1C1812] text-xs font-black truncate">${product.name}</p>
+                  <p class="text-[#9A8870] text-[10px] font-bold mt-1">${product.duration} • ${product.officialPrice ? '<span class="line-through">' + product.officialPrice + '</span> → ' : ''}${product.price}</p>
+                  ${product.name.includes('Google AI Pro') ? '<p class="text-green-600 text-[9px] font-black mt-1 uppercase">Free Amazon Prime Full Account</p>' : ''}
+                </div>
+              </div>
+              <button onclick="addToCart('${escapeText(product.name)}', '${escapeText(product.price)}', '${escapeText(product.duration)}', 1, '${product.name.includes('Google AI Pro') ? 'Amazon Prime Full Account FREE' : ''}')" class="shrink-0 bg-[#C9961A] text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase hover:bg-[#8B6400] transition">Add</button>
+            `;
+            list.appendChild(row);
+          });
+        };
+
+        window.sendCartToWhatsApp = function sendCartToWhatsApp() {
+          if (window.cartItems.length === 0) {
+            window.toggleProductList(true);
+            return;
+          }
+          const lines = window.cartItems.map((item, index) => `${index + 1}. ${item.name}\n   Duration: ${item.duration}\n   Quantity: ${item.qty}\n   Price Each: ${formatByCode(item.price, item.currencyCode)}\n   Item Total: ${formatByCode(item.price * item.qty, item.currencyCode)}`).join('\n\n');
+          const total = window.cartItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+          const currencyCode = window.cartItems[0]?.currencyCode || currentCurrencyCode();
+          const msg = `Hi SHYKHOTT, I want to order\n\n--- Order Details ---\n${lines}\n\nGrand Total: ${formatByCode(total, currencyCode)}\n\n--- Payment Details ---\n🧾 Binance ID: 800330962\n🧾 PAYPAL ID: AbdullahAhmed527228\n\nSCREENSHOT MUST AFTER PAYMENT`;
+          window.location.href = `https://wa.me/${window.WHATSAPP_NUMBER || '923357740265'}?text=${encodeURIComponent(msg)}`;
+        };
+
+        window.TheOttDealsCurrency = {
+          state: { ...DEFAULT_STATE },
+          async detect() {
+            const geo = await fetchGeo();
+            const isPakistan = geo.countryCode === 'PK';
+            this.state = { code: isPakistan ? 'PKR' : 'USD', country: geo.country || 'global', countryCode: geo.countryCode || 'GLOBAL', isPakistan };
+            document.documentElement.setAttribute('data-currency', this.state.code);
+            renderGrid();
+            if (document.getElementById('confirmModal')?.classList.contains('flex')) {
+              window.renderCart();
+              window.renderInlineProducts();
+            }
+            window.dispatchEvent(new CustomEvent('shykhott:currency-ready', { detail: this.state }));
+            return this.state;
+          },
+          clearGeoCache() {
+            try {
+              localStorage.removeItem(GEO_CACHE_KEY);
+              sessionStorage.removeItem(GEO_SESSION_KEY);
+              return true;
+            } catch {
+              return false;
+            }
+          }
+        };
+        window.ShykhottGeoPricing = window.TheOttDealsCurrency;
+
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.getAttribute('data-filter') || 'all';
+            setTimeout(() => applyFilters(), 0);
+          });
+        });
+
+        document.getElementById('searchInput')?.addEventListener('input', (event) => {
+          setTimeout(() => applyFilters(event.target.value.toLowerCase()), 0);
+        });
+
+        renderGrid();
+        setTimeout(() => window.TheOttDealsCurrency.detect(), 0);
+      })();
+
+      (() => {
+        const OTP_FETCH_URL = window.OTP_FETCH_URL || window.OTP_PORTAL_CONFIG?.fetchOtpUrl || '/otp-fetch.php';
+        const OTP_AUTO_CLOSE_MS = 60000;
+        let otpDismissTimer = null;
+
+        const modal = document.getElementById('otpPortalModal');
+        const form = document.getElementById('otpPortalForm');
+        const emailInput = document.getElementById('otpPortalEmail');
+        const linkInput = document.getElementById('otpPortalLink');
+        const submitButton = document.getElementById('otpPortalSubmit');
+        const statusBox = document.getElementById('otpPortalStatus');
+
+        function escapeOtpText(value) {
+          return String(value).replace(/[&<>"']/g, (char) => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+          }[char]));
+        }
+
+        function startOtpDismissTimer() {
+          if (otpDismissTimer) clearTimeout(otpDismissTimer);
+          otpDismissTimer = setTimeout(() => window.closeOtpPortal(), OTP_AUTO_CLOSE_MS);
+        }
+
+        window.openOtpPortal = function openOtpPortal() {
+          if (!modal) return;
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          statusBox.innerHTML = '';
+          submitButton.disabled = false;
+          submitButton.textContent = 'Get Netflix Code';
+          const urlToken = new URLSearchParams(window.location.search).get('otpLink');
+          if (urlToken && linkInput && !linkInput.value) linkInput.value = urlToken;
+          setTimeout(() => emailInput?.focus(), 50);
+          startOtpDismissTimer();
+        };
+
+        window.closeOtpPortal = function closeOtpPortal() {
+          if (!modal) return;
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+          if (otpDismissTimer) clearTimeout(otpDismissTimer);
+        };
+
+        modal?.addEventListener('click', (event) => {
+          if (event.target === modal) window.closeOtpPortal();
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && modal?.classList.contains('flex')) {
+            window.closeOtpPortal();
+          }
+        });
+
+        form?.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const email = (emailInput?.value || '').trim().toLowerCase();
+          const linkToken = extractOtpLinkToken(linkInput?.value || '');
+          if (!email || !linkToken) {
+            statusBox.innerHTML = '<span class="otp-modal-error">Email and customer code both required.</span>';
+            return;
+          }
+
+          submitButton.disabled = true;
+          submitButton.textContent = 'Checking...';
+          statusBox.innerHTML = '<span class="otp-spinner"></span>Fetching your latest Netflix code...';
+          startOtpDismissTimer();
+
+          try {
+            const response = await fetch(OTP_FETCH_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email, linkToken })
+            });
+            const data = await response.json();
+
+            if (!response.ok || !data || data.status === 'error') {
+              const message = data?.message || `Server error ${response.status}`;
+              statusBox.innerHTML = `<span class="otp-modal-error">${escapeOtpText(message)}</span>`;
+            } else if (data.status === 'not_found') {
+              statusBox.innerHTML = '<span class="otp-modal-error">Email not registered.</span>';
+            } else if (data.status === 'no_otp') {
+              statusBox.innerHTML = 'No Netflix code found yet. Request a code from Netflix, then try again.';
+            } else if (data.status === 'expired') {
+              statusBox.innerHTML = '<span class="otp-modal-error">This code has expired — a newer Netflix code arrived and your code limit is used up.</span>';
+            } else if (data.status === 'needs_code_request') {
+              statusBox.innerHTML = '<span class="otp-modal-error">Netflix email has Get Code button, but no code yet. Request code from Netflix, then try again.</span>';
+            } else if (data.status === 'success' && data.otp) {
+              statusBox.innerHTML = `Your Netflix code is <span class="otp-modal-code">${escapeOtpText(data.otp)}</span>`;
+            } else {
+              statusBox.innerHTML = '<span class="otp-modal-error">Unable to fetch OTP right now.</span>';
+            }
+          } catch (error) {
+            statusBox.innerHTML = `<span class="otp-modal-error">Unable to connect to ${escapeOtpText(OTP_FETCH_URL)}. Upload otp-fetch.php and check PHP IMAP.</span>`;
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Get Netflix Code';
+          }
+        });
+
+        function extractOtpLinkToken(value) {
+          const text = String(value || '').trim();
+          try {
+            const url = new URL(text);
+            return (url.searchParams.get('otpLink') || '').trim();
+          } catch {
+            return text.replace(/^otpLink=/i, '').trim();
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

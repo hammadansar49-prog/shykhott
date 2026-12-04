@@ -1,0 +1,17 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /accounts/{accountId} {
+      allow read, write: if true;
+    }
+
+    match /otpLinks/{linkId} {
+      allow read, write: if true;
+    }
+
+    match /netflixCodes/{codeId} {
+      allow read, write: if true;
+    }
+  }
+}
