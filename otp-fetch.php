@@ -59,7 +59,7 @@ if ($otp === null) {
     exit;
 }
 
-echo json_encode(['status' => 'success', 'otp' => $otp, 'receivedAt' => $result['receivedAt'] ?? null]);
+echo json_encode(['status' => 'success', 'otp' => $otp, 'receivedAt' => $result['receivedAt'] ?? null, 'codeType' => $result['codeType'] ?? 'other']);
 
 function findAccount($projectId, $apiKey, $email) {
     $url = 'https://firestore.googleapis.com/v1/projects/' . rawurlencode($projectId) . '/databases/(default)/documents:runQuery?key=' . rawurlencode($apiKey);
@@ -150,7 +150,7 @@ function fetchNetflixOtp($email, $appPassword) {
         $otp = extractOtp($content);
         if ($otp) {
             imap_close($imap);
-            return ['otp' => $otp, 'receivedAt' => $time];
+            return ['otp' => $otp, 'receivedAt' => $time, 'codeType' => classifyNetflixCode($subject, $content)];
         }
         if (needsCodeRequest($content)) {
             imap_close($imap);
@@ -210,6 +210,17 @@ function extractResetLink($rawHtml) {
         }
     }
     return null;
+}
+
+// What kind of Netflix code this is, from the subject first, then the body.
+// English and French wording (accounts here get both).
+function classifyNetflixCode($subject, $content) {
+    foreach ([$subject, $content] as $text) {
+        if (preg_match('/temporary\s+access|acc\S{1,3}s\s+temporaire/iu', $text)) return 'temporary';
+        if (preg_match('/household|foyer/iu', $text)) return 'household';
+        if (preg_match('/sign[\s-]?in|log[\s-]?in|identification|identifier|connexion/iu', $text)) return 'signin';
+    }
+    return 'other';
 }
 
 function extractOtp($text) {

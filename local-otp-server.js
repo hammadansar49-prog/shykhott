@@ -72,7 +72,7 @@ async function handleOtp(req, res) {
   try {
     const result = await fetchNetflixOtp(account.email, account.appPassword);
     if (result?.otp) {
-      sendJson(res, 200, { status: "success", otp: result.otp, receivedAt: result.receivedAt ?? null });
+      sendJson(res, 200, { status: "success", otp: result.otp, receivedAt: result.receivedAt ?? null, codeType: result.codeType || "other" });
       return;
     }
     if (result?.resetLink) {
@@ -183,7 +183,7 @@ function fetchNetflixOtp(email, appPassword) {
           const resetLink = extractResetLink(msg);
           if (resetLink) return done({ resetLink, receivedAt: messageTimeSec(msg) });
           const otp = extractOtp(msg);
-          if (otp) return done({ otp, receivedAt: messageTimeSec(msg) });
+          if (otp) return done({ otp, receivedAt: messageTimeSec(msg), codeType: classifyNetflixCode(msg) });
         }
         const needsCodeRequest = recentMessages.some(needsCodeRequestEmail);
         return done(needsCodeRequest ? { needsCodeRequest: true } : null);
@@ -263,6 +263,17 @@ function extractResetLink(rawMessage) {
     if (/^https:\/\/(www\.)?netflix\.com\/password\?/i.test(href) && /[?&]lkid=URL_CTA(&|$)/i.test(href)) return href;
   }
   return null;
+}
+
+// What kind of Netflix code this is (English and French wording).
+function classifyNetflixCode(rawMessage) {
+  const subject = (String(rawMessage || "").match(/^Subject:\s*(.+)$/im) || [])[1] || "";
+  for (const text of [subject, String(rawMessage || "")]) {
+    if (/temporary\s+access|acc\S{1,3}s\s+temporaire/i.test(text)) return "temporary";
+    if (/household|foyer/i.test(text)) return "household";
+    if (/sign[\s-]?in|log[\s-]?in|identification|identifier|connexion/i.test(text)) return "signin";
+  }
+  return "other";
 }
 
 function messageTimeSec(rawMessage) {
