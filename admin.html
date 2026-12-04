@@ -20,6 +20,7 @@
     button{border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),#fff1a8);color:#050505;font-weight:900;font-size:12px;letter-spacing:.14em;text-transform:uppercase;min-height:46px;padding:0 16px;cursor:pointer}
     button.secondary{background:#1a1a1a;color:var(--gold);border:1px solid rgba(255,215,0,.28)}button.danger{background:var(--danger);color:#fff;border:1px solid rgba(255,255,255,.12)}button:disabled{opacity:.7;cursor:not-allowed}
     input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offset:3px}.grid{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:22px}
+    .acct-count{margin:4px 0 10px;font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em}.acct-count strong{color:#FFD700;font-size:18px;margin-left:4px}.acct-no{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;margin-right:12px;padding:0 6px;border-radius:9px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.35);color:#FFD700;font-size:12px;font-weight:900}
     table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:14px 10px;text-align:left;vertical-align:middle}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em}td{font-size:14px}.status{min-height:24px;margin-top:14px;color:var(--muted);font-size:13px;font-weight:700}
     .hide{display:none}.email{font-weight:900}.password{font-family:ui-monospace,Consolas,monospace;color:#d8d8d8}.empty{text-align:center;color:var(--muted);padding:28px}.top-actions{display:flex;gap:10px;align-items:center}
     .modal-backdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(10px)}
@@ -100,6 +101,7 @@
         </div>
         <button id="add-account" type="submit">Add account</button>
       </form>
+      <div class="acct-count">Total accounts: <strong id="accounts-total">0</strong></div>
       <div style="overflow:auto">
         <table>
           <thead>
@@ -185,16 +187,20 @@
       unsubscribe = onSnapshot(query(collection(db, "accounts"), orderBy("addedAt", "desc")), (snapshot) => {
         if (snapshot.empty) {
           accountsBody.innerHTML = '<tr><td class="empty" colspan="4">No accounts registered yet.</td></tr>';
+          document.getElementById("accounts-total").textContent = "0";
           return;
         }
         accountsBody.innerHTML = "";
         accounts = [];
+        let rowNo = 0;
+        document.getElementById("accounts-total").textContent = String(snapshot.size);
         snapshot.forEach((accountDoc) => {
+          rowNo++;
           const account = accountDoc.data();
           if (account.email) accounts.push(account.email);
           const row = document.createElement("tr");
           row.innerHTML = `
-            <td class="email">${escapeHtml(account.email || "")}</td>
+            <td class="email"><span class="acct-no">${rowNo}</span>${escapeHtml(account.email || "")}</td>
             <td class="password">${maskPassword(account.appPassword || "")}</td>
             <td>${formatDate(account.addedAt)}</td>
             <td><button class="danger" type="button">Delete</button></td>
