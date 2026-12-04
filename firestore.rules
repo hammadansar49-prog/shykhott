@@ -5,9 +5,5 @@ service cloud.firestore {
     match /accounts/{accountId} {
       allow read, write: if true;
     }
-
-    match /netflixCodes/{codeId} {
-      allow read, write: if true;
-    }
   }
 }

@@ -59,33 +59,7 @@ if ($otp === null) {
     exit;
 }
 
-storeNetflixCode($projectId, $apiKey, $email, $otp);
 echo json_encode(['status' => 'success', 'otp' => $otp]);
-
-function storeNetflixCode($projectId, $apiKey, $email, $otp) {
-    $url = 'https://firestore.googleapis.com/v1/projects/' . rawurlencode($projectId) . '/databases/(default)/documents/netflixCodes?key=' . rawurlencode($apiKey);
-    $now = gmdate('Y-m-d\TH:i:s\Z');
-    $expires = gmdate('Y-m-d\TH:i:s\Z', time() + 600);
-    $payload = [
-        'fields' => [
-            'email' => ['stringValue' => $email],
-            'code' => ['stringValue' => (string)$otp],
-            'type' => ['stringValue' => 'netflix'],
-            'createdAt' => ['timestampValue' => $now],
-            'expiresAt' => ['timestampValue' => $expires]
-        ]
-    ];
-
-    $context = stream_context_create([
-        'http' => [
-            'method' => 'POST',
-            'header' => "Content-Type: application/json\r\n",
-            'content' => json_encode($payload),
-            'timeout' => 10
-        ]
-    ]);
-    @file_get_contents($url, false, $context);
-}
 
 function findAccount($projectId, $apiKey, $email) {
     $url = 'https://firestore.googleapis.com/v1/projects/' . rawurlencode($projectId) . '/databases/(default)/documents:runQuery?key=' . rawurlencode($apiKey);

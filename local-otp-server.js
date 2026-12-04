@@ -72,7 +72,6 @@ async function handleOtp(req, res) {
   try {
     const result = await fetchNetflixOtp(account.email, account.appPassword);
     if (result?.otp) {
-      await storeNetflixCode(email, result.otp);
       sendJson(res, 200, { status: "success", otp: result.otp });
       return;
     }
@@ -88,23 +87,6 @@ async function handleOtp(req, res) {
   } catch (error) {
     sendJson(res, 500, { status: "error", message: error.message });
   }
-}
-
-async function storeNetflixCode(email, code) {
-  const endpoint = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/netflixCodes?key=${API_KEY}`;
-  await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      fields: {
-        email: { stringValue: email },
-        code: { stringValue: String(code) },
-        type: { stringValue: "netflix" },
-        createdAt: { timestampValue: new Date().toISOString() },
-        expiresAt: { timestampValue: new Date(Date.now() + 10 * 60 * 1000).toISOString() }
-      }
-    })
-  });
 }
 
 async function findAccount(email) {
