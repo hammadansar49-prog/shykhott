@@ -946,8 +946,6 @@
         <form id="otpPortalForm" class="grid gap-4">
           <label for="otpPortalEmail" class="text-[11px] font-black text-[#7A6A52] uppercase tracking-[0.18em]">Email address</label>
           <input id="otpPortalEmail" class="otp-modal-input" type="email" inputmode="email" autocomplete="email" placeholder="user@gmail.com" required>
-          <label for="otpPortalLink" class="text-[11px] font-black text-[#7A6A52] uppercase tracking-[0.18em]">Customer code</label>
-          <input id="otpPortalLink" class="otp-modal-input" type="text" autocomplete="off" placeholder="Enter customer code" required>
           <button id="otpPortalSubmit" class="otp-modal-submit" type="submit">Get Netflix Code</button>
         </form>
         <div id="otpPortalStatus" class="otp-modal-status" role="status" aria-live="polite"></div>
@@ -2728,8 +2726,7 @@
         const modal = document.getElementById('otpPortalModal');
         const form = document.getElementById('otpPortalForm');
         const emailInput = document.getElementById('otpPortalEmail');
-        const linkInput = document.getElementById('otpPortalLink');
-        const submitButton = document.getElementById('otpPortalSubmit');
+                const submitButton = document.getElementById('otpPortalSubmit');
         const statusBox = document.getElementById('otpPortalStatus');
 
         function escapeOtpText(value) {
@@ -2754,8 +2751,6 @@
           statusBox.innerHTML = '';
           submitButton.disabled = false;
           submitButton.textContent = 'Get Netflix Code';
-          const urlToken = new URLSearchParams(window.location.search).get('otpLink');
-          if (urlToken && linkInput && !linkInput.value) linkInput.value = urlToken;
           setTimeout(() => emailInput?.focus(), 50);
           startOtpDismissTimer();
         };
@@ -2780,9 +2775,8 @@
         form?.addEventListener('submit', async (event) => {
           event.preventDefault();
           const email = (emailInput?.value || '').trim().toLowerCase();
-          const linkToken = extractOtpLinkToken(linkInput?.value || '');
-          if (!email || !linkToken) {
-            statusBox.innerHTML = '<span class="otp-modal-error">Email and customer code both required.</span>';
+          if (!email) {
+            statusBox.innerHTML = '<span class="otp-modal-error">Email is required.</span>';
             return;
           }
 
@@ -2795,7 +2789,7 @@
             const response = await fetch(OTP_FETCH_URL, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email, linkToken })
+              body: JSON.stringify({ email })
             });
             const data = await response.json();
 
@@ -2806,8 +2800,6 @@
               statusBox.innerHTML = '<span class="otp-modal-error">Email not registered.</span>';
             } else if (data.status === 'no_otp') {
               statusBox.innerHTML = 'No Netflix code found yet. Request a code from Netflix, then try again.';
-            } else if (data.status === 'expired') {
-              statusBox.innerHTML = '<span class="otp-modal-error">This code has expired — a newer Netflix code arrived and your code limit is used up.</span>';
             } else if (data.status === 'needs_code_request') {
               statusBox.innerHTML = '<span class="otp-modal-error">Netflix email has Get Code button, but no code yet. Request code from Netflix, then try again.</span>';
             } else if (data.status === 'success' && data.otp) {
@@ -2822,16 +2814,6 @@
             submitButton.textContent = 'Get Netflix Code';
           }
         });
-
-        function extractOtpLinkToken(value) {
-          const text = String(value || '').trim();
-          try {
-            const url = new URL(text);
-            return (url.searchParams.get('otpLink') || '').trim();
-          } catch {
-            return text.replace(/^otpLink=/i, '').trim();
-          }
-        }
       })();
     </script>
   </body>

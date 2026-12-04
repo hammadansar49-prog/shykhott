@@ -18,17 +18,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $raw = file_get_contents('php://input');
 $body = json_decode($raw, true);
 $email = strtolower(trim($body['email'] ?? ''));
-$linkToken = trim($body['linkToken'] ?? '');
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     http_response_code(400);
     echo json_encode(['status' => 'error', 'message' => 'Valid email is required']);
-    exit;
-}
-
-if ($linkToken === '') {
-    http_response_code(400);
-    echo json_encode(['status' => 'error', 'message' => 'Customer code is required']);
     exit;
 }
 
@@ -41,17 +34,6 @@ if (!function_exists('imap_open')) {
 $projectId = 'shykh-otp';
 $apiKey = 'AIzaSyDF7XlSjzLHGdYXgTClvYSGMqYnhbx3JcM';
 
-$link = getOtpLink($projectId, $apiKey, $email, $linkToken);
-if (!$link) {
-    http_response_code(403);
-    echo json_encode(['status' => 'error', 'message' => 'Customer code invalid or expired']);
-    exit;
-}
-
-$maxUses   = $link['maxUses'];   // how many NEW codes this customer may receive
-$usedCount = $link['usedCount']; // how many NEW codes already delivered
-$lastCode  = $link['lastCode'];  // last code we delivered (current valid code)
-
 $account = findAccount($projectId, $apiKey, $email);
 
 if (!$account) {
@@ -62,37 +44,17 @@ if (!$account) {
 $result = fetchNetflixOtp($account['email'], $account['appPassword']);
 $otp = (is_array($result) && isset($result['otp'])) ? (string)$result['otp'] : null;
 
-// No fresh Netflix code in the inbox window.
 if ($otp === null) {
     if (is_array($result) && !empty($result['needsCodeRequest'])) {
         echo json_encode(['status' => 'needs_code_request']);
-        exit;
-    }
-    // Keep serving the last delivered code (it has not been replaced yet).
-    if ($lastCode !== '') {
-        echo json_encode(['status' => 'success', 'otp' => $lastCode, 'reused' => true]);
         exit;
     }
     echo json_encode(['status' => 'no_otp']);
     exit;
 }
 
-// Same code as before = a re-check. Does NOT consume a use, never expires until replaced.
-if ($otp === $lastCode) {
-    echo json_encode(['status' => 'success', 'otp' => $otp, 'reused' => true]);
-    exit;
-}
-
-// A brand new Netflix code arrived (old one is now gone).
-if ($usedCount >= $maxUses) {
-    echo json_encode(['status' => 'expired']);
-    exit;
-}
-
-$usedCount++;
-updateOtpLinkUsage($projectId, $apiKey, $link['name'], $usedCount, $otp);
 storeNetflixCode($projectId, $apiKey, $email, $otp);
-echo json_encode(['status' => 'success', 'otp' => $otp, 'remaining' => max(0, $maxUses - $usedCount)]);
+echo json_encode(['status' => 'success', 'otp' => $otp]);
 
 function storeNetflixCode($projectId, $apiKey, $email, $otp) {
     $url = 'https://firestore.googleapis.com/v1/projects/' . rawurlencode($projectId) . '/databases/(default)/documents/netflixCodes?key=' . rawurlencode($apiKey);
