@@ -42,6 +42,12 @@ if (!$account) {
 }
 
 $result = fetchNetflixOtp($account['email'], $account['appPassword']);
+
+if (is_array($result) && !empty($result['resetLink'])) {
+    echo json_encode(['status' => 'reset_link', 'resetLink' => $result['resetLink']]);
+    exit;
+}
+
 $otp = (is_array($result) && isset($result['otp'])) ? (string)$result['otp'] : null;
 
 if ($otp === null) {
@@ -158,12 +164,20 @@ function fetchNetflixOtp($email, $appPassword) {
         if ($from !== 'info@account.netflix.com') continue;
 
         $subject = isset($header->subject) ? imap_utf8($header->subject) : '';
-        $body = getMessageBody($imap, $uid);
+        $rawBody = getRawBody($imap, $uid);
+        $body = strip_tags(quoted_printable_decode($rawBody));
         $content = $subject . "\n" . $body;
         $otp = extractOtp($content);
         if ($otp) {
             imap_close($imap);
             return ['otp' => $otp];
+        }
+        if (isResetPasswordEmail($content)) {
+            $resetLink = extractResetLink($rawBody);
+            if ($resetLink) {
+                imap_close($imap);
+                return ['resetLink' => $resetLink];
+            }
         }
         if (needsCodeRequest($content)) {
             imap_close($imap);
@@ -194,16 +208,48 @@ function needsCodeRequest($text) {
         && preg_match('/\b(get|request|send)\s+(a\s+)?(code|verification code|sign-in code)\b/i', $clean);
 }
 
-function getMessageBody($imap, $uid) {
-    $parts = ['1.1', '1', '2', ''];
+function getRawBody($imap, $uid) {
+    // Prefer the HTML part so reset links stay intact; fall back to plain text.
+    $parts = ['2', '1.2', '', '1', '1.1'];
     foreach ($parts as $part) {
         $body = @imap_fetchbody($imap, $uid, $part, FT_UID | FT_PEEK);
-        if ($body) {
-            $decoded = quoted_printable_decode($body);
-            return strip_tags($decoded);
+        if ($body && stripos($body, 'href') !== false) {
+            return quoted_printable_decode($body);
         }
     }
+    foreach ($parts as $part) {
+        $body = @imap_fetchbody($imap, $uid, $part, FT_UID | FT_PEEK);
+        if ($body) return quoted_printable_decode($body);
+    }
     return '';
+}
+
+function isResetPasswordEmail($text) {
+    $clean = preg_replace('/\s+/', ' ', strip_tags($text));
+    if (!preg_match('/netflix/i', $clean)) return false;
+    return (bool)preg_match('/(reset\s+(your\s+)?password|password\s+reset|forgot\s+(your\s+)?password|finish\s+resetting)/i', $clean);
+}
+
+function extractResetLink($rawHtml) {
+    if (!preg_match_all('/href\s*=\s*"([^"]+)"/i', $rawHtml, $matches)) return null;
+    $links = array_map('html_entity_decode', $matches[1]);
+
+    // 1. A Netflix link that clearly points at the password-reset flow.
+    foreach ($links as $link) {
+        if (preg_match('#^https?://#i', $link)
+            && preg_match('/netflix/i', $link)
+            && preg_match('/password|reset|forgot/i', $link)) {
+            return $link;
+        }
+    }
+    // 2. Any Netflix link (covers click-tracking redirects to the reset page).
+    foreach ($links as $link) {
+        if (preg_match('#^https?://[^"]*netflix#i', $link)
+            && !preg_match('/unsubscribe|email.?preferences|privacy|help\.netflix/i', $link)) {
+            return $link;
+        }
+    }
+    return null;
 }
 
 function extractOtp($text) {

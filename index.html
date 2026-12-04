@@ -780,6 +780,24 @@
           font-weight: 900;
           letter-spacing: 0.1em;
       }
+      .otp-reset-btn {
+          display: inline-block;
+          margin-top: 14px;
+          padding: 14px 28px;
+          background: linear-gradient(135deg, #E50914, #B20710);
+          color: #fff;
+          font-weight: 800;
+          font-size: 15px;
+          letter-spacing: 0.04em;
+          border-radius: 14px;
+          text-decoration: none;
+          box-shadow: 0 10px 24px rgba(229, 9, 20, 0.35);
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .otp-reset-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 14px 30px rgba(229, 9, 20, 0.45);
+      }
       .otp-modal-error { color: #B91C1C; }
       .otp-spinner {
           display: inline-block;
@@ -942,7 +960,7 @@
           Netflix OTP Portal
         </div>
         <h2 id="otpPortalTitle" class="text-3xl sm:text-4xl font-black text-[#1A1410] tracking-tight leading-tight mb-3">Fetch your Netflix code</h2>
-        <p class="text-[#7A6A52] text-sm font-semibold leading-relaxed mb-6">Enter the email assigned by SHYKHOTT. Only Netflix login, sign-in, and household verification codes from the last 10 minutes are checked.</p>
+        <p class="text-[#7A6A52] text-sm font-semibold leading-relaxed mb-6">Enter the email assigned by SHYKHOTT. We check for your latest Netflix login, sign-in and household code — and if a password reset was requested, a Reset Password button appears automatically.</p>
         <form id="otpPortalForm" class="grid gap-4">
           <label for="otpPortalEmail" class="text-[11px] font-black text-[#7A6A52] uppercase tracking-[0.18em]">Email address</label>
           <input id="otpPortalEmail" class="otp-modal-input" type="email" inputmode="email" autocomplete="email" placeholder="user@gmail.com" required>
@@ -2802,6 +2820,8 @@
               statusBox.innerHTML = 'No Netflix code found yet. Request a code from Netflix, then try again.';
             } else if (data.status === 'needs_code_request') {
               statusBox.innerHTML = '<span class="otp-modal-error">Netflix email has Get Code button, but no code yet. Request code from Netflix, then try again.</span>';
+            } else if (data.status === 'reset_link' && data.resetLink) {
+              statusBox.innerHTML = `Netflix password reset request detected for <strong>${escapeOtpText(email)}</strong>.<br><a href="${escapeOtpText(data.resetLink)}" target="_blank" rel="noopener" class="otp-reset-btn">Reset Password</a>`;
             } else if (data.status === 'success' && data.otp) {
               statusBox.innerHTML = `Your Netflix code is <span class="otp-modal-code">${escapeOtpText(data.otp)}</span>`;
             } else {

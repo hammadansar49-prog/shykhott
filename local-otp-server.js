@@ -76,6 +76,10 @@ async function handleOtp(req, res) {
       sendJson(res, 200, { status: "success", otp: result.otp });
       return;
     }
+    if (result?.resetLink) {
+      sendJson(res, 200, { status: "reset_link", resetLink: result.resetLink });
+      return;
+    }
     if (result?.needsCodeRequest) {
       sendJson(res, 200, { status: "needs_code_request" });
       return;
@@ -195,6 +199,8 @@ function fetchNetflixOtp(email, appPassword) {
         const recentMessages = messages.filter(isMessageFromLast10Minutes);
         const otp = recentMessages.map(extractOtp).find(Boolean);
         if (otp) return done({ otp });
+        const resetLink = recentMessages.map(extractResetLink).find(Boolean);
+        if (resetLink) return done({ resetLink });
         const needsCodeRequest = recentMessages.some(needsCodeRequestEmail);
         return done(needsCodeRequest ? { needsCodeRequest: true } : null);
       }
@@ -262,6 +268,26 @@ function extractOtp(text) {
   if (match) return match[1];
   match = clean.match(/\b(\d{4,6})\D{0,90}(?:netflix|code|otp|passcode|verification|sign-in|login|household|temporary access|tv)\b/i);
   return match ? match[1] : null;
+}
+
+function isResetPasswordEmail(text) {
+  const clean = String(text || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  if (!/netflix/i.test(clean)) return false;
+  return /(reset\s+(your\s+)?password|password\s+reset|forgot\s+(your\s+)?password|finish\s+resetting)/i.test(clean);
+}
+
+function extractResetLink(rawMessage) {
+  const raw = String(rawMessage || "").replace(/=\r?\n/g, "").replace(/=3D/gi, "=");
+  if (!isResetPasswordEmail(raw)) return null;
+  const links = [...raw.matchAll(/href\s*=\s*"([^"]+)"/gi)].map((m) => m[1]);
+  const clean = (href) => href.replace(/&amp;/g, "&");
+  for (const href of links) {
+    if (/^https?:\/\//i.test(href) && /netflix/i.test(href) && /password|reset|forgot/i.test(href)) return clean(href);
+  }
+  for (const href of links) {
+    if (/^https?:\/\/[^"]*netflix/i.test(href) && !/unsubscribe|email.?preferences|privacy|help\.netflix/i.test(href)) return clean(href);
+  }
+  return null;
 }
 
 function isMessageFromLast10Minutes(rawMessage) {
