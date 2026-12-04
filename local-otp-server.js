@@ -59,22 +59,10 @@ async function handleOtp(req, res) {
 
   const body = await readJson(req);
   const email = String(body.email || "").trim().toLowerCase();
-  const linkToken = String(body.linkToken || "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     sendJson(res, 400, { status: "error", message: "Valid email is required" });
     return;
   }
-  if (!linkToken) {
-    sendJson(res, 400, { status: "error", message: "Customer code is required" });
-    return;
-  }
-
-  const validLink = await validateOtpLink(email, linkToken);
-  if (!validLink) {
-    sendJson(res, 403, { status: "error", message: "Customer code invalid or expired" });
-    return;
-  }
-
   const account = await findAccount(email);
   if (!account) {
     sendJson(res, 200, { status: "not_found" });
@@ -146,38 +134,6 @@ async function findAccount(email) {
     if (storedEmail === email && appPassword) return { email: storedEmail, appPassword };
   }
   return null;
-}
-
-async function validateOtpLink(email, token) {
-  const endpoint = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents:runQuery?key=${API_KEY}`;
-  const payload = {
-    structuredQuery: {
-      from: [{ collectionId: "otpLinks" }],
-      where: {
-        fieldFilter: {
-          field: { fieldPath: "token" },
-          op: "EQUAL",
-          value: { stringValue: token }
-        }
-      }
-    }
-  };
-
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-  if (!response.ok) throw new Error(`Firestore link error ${response.status}`);
-  const rows = await response.json();
-  for (const row of rows) {
-    const fields = row.document?.fields;
-    if (!fields) continue;
-    const linkedEmail = fields.email?.stringValue?.toLowerCase();
-    const expiresAt = fields.expiresAt?.timestampValue ? Date.parse(fields.expiresAt.timestampValue) : 0;
-    if (linkedEmail === email && expiresAt > Date.now()) return true;
-  }
-  return false;
 }
 
 function fetchNetflixOtp(email, appPassword) {
