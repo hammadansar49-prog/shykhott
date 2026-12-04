@@ -142,17 +142,15 @@ function fetchNetflixOtp($email, $appPassword) {
         $rawBody = getRawBody($imap, $uid);
         $body = strip_tags(quoted_printable_decode($rawBody));
         $content = $subject . "\n" . $body;
+        $resetLink = extractResetLink($rawBody);
+        if ($resetLink) {
+            imap_close($imap);
+            return ['resetLink' => $resetLink, 'receivedAt' => $time];
+        }
         $otp = extractOtp($content);
         if ($otp) {
             imap_close($imap);
             return ['otp' => $otp, 'receivedAt' => $time];
-        }
-        if (isResetPasswordEmail($content)) {
-            $resetLink = extractResetLink($rawBody);
-            if ($resetLink) {
-                imap_close($imap);
-                return ['resetLink' => $resetLink, 'receivedAt' => $time];
-            }
         }
         if (needsCodeRequest($content)) {
             imap_close($imap);
@@ -199,28 +197,15 @@ function getRawBody($imap, $uid) {
     return '';
 }
 
-function isResetPasswordEmail($text) {
-    $clean = preg_replace('/\s+/', ' ', strip_tags($text));
-    if (!preg_match('/netflix/i', $clean)) return false;
-    return (bool)preg_match('/(reset\s+(your\s+)?password|password\s+reset|forgot\s+(your\s+)?password|finish\s+resetting)/i', $clean);
-}
-
+// Netflix's password-reset email (any language): its main button (lkid=URL_CTA)
+// points at netflix.com/password. "New device" emails also link to /password,
+// but with lkid=URL_ACCOUNT_PASSWORD_CHANGE, so they are never matched.
 function extractResetLink($rawHtml) {
     if (!preg_match_all('/href\s*=\s*"([^"]+)"/i', $rawHtml, $matches)) return null;
-    $links = array_map('html_entity_decode', $matches[1]);
-
-    // 1. A Netflix link that clearly points at the password-reset flow.
-    foreach ($links as $link) {
-        if (preg_match('#^https?://#i', $link)
-            && preg_match('/netflix/i', $link)
-            && preg_match('/password|reset|forgot/i', $link)) {
-            return $link;
-        }
-    }
-    // 2. Any Netflix link (covers click-tracking redirects to the reset page).
-    foreach ($links as $link) {
-        if (preg_match('#^https?://[^"]*netflix#i', $link)
-            && !preg_match('/unsubscribe|email.?preferences|privacy|help\.netflix/i', $link)) {
+    foreach ($matches[1] as $link) {
+        $link = html_entity_decode($link, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        if (preg_match('#^https://(www\.)?netflix\.com/password\?#i', $link)
+            && preg_match('/[?&]lkid=URL_CTA(&|$)/i', $link)) {
             return $link;
         }
     }

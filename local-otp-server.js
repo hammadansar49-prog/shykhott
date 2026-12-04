@@ -180,12 +180,10 @@ function fetchNetflixOtp(email, appPassword) {
       if (!uid) {
         const recentMessages = messages.filter(isMessageFromLast10Minutes);
         for (const msg of recentMessages) {
-          const otp = extractOtp(msg);
-          if (otp) return done({ otp, receivedAt: messageTimeSec(msg) });
-        }
-        for (const msg of recentMessages) {
           const resetLink = extractResetLink(msg);
           if (resetLink) return done({ resetLink, receivedAt: messageTimeSec(msg) });
+          const otp = extractOtp(msg);
+          if (otp) return done({ otp, receivedAt: messageTimeSec(msg) });
         }
         const needsCodeRequest = recentMessages.some(needsCodeRequestEmail);
         return done(needsCodeRequest ? { needsCodeRequest: true } : null);
@@ -256,22 +254,13 @@ function extractOtp(text) {
   return match ? match[1] : null;
 }
 
-function isResetPasswordEmail(text) {
-  const clean = String(text || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
-  if (!/netflix/i.test(clean)) return false;
-  return /(reset\s+(your\s+)?password|password\s+reset|forgot\s+(your\s+)?password|finish\s+resetting)/i.test(clean);
-}
-
+// Reset email (any language): main button lkid=URL_CTA -> netflix.com/password.
+// "New device" emails use lkid=URL_ACCOUNT_PASSWORD_CHANGE and are skipped.
 function extractResetLink(rawMessage) {
   const raw = String(rawMessage || "").replace(/=\r?\n/g, "").replace(/=3D/gi, "=");
-  if (!isResetPasswordEmail(raw)) return null;
-  const links = [...raw.matchAll(/href\s*=\s*"([^"]+)"/gi)].map((m) => m[1]);
-  const clean = (href) => href.replace(/&amp;/g, "&");
-  for (const href of links) {
-    if (/^https?:\/\//i.test(href) && /netflix/i.test(href) && /password|reset|forgot/i.test(href)) return clean(href);
-  }
-  for (const href of links) {
-    if (/^https?:\/\/[^"]*netflix/i.test(href) && !/unsubscribe|email.?preferences|privacy|help\.netflix/i.test(href)) return clean(href);
+  for (const m of raw.matchAll(/href\s*=\s*"([^"]+)"/gi)) {
+    const href = m[1].replace(/&amp;/g, "&");
+    if (/^https:\/\/(www\.)?netflix\.com\/password\?/i.test(href) && /[?&]lkid=URL_CTA(&|$)/i.test(href)) return href;
   }
   return null;
 }
