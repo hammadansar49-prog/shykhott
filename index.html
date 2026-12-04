@@ -656,26 +656,28 @@
           .contact-btn-outline { width: 100%; min-width: 0; }
       }
 
+      /* ---- Netflix OTP portal: dark, red-accent design ---- */
       .otp-nav-btn {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 0.45rem;
-          min-height: 38px;
-          padding: 0 1rem;
-          border-radius: 14px;
-          border: 1.5px solid transparent;
-          background: var(--gold-gradient);
+          gap: 0.5rem;
+          min-height: 40px;
+          padding: 0 1.1rem;
+          border-radius: 6px;
+          border: 0;
+          background: #C40F18;
           color: #FFFFFF;
-          box-shadow: 0 4px 14px rgba(140, 100, 0, 0.18);
-          transition: all 0.25s ease;
+          font-weight: 900;
+          letter-spacing: 0.08em;
+          box-shadow: 0 6px 18px rgba(196, 15, 24, 0.35);
+          transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
       }
       .otp-nav-btn:hover {
           color: #FFFFFF;
-          background: var(--gold-gradient);
-          border-color: transparent;
+          background: #D3141E;
           transform: translateY(-1px);
-          box-shadow: 0 8px 24px rgba(140, 100, 0, 0.22);
+          box-shadow: 0 10px 26px rgba(196, 15, 24, 0.45);
       }
       .otp-modal-backdrop {
           position: fixed;
@@ -685,138 +687,217 @@
           align-items: center;
           justify-content: center;
           padding: 18px;
-          background: rgba(0, 0, 0, 0.78);
+          background: rgba(0, 0, 0, 0.82);
           backdrop-filter: blur(10px);
       }
       .otp-modal-backdrop.flex { display: flex; }
       .otp-modal-panel {
           position: relative;
           width: min(100%, 440px);
-          overflow: hidden;
-          border-radius: 28px;
-          border: 1px solid rgba(201, 150, 26, 0.20);
-          background: #FFFFFF;
-          box-shadow: 0 24px 80px rgba(140, 100, 0, 0.16), 0 4px 16px rgba(140, 100, 0, 0.08);
+          border-radius: 14px;
+          border: 1px solid #262626;
+          background: radial-gradient(ellipse at 50% -20%, #2A0A0C 0%, #141414 62%);
+          color: #FFFFFF;
+          box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
           padding: 28px;
       }
-      .otp-modal-close {
-          position: absolute;
-          top: 14px;
-          right: 14px;
-          width: 38px;
-          height: 38px;
-          border-radius: 14px;
-          border: 1.5px solid rgba(201, 150, 26, 0.20);
-          background: #F8F3E8;
-          color: var(--text-muted);
-          font-size: 24px;
-          line-height: 1;
-          transition: all 0.2s ease;
+      .otp-modal-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 18px;
       }
-      .otp-modal-close:hover {
-          color: var(--lux-gold-dark);
-          border-color: rgba(201, 150, 26, 0.50);
-          background: #F0E8D4;
-      }
-      .otp-modal-kicker {
+      .otp-modal-kicker,
+      .otp-result-label {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          margin-bottom: 16px;
-          color: var(--lux-gold-dark);
-          font-size: 10px;
-          font-weight: 900;
+          color: #B3B3B3;
+          font-size: 11px;
+          font-weight: 800;
           letter-spacing: 0.18em;
           text-transform: uppercase;
+      }
+      .otp-modal-kicker::before,
+      .otp-result-label::before {
+          content: "";
+          width: 4px;
+          height: 16px;
+          border-radius: 2px;
+          background: #C40F18;
+      }
+      .otp-result-label { margin-bottom: 12px; }
+      .otp-modal-close {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          border: 1px solid #333333;
+          background: #1F1F1F;
+          color: #E5E5E5;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: background 0.2s ease, color 0.2s ease;
+      }
+      .otp-modal-close:hover { background: #2A2A2A; color: #FFFFFF; }
+      .otp-modal-title {
+          margin: 0 0 10px;
+          font-size: 30px;
+          line-height: 1.1;
+          font-weight: 900;
+          letter-spacing: -0.02em;
+          color: #FFFFFF;
+      }
+      .otp-modal-desc {
+          margin: 0 0 22px;
+          font-size: 14px;
+          line-height: 1.55;
+          font-weight: 500;
+          color: #A3A3A3;
+      }
+      .otp-modal-label {
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #8C8C8C;
       }
       .otp-modal-input {
           width: 100%;
           min-height: 54px;
-          border-radius: 18px;
-          border: 1.5px solid rgba(201, 150, 26, 0.22);
-          background: #F8F3E8;
-          color: var(--text-main);
-          padding: 0 16px;
-          font-size: 15px;
-          font-weight: 700;
+          border-radius: 8px;
+          border: 1px solid #3A3A3A;
+          background: #0F0F0F;
+          color: #FFFFFF;
+          padding: 0 18px;
+          font-size: 16px;
+          font-weight: 600;
       }
-      .otp-modal-input::placeholder { color: var(--text-muted); opacity: 0.7; }
+      .otp-modal-input::placeholder { color: #7A7A7A; }
+      .otp-modal-input:focus { border-color: #C40F18; }
       .otp-modal-input:focus,
       .otp-modal-submit:focus,
       .otp-modal-close:focus,
+      .otp-copy-btn:focus,
+      .otp-reset-btn:focus,
       .otp-nav-btn:focus {
-          outline: 2px solid rgba(201, 150, 26, 0.50);
+          outline: 2px solid rgba(229, 9, 20, 0.65);
           outline-offset: 3px;
       }
-      .otp-modal-submit {
+      .otp-modal-submit,
+      .otp-reset-btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
           width: 100%;
           min-height: 54px;
-          border-radius: 18px;
-          background: var(--gold-gradient);
+          border: 0;
+          border-radius: 8px;
+          background: #C40F18;
           color: #FFFFFF;
-          font-size: 12px;
-          font-weight: 900;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          box-shadow: 0 8px 24px rgba(140, 100, 0, 0.22);
+          font-size: 15px;
+          font-weight: 800;
+          letter-spacing: 0.04em;
+          text-decoration: none;
+          transition: background 0.2s ease;
       }
-      .otp-modal-submit:disabled {
-          cursor: not-allowed;
-          opacity: 0.65;
-      }
+      .otp-modal-submit:hover,
+      .otp-reset-btn:hover { background: #D3141E; color: #FFFFFF; }
+      .otp-modal-submit:disabled { cursor: not-allowed; opacity: 0.65; }
       .otp-modal-status {
-          min-height: 42px;
-          margin-top: 18px;
-          color: var(--text-muted);
-          font-size: 13px;
-          font-weight: 700;
+          margin-top: 20px;
+          color: #B3B3B3;
+          font-size: 14px;
+          font-weight: 600;
           line-height: 1.5;
       }
-      .otp-modal-code {
-          display: block;
-          margin-top: 6px;
-          color: var(--lux-gold-dark);
-          font-size: 46px;
+      .otp-modal-status:empty { margin-top: 0; }
+      .otp-code-boxes {
+          display: grid;
+          grid-template-columns: repeat(var(--otp-digits, 4), minmax(0, 1fr));
+          gap: 10px;
+      }
+      .otp-code-box {
+          height: 78px;
+          border-radius: 10px;
+          border: 1px solid #3A3A3A;
+          background: #0F0F0F;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #FFFFFF;
+          font-size: 42px;
           font-weight: 900;
-          letter-spacing: 0.1em;
+          font-variant-numeric: tabular-nums;
       }
-      .otp-timer {
-          margin-top: 14px;
-          font-size: 13px;
-          font-weight: 700;
-          color: #7A6A52;
-          letter-spacing: 0.01em;
-      }
-      .otp-timer strong { color: var(--lux-gold-dark); font-weight: 900; }
-      .otp-timer-clock { color: var(--lux-gold-dark); }
-      .otp-timer-expired { color: #B91C1C; font-weight: 800; }
-      .otp-reset-btn {
-          display: inline-block;
-          margin-top: 14px;
-          padding: 14px 28px;
-          background: linear-gradient(135deg, #E50914, #B20710);
-          color: #fff;
-          font-weight: 800;
+      .otp-copy-btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          width: 100%;
+          min-height: 50px;
+          margin-top: 12px;
+          border-radius: 8px;
+          border: 1px solid #4A4A4A;
+          background: #1F1F1F;
+          color: #FFFFFF;
           font-size: 15px;
-          letter-spacing: 0.04em;
+          font-weight: 800;
+          transition: background 0.2s ease;
+      }
+      .otp-copy-btn:hover { background: #2A2A2A; }
+      .otp-timer {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-top: 12px;
+          padding: 14px 16px;
+          border-radius: 10px;
+          border: 1px solid #262626;
+          background: #1A1A1A;
+      }
+      .otp-timer:empty { display: none; }
+      .otp-timer-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 6px 12px;
+          color: #B3B3B3;
+          font-size: 13px;
+          font-weight: 600;
+      }
+      .otp-timer-row span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+      .otp-timer-left { color: #FFFFFF; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .otp-timer-track { height: 6px; border-radius: 3px; background: #2E2E2E; overflow: hidden; }
+      .otp-timer-fill { height: 100%; border-radius: 3px; background: #C40F18; }
+      .otp-timer-expired { color: #FF6B72; font-weight: 800; }
+      .otp-reset-card { margin-bottom: 14px; }
+      .otp-reset-icon {
+          width: 56px;
+          height: 56px;
+          margin-bottom: 14px;
           border-radius: 14px;
-          text-decoration: none;
-          box-shadow: 0 10px 24px rgba(229, 9, 20, 0.35);
-          transition: transform 0.2s ease, box-shadow 0.2s ease;
+          border: 1px solid #5A1418;
+          background: #2A0A0C;
+          display: flex;
+          align-items: center;
+          justify-content: center;
       }
-      .otp-reset-btn:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 14px 30px rgba(229, 9, 20, 0.45);
-      }
-      .otp-modal-error { color: #B91C1C; }
+      .otp-reset-title { margin: 0 0 6px; font-size: 22px; font-weight: 900; color: #FFFFFF; }
+      .otp-reset-text { margin: 0; font-size: 14px; line-height: 1.55; color: #A3A3A3; }
+      .otp-reset-text strong, .otp-modal-status strong { color: #FFFFFF; font-weight: 700; }
+      .otp-modal-error { color: #FF6B72; }
       .otp-spinner {
           display: inline-block;
           width: 18px;
           height: 18px;
           margin-right: 8px;
           border-radius: 999px;
-          border: 2px solid rgba(201, 150, 26, 0.22);
-          border-top-color: var(--lux-gold);
+          border: 2px solid rgba(255, 255, 255, 0.18);
+          border-top-color: #E50914;
           vertical-align: -4px;
           animation: otpSpin 0.8s linear infinite;
       }
@@ -831,8 +912,8 @@
               padding-bottom: 14px;
           }
           .otp-nav-btn {
-              min-height: 42px;
-              border-radius: 16px;
+              min-height: 44px;
+              border-radius: 8px;
           }
           .mobile-otp-nav {
               order: 3;
@@ -887,27 +968,10 @@
               width: 100%;
               max-width: 440px;
               margin: 18px auto;
-              border-radius: 22px;
               padding: 22px 16px;
           }
-          .otp-modal-panel h2 {
-              font-size: 28px !important;
-              line-height: 1.08 !important;
-          }
-          .otp-modal-panel p {
-              font-size: 13px !important;
-              line-height: 1.55 !important;
-          }
-          .otp-modal-input,
-          .otp-modal-submit {
-              min-height: 52px;
-              border-radius: 16px;
-              font-size: 14px;
-          }
-          .otp-modal-submit {
-              letter-spacing: 0.12em;
-          }
-          .otp-modal-code { font-size: 38px; }
+          .otp-modal-title { font-size: 26px; }
+          .otp-code-box { height: 66px; font-size: 34px; }
       }
 
     </style>
@@ -964,17 +1028,18 @@
 
     <div id="otpPortalModal" class="otp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="otpPortalTitle">
       <div class="otp-modal-panel">
-        <button type="button" class="otp-modal-close" onclick="closeOtpPortal()" aria-label="Close OTP portal">&times;</button>
-        <div class="otp-modal-kicker">
-          <iconify-icon icon="logos:netflix-icon"></iconify-icon>
-          Netflix OTP Portal
+        <div class="otp-modal-head">
+          <div class="otp-modal-kicker">Netflix OTP Portal</div>
+          <button type="button" class="otp-modal-close" onclick="closeOtpPortal()" aria-label="Close OTP portal">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          </button>
         </div>
-        <h2 id="otpPortalTitle" class="text-3xl sm:text-4xl font-black text-[#1A1410] tracking-tight leading-tight mb-3">Fetch your Netflix code</h2>
-        <p class="text-[#7A6A52] text-sm font-semibold leading-relaxed mb-6">Enter the email assigned by SHYKHOTT. Only Netflix codes and password reset links from the last 10 minutes are shown — nothing older.</p>
-        <form id="otpPortalForm" class="grid gap-4">
-          <label for="otpPortalEmail" class="text-[11px] font-black text-[#7A6A52] uppercase tracking-[0.18em]">Email address</label>
+        <h2 id="otpPortalTitle" class="otp-modal-title">Get your Netflix code</h2>
+        <p class="otp-modal-desc">Enter the email assigned by SHYKHOTT. Only Netflix codes and password reset links from the last 10 minutes are shown.</p>
+        <form id="otpPortalForm" class="grid gap-3">
+          <label for="otpPortalEmail" class="otp-modal-label">Email address</label>
           <input id="otpPortalEmail" class="otp-modal-input" type="email" inputmode="email" autocomplete="email" placeholder="user@gmail.com" required>
-          <button id="otpPortalSubmit" class="otp-modal-submit" type="submit">Get Netflix Code</button>
+          <button id="otpPortalSubmit" class="otp-modal-submit" type="submit">Get Netflix code</button>
         </form>
         <div id="otpPortalStatus" class="otp-modal-status" role="status" aria-live="polite"></div>
       </div>
@@ -2764,22 +2829,30 @@
           return `${m}m ${String(s).padStart(2, '0')}s`;
         }
 
-        // Shows a live "received X ago · valid for Y more" line under the result,
-        // counting continuously so users see it is a fresh last-10-minutes item.
+        function fmtClock(ms) {
+          const total = Math.max(0, Math.ceil(ms / 1000));
+          return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+        }
+
+        const OTP_CLOCK_SVG = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>';
+
+        // Live "Received 03:34 PM · 2m 10s ago   7:50 left" line with a draining bar,
+        // so users see the code/link is from the last 10 minutes.
         function startOtpCountdown(receivedAtSec, boxEl) {
           stopOtpCountdown();
           if (!receivedAtSec || !boxEl) return;
           const receivedMs = Number(receivedAtSec) * 1000;
-          const timeStr = new Date(receivedMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          const timeStr = new Date(receivedMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
           const render = () => {
             const age = Date.now() - receivedMs;
             const left = OTP_VALID_MS - age;
             if (left <= 0) {
-              boxEl.innerHTML = `<span class="otp-timer-expired">⏱ Older than 10 minutes — request a new code.</span>`;
+              boxEl.innerHTML = '<span class="otp-timer-expired">Older than 10 minutes. Request a new code.</span>';
               stopOtpCountdown();
               return;
             }
-            boxEl.innerHTML = `<span class="otp-timer-clock">⏱</span> Received at ${timeStr} · <strong>${fmtDuration(age)}</strong> ago · valid for <strong>${fmtDuration(left)}</strong> more`;
+            const pct = Math.max(0, Math.min(100, (left / OTP_VALID_MS) * 100)).toFixed(1);
+            boxEl.innerHTML = `<div class="otp-timer-row"><span>${OTP_CLOCK_SVG}Received ${timeStr} · ${fmtDuration(age)} ago</span><span class="otp-timer-left">${fmtClock(left)} left</span></div><div class="otp-timer-track"><div class="otp-timer-fill" style="width: ${pct}%"></div></div>`;
           };
           render();
           otpCountdownTimer = setInterval(render, 1000);
@@ -2812,7 +2885,7 @@
           document.body.style.overflow = 'hidden';
           statusBox.innerHTML = '';
           submitButton.disabled = false;
-          submitButton.textContent = 'Get Netflix Code';
+          submitButton.textContent = 'Get Netflix code';
           setTimeout(() => emailInput?.focus(), 50);
           startOtpDismissTimer();
         };
@@ -2845,7 +2918,7 @@
 
           submitButton.disabled = true;
           submitButton.textContent = 'Checking...';
-          statusBox.innerHTML = '<span class="otp-spinner"></span>Fetching your latest Netflix code...';
+          statusBox.innerHTML = '<span class="otp-spinner"></span>Checking your inbox...';
           stopOtpCountdown();
           startOtpDismissTimer();
 
@@ -2868,12 +2941,35 @@
               statusBox.innerHTML = '<span class="otp-modal-error">Netflix email has Get Code button, but no code yet. Request code from Netflix, then try again.</span>';
             } else if (data.status === 'reset_link' && data.resetLink) {
               if (otpDismissTimer) clearTimeout(otpDismissTimer);
-              statusBox.innerHTML = `Netflix password reset request detected for <strong>${escapeOtpText(email)}</strong>.<br><a href="${escapeOtpText(data.resetLink)}" target="_blank" rel="noopener" class="otp-reset-btn">Reset Password</a><div class="otp-timer" id="otpTimerLine"></div>`;
+              statusBox.innerHTML = `<div class="otp-result-label">Reset requested</div>
+                <div class="otp-reset-card">
+                  <div class="otp-reset-icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF5A62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><path d="M12 15v2"></path></svg></div>
+                  <p class="otp-reset-title">Reset your password</p>
+                  <p class="otp-reset-text">A Netflix password reset was requested for <strong>${escapeOtpText(email)}</strong>. The button opens the reset page directly.</p>
+                </div>
+                <a href="${escapeOtpText(data.resetLink)}" target="_blank" rel="noopener" class="otp-reset-btn">Reset password<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                <div class="otp-timer" id="otpTimerLine"></div>`;
               startOtpCountdown(data.receivedAt, document.getElementById('otpTimerLine'));
             } else if (data.status === 'success' && data.otp) {
               if (otpDismissTimer) clearTimeout(otpDismissTimer);
-              statusBox.innerHTML = `Your Netflix code is <span class="otp-modal-code">${escapeOtpText(data.otp)}</span><div class="otp-timer" id="otpTimerLine"></div>`;
+              const otpText = String(data.otp);
+              const digitBoxes = otpText.split('').map((d) => `<div class="otp-code-box" aria-hidden="true">${escapeOtpText(d)}</div>`).join('');
+              statusBox.innerHTML = `<div class="otp-result-label">Code ready</div>
+                <div class="otp-code-boxes" role="img" aria-label="Netflix code ${escapeOtpText(otpText)}" style="--otp-digits: ${otpText.length}">${digitBoxes}</div>
+                <div class="otp-timer" id="otpTimerLine"></div>
+                <button type="button" class="otp-copy-btn" id="otpCopyBtn"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span>Copy code</span></button>`;
               startOtpCountdown(data.receivedAt, document.getElementById('otpTimerLine'));
+              const copyBtn = document.getElementById('otpCopyBtn');
+              copyBtn?.addEventListener('click', async () => {
+                const label = copyBtn.querySelector('span');
+                try {
+                  await navigator.clipboard.writeText(otpText);
+                  label.textContent = 'Copied';
+                } catch {
+                  label.textContent = 'Copy failed';
+                }
+                setTimeout(() => { label.textContent = 'Copy code'; }, 1800);
+              });
             } else {
               statusBox.innerHTML = '<span class="otp-modal-error">Unable to fetch OTP right now.</span>';
             }
@@ -2881,7 +2977,7 @@
             statusBox.innerHTML = `<span class="otp-modal-error">Unable to connect to ${escapeOtpText(OTP_FETCH_URL)}. Upload otp-fetch.php and check PHP IMAP.</span>`;
           } finally {
             submitButton.disabled = false;
-            submitButton.textContent = 'Get Netflix Code';
+            submitButton.textContent = 'Get Netflix code';
           }
         });
       })();
