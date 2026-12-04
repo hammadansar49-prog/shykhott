@@ -780,6 +780,16 @@
           font-weight: 900;
           letter-spacing: 0.1em;
       }
+      .otp-timer {
+          margin-top: 14px;
+          font-size: 13px;
+          font-weight: 700;
+          color: #7A6A52;
+          letter-spacing: 0.01em;
+      }
+      .otp-timer strong { color: var(--lux-gold-dark); font-weight: 900; }
+      .otp-timer-clock { color: var(--lux-gold-dark); }
+      .otp-timer-expired { color: #B91C1C; font-weight: 800; }
       .otp-reset-btn {
           display: inline-block;
           margin-top: 14px;
@@ -2739,7 +2749,41 @@
       (() => {
         const OTP_FETCH_URL = window.OTP_FETCH_URL || window.OTP_PORTAL_CONFIG?.fetchOtpUrl || '/otp-fetch.php';
         const OTP_AUTO_CLOSE_MS = 60000;
+        const OTP_VALID_MS = 10 * 60 * 1000; // code/reset valid for 10 minutes
         let otpDismissTimer = null;
+        let otpCountdownTimer = null;
+
+        function stopOtpCountdown() {
+          if (otpCountdownTimer) { clearInterval(otpCountdownTimer); otpCountdownTimer = null; }
+        }
+
+        function fmtDuration(ms) {
+          const total = Math.max(0, Math.floor(ms / 1000));
+          const m = Math.floor(total / 60);
+          const s = total % 60;
+          return `${m}m ${String(s).padStart(2, '0')}s`;
+        }
+
+        // Shows a live "received X ago · valid for Y more" line under the result,
+        // counting continuously so users see it is a fresh last-10-minutes item.
+        function startOtpCountdown(receivedAtSec, boxEl) {
+          stopOtpCountdown();
+          if (!receivedAtSec || !boxEl) return;
+          const receivedMs = Number(receivedAtSec) * 1000;
+          const timeStr = new Date(receivedMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          const render = () => {
+            const age = Date.now() - receivedMs;
+            const left = OTP_VALID_MS - age;
+            if (left <= 0) {
+              boxEl.innerHTML = `<span class="otp-timer-expired">⏱ Older than 10 minutes — request a new code.</span>`;
+              stopOtpCountdown();
+              return;
+            }
+            boxEl.innerHTML = `<span class="otp-timer-clock">⏱</span> Received at ${timeStr} · <strong>${fmtDuration(age)}</strong> ago · valid for <strong>${fmtDuration(left)}</strong> more`;
+          };
+          render();
+          otpCountdownTimer = setInterval(render, 1000);
+        }
 
         const modal = document.getElementById('otpPortalModal');
         const form = document.getElementById('otpPortalForm');
@@ -2778,6 +2822,7 @@
           modal.classList.remove('flex');
           document.body.style.overflow = '';
           if (otpDismissTimer) clearTimeout(otpDismissTimer);
+          stopOtpCountdown();
         };
 
         modal?.addEventListener('click', (event) => {
@@ -2801,6 +2846,7 @@
           submitButton.disabled = true;
           submitButton.textContent = 'Checking...';
           statusBox.innerHTML = '<span class="otp-spinner"></span>Fetching your latest Netflix code...';
+          stopOtpCountdown();
           startOtpDismissTimer();
 
           try {
@@ -2821,9 +2867,13 @@
             } else if (data.status === 'needs_code_request') {
               statusBox.innerHTML = '<span class="otp-modal-error">Netflix email has Get Code button, but no code yet. Request code from Netflix, then try again.</span>';
             } else if (data.status === 'reset_link' && data.resetLink) {
-              statusBox.innerHTML = `Netflix password reset request detected for <strong>${escapeOtpText(email)}</strong>.<br><a href="${escapeOtpText(data.resetLink)}" target="_blank" rel="noopener" class="otp-reset-btn">Reset Password</a>`;
+              if (otpDismissTimer) clearTimeout(otpDismissTimer);
+              statusBox.innerHTML = `Netflix password reset request detected for <strong>${escapeOtpText(email)}</strong>.<br><a href="${escapeOtpText(data.resetLink)}" target="_blank" rel="noopener" class="otp-reset-btn">Reset Password</a><div class="otp-timer" id="otpTimerLine"></div>`;
+              startOtpCountdown(data.receivedAt, document.getElementById('otpTimerLine'));
             } else if (data.status === 'success' && data.otp) {
-              statusBox.innerHTML = `Your Netflix code is <span class="otp-modal-code">${escapeOtpText(data.otp)}</span>`;
+              if (otpDismissTimer) clearTimeout(otpDismissTimer);
+              statusBox.innerHTML = `Your Netflix code is <span class="otp-modal-code">${escapeOtpText(data.otp)}</span><div class="otp-timer" id="otpTimerLine"></div>`;
+              startOtpCountdown(data.receivedAt, document.getElementById('otpTimerLine'));
             } else {
               statusBox.innerHTML = '<span class="otp-modal-error">Unable to fetch OTP right now.</span>';
             }

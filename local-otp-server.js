@@ -72,11 +72,11 @@ async function handleOtp(req, res) {
   try {
     const result = await fetchNetflixOtp(account.email, account.appPassword);
     if (result?.otp) {
-      sendJson(res, 200, { status: "success", otp: result.otp });
+      sendJson(res, 200, { status: "success", otp: result.otp, receivedAt: result.receivedAt ?? null });
       return;
     }
     if (result?.resetLink) {
-      sendJson(res, 200, { status: "reset_link", resetLink: result.resetLink });
+      sendJson(res, 200, { status: "reset_link", resetLink: result.resetLink, receivedAt: result.receivedAt ?? null });
       return;
     }
     if (result?.needsCodeRequest) {
@@ -179,10 +179,14 @@ function fetchNetflixOtp(email, appPassword) {
       const uid = ids.shift();
       if (!uid) {
         const recentMessages = messages.filter(isMessageFromLast10Minutes);
-        const otp = recentMessages.map(extractOtp).find(Boolean);
-        if (otp) return done({ otp });
-        const resetLink = recentMessages.map(extractResetLink).find(Boolean);
-        if (resetLink) return done({ resetLink });
+        for (const msg of recentMessages) {
+          const otp = extractOtp(msg);
+          if (otp) return done({ otp, receivedAt: messageTimeSec(msg) });
+        }
+        for (const msg of recentMessages) {
+          const resetLink = extractResetLink(msg);
+          if (resetLink) return done({ resetLink, receivedAt: messageTimeSec(msg) });
+        }
         const needsCodeRequest = recentMessages.some(needsCodeRequestEmail);
         return done(needsCodeRequest ? { needsCodeRequest: true } : null);
       }
@@ -270,6 +274,13 @@ function extractResetLink(rawMessage) {
     if (/^https?:\/\/[^"]*netflix/i.test(href) && !/unsubscribe|email.?preferences|privacy|help\.netflix/i.test(href)) return clean(href);
   }
   return null;
+}
+
+function messageTimeSec(rawMessage) {
+  const match = String(rawMessage || "").match(/^Date:\s*(.+)$/im);
+  if (!match) return null;
+  const t = Date.parse(match[1].trim());
+  return Number.isFinite(t) ? Math.floor(t / 1000) : null;
 }
 
 function isMessageFromLast10Minutes(rawMessage) {

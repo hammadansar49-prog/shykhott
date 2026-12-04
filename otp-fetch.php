@@ -44,7 +44,7 @@ if (!$account) {
 $result = fetchNetflixOtp($account['email'], $account['appPassword']);
 
 if (is_array($result) && !empty($result['resetLink'])) {
-    echo json_encode(['status' => 'reset_link', 'resetLink' => $result['resetLink']]);
+    echo json_encode(['status' => 'reset_link', 'resetLink' => $result['resetLink'], 'receivedAt' => $result['receivedAt'] ?? null]);
     exit;
 }
 
@@ -59,7 +59,7 @@ if ($otp === null) {
     exit;
 }
 
-echo json_encode(['status' => 'success', 'otp' => $otp]);
+echo json_encode(['status' => 'success', 'otp' => $otp, 'receivedAt' => $result['receivedAt'] ?? null]);
 
 function findAccount($projectId, $apiKey, $email) {
     $url = 'https://firestore.googleapis.com/v1/projects/' . rawurlencode($projectId) . '/databases/(default)/documents:runQuery?key=' . rawurlencode($apiKey);
@@ -145,13 +145,13 @@ function fetchNetflixOtp($email, $appPassword) {
         $otp = extractOtp($content);
         if ($otp) {
             imap_close($imap);
-            return ['otp' => $otp];
+            return ['otp' => $otp, 'receivedAt' => $time];
         }
         if (isResetPasswordEmail($content)) {
             $resetLink = extractResetLink($rawBody);
             if ($resetLink) {
                 imap_close($imap);
-                return ['resetLink' => $resetLink];
+                return ['resetLink' => $resetLink, 'receivedAt' => $time];
             }
         }
         if (needsCodeRequest($content)) {
