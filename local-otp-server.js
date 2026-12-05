@@ -245,7 +245,8 @@ function getProviderSettings(email) {
 }
 
 function extractOtp(text) {
-  const clean = String(text || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  // Strip numeric HTML entities first: Netflix's hidden "&#8199;" spaces were read as a code.
+  const clean = String(text || "").replace(/&#x?[0-9a-f]+;/gi, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
   if (!/netflix/i.test(clean)) return null;
   if (isBlockedNetflixAccountAction(clean)) return null;
   let match = clean.match(/\b(?:netflix\s+)?(?:code|otp|passcode|verification code|sign-in code|login code|household code|household verification code|temporary access code|tv code)\D{0,90}(\d{4,6})\b/i);

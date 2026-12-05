@@ -139,8 +139,8 @@ function fetchNetflixOtp($email, $appPassword) {
         if ($from !== 'info@account.netflix.com') continue;
 
         $subject = isset($header->subject) ? imap_utf8($header->subject) : '';
-        $rawBody = getRawBody($imap, $uid);
-        $body = strip_tags(quoted_printable_decode($rawBody));
+        $rawBody = getRawBody($imap, $uid);          // HTML: only for the reset link
+        $body = getTextBody($imap, $uid, $rawBody);  // readable text: for codes
         $content = $subject . "\n" . $body;
         $resetLink = extractResetLink($rawBody);
         if ($resetLink) {
@@ -179,6 +179,29 @@ function needsCodeRequest($text) {
     return preg_match('/netflix/i', $clean)
         && !isBlockedNetflixAccountAction($clean)
         && preg_match('/\b(get|request|send)\s+(a\s+)?(code|verification code|sign-in code)\b/i', $clean);
+}
+
+// Readable text of the mail, used to find the code. Prefer the text/plain part:
+// Netflix's HTML hides entities like &#8199; (a blank space) whose digits were
+// being read as a fake "8199" code for every email.
+function getTextBody($imap, $uid, $rawHtml) {
+    foreach (['1.1', '1'] as $part) {
+        $body = @imap_fetchbody($imap, $uid, $part, FT_UID | FT_PEEK);
+        if (!$body) continue;
+        if (preg_match('/^[A-Za-z0-9+\/=\r\n]+$/', trim($body))) {
+            $decoded = base64_decode($body, true);
+            if ($decoded !== false) $body = $decoded;
+        } else {
+            $body = quoted_printable_decode($body);
+        }
+        if (!preg_match('/<(html|body|div|table)\b/i', $body)) {
+            return html_entity_decode($body, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        }
+    }
+    // HTML only: drop hidden head/style blocks, tags, then decode entities.
+    $html = preg_replace('#<(head|style|script)\b[^>]*>.*?</\1>#is', ' ', $rawHtml);
+    $html = preg_replace('#<[^>]*class="[^"]*\bhide\b[^"]*"[^>]*>.*?</div>#is', ' ', $html);
+    return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 }
 
 function getRawBody($imap, $uid) {
