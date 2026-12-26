@@ -1,15 +1,15 @@
 <?php
 // Admin panel: connects an Outlook/Hotmail account with a Microsoft sign-in.
-// Safe without a login of its own: it never returns tokens, and it only saves one
-// after Microsoft confirms that the person signed in to that same mailbox.
+// Admins only. A token is saved only after Microsoft confirms that the person
+// signed in to that same mailbox, and it is never sent to the browser.
 require __DIR__ . '/otp-lib.php';
 
 $body = readPostRequest();
+requireAdmin();
 $action = $body['action'] ?? '';
 $email = readEmail($body);
 
 if (!isOutlookEmail($email)) failWith('Not an Outlook/Hotmail address', 400);
-if ($action === 'status') respond(['status' => 'ok', 'connected' => hasMicrosoftToken($email)]);
 if (!findAccount($email)) failWith('Add this account in the admin panel first', 404);
 
 if ($action === 'start') {

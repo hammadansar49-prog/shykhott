@@ -6,20 +6,18 @@ Standalone Firebase + Gmail/Outlook/Hotmail IMAP portal for fetching recent Netf
 
 - `frontend/portal.html` - standalone user portal page.
 - `frontend/portal.js` - embeddable modal script.
-- `frontend/admin.html` - simple password-protected account manager.
-- `frontend/firebase-config.js` - Firebase web config and portal settings.
+- `admin.html`, `otp-admin.php` - account manager and its API.
+- `frontend/firebase-config.js` - portal settings.
 - `functions/index.js` - `fetchOTP` HTTPS Cloud Function.
 - `functions/package.json` - Node dependencies.
 - `firebase.json` - Firebase Functions + Hosting setup.
-- `firestore.rules` - demo Firestore rules for the admin panel.
+- `firestore.rules` - closes the old Firestore database.
 
 ## Setup
 
 1. Create a Firebase project and enable Firestore.
 2. Replace `YOUR_FIREBASE_PROJECT_ID` in `.firebaserc`.
-3. Replace all placeholders in `frontend/firebase-config.js`.
-4. Change `adminPassword` in `frontend/firebase-config.js`.
-5. Install and deploy:
+3. Install and deploy:
 
 ```bash
 cd functions
@@ -69,4 +67,6 @@ Sign-ins are saved in `otp-private`, one level above the website folder. `/otp-h
 
 ## Security Notes
 
-This matches the requested simple admin flow, but it is not production-secure because the admin password and Firebase client access are exposed in browser JavaScript. For production, protect the admin panel with Firebase Authentication and restrict Firestore rules to admin users.
+The live site is the PHP version. Accounts, Microsoft sign-ins and a changed admin password are stored in `otp-private`, one level above the website folder. The admin panel logs in through `otp-admin.php`; the first password's hash is in `admin-config.php`. To reset a forgotten password, put a new hash there and delete `otp-private/admin-hash`.
+
+On first use the accounts are copied from the old Firestore database. After that Firestore is not used, and `firestore.rules` closes it. The older Node versions (`local-otp-server.js`, `functions/`) still read Firestore and do not see the new account list.

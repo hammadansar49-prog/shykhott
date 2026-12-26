@@ -1,9 +1,10 @@
 rules_version = '2';
 
+// Accounts now live on the web server (see README-OTP-PORTAL.md). Nobody may use this database.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /accounts/{accountId} {
-      allow read, write: if true;
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

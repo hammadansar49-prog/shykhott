@@ -63,34 +63,87 @@ function httpRequest($method, $url, $headers = [], $content = null) {
 }
 
 // ---------- Registered accounts ----------
+// Kept in otp-private/accounts.json, which no URL can reach:
+// {"user@gmail.com": {"appPassword": "...", "addedAt": unix}, ...}
 
 function findAccount($email) {
-    $url = OTP_FIRESTORE_BASE . '/projects/' . OTP_PROJECT_ID . '/databases/(default)/documents:runQuery?key=' . OTP_API_KEY;
-    [$status, $response] = httpRequest('POST', $url, ['Content-Type: application/json'], json_encode([
-        'structuredQuery' => [
-            'from' => [['collectionId' => 'accounts']],
-            'where' => ['fieldFilter' => [
-                'field' => ['fieldPath' => 'email'],
-                'op' => 'EQUAL',
-                'value' => ['stringValue' => $email]
-            ]],
-            'limit' => 5
-        ]
-    ]));
-    $rows = $status === 200 ? json_decode($response, true) : null;
-    if (!is_array($rows)) return null;
+    $account = withAccounts(fn(&$accounts) => $accounts[$email] ?? null);
+    // Outlook/Hotmail uses Microsoft sign-in, so it has no app password.
+    if (!$account || ($account['appPassword'] === '' && !isOutlookEmail($email))) return null;
+    return ['email' => $email, 'appPassword' => $account['appPassword']];
+}
 
-    foreach ($rows as $row) {
-        $fields = $row['document']['fields'] ?? null;
-        if (!$fields) continue;
-        $storedEmail = strtolower($fields['email']['stringValue'] ?? '');
-        $appPassword = preg_replace('/\s+/', '', $fields['appPassword']['stringValue'] ?? '');
-        // Outlook/Hotmail uses Microsoft sign-in, so it has no app password.
-        if ($storedEmail === $email && ($appPassword !== '' || isOutlookEmail($email))) {
-            return ['email' => $storedEmail, 'appPassword' => $appPassword];
-        }
+// Runs $callback(&$accounts) under a lock and saves the list if it changed.
+function withAccounts($callback) {
+    if (!ensureTokenDir()) failWith('The server cannot use the folder otp-private above the website folder');
+    $lock = fopen(OTP_TOKEN_DIR . '/accounts.lock', 'c');
+    if (!$lock || !flock($lock, LOCK_EX)) failWith('The account list is busy. Please try again.');
+
+    $file = OTP_TOKEN_DIR . '/accounts.json';
+    $before = is_file($file) ? json_decode(file_get_contents($file), true) : null;
+    if (is_file($file) && !is_array($before)) failWith('The account list on the server is damaged');
+    $accounts = $before ?? importFirestoreAccounts();
+    $result = $callback($accounts);
+    if ($accounts !== $before && !writePrivateFile($file, json_encode((object)$accounts))) {
+        failWith('The account list could not be saved');
     }
-    return null;
+    fclose($lock);
+    return $result;
+}
+
+// First run only: copies the accounts from the old Firestore database.
+function importFirestoreAccounts() {
+    $accounts = [];
+    $pageToken = '';
+    do {
+        [$status, $response] = httpRequest('GET', OTP_FIRESTORE_BASE . '/projects/' . OTP_PROJECT_ID
+            . '/databases/(default)/documents/accounts?pageSize=300&key=' . OTP_API_KEY
+            . ($pageToken !== '' ? '&pageToken=' . rawurlencode($pageToken) : ''));
+        $page = json_decode($response, true);
+        if ($status !== 200 || !is_array($page)) failWith('Could not copy the accounts from the old database. Please try again.');
+        foreach ($page['documents'] ?? [] as $document) {
+            $fields = $document['fields'] ?? [];
+            $email = strtolower(trim($fields['email']['stringValue'] ?? ''));
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) continue;
+            $addedAt = (int)strtotime($fields['addedAt']['timestampValue'] ?? $document['createTime'] ?? 'now');
+            // Added twice: the newest entry wins.
+            if (isset($accounts[$email]) && $accounts[$email]['addedAt'] >= $addedAt) continue;
+            $accounts[$email] = [
+                'appPassword' => preg_replace('/\s+/', '', $fields['appPassword']['stringValue'] ?? ''),
+                'addedAt' => $addedAt
+            ];
+        }
+        $pageToken = $page['nextPageToken'] ?? '';
+    } while ($pageToken !== '');
+    return $accounts;
+}
+
+// ---------- Admin login ----------
+
+function adminPasswordHash() {
+    $file = OTP_TOKEN_DIR . '/admin-hash';
+    return is_file($file) ? trim(file_get_contents($file)) : (require __DIR__ . '/admin-config.php')['passwordHash'];
+}
+
+function startAdminSession() {
+    session_name('otp_admin');
+    session_start([
+        'cookie_httponly' => true,
+        'cookie_secure' => !in_array($_SERVER['SERVER_NAME'], ['localhost', '127.0.0.1'], true),
+        'cookie_samesite' => 'Strict',
+        'use_strict_mode' => true
+    ]);
+}
+
+// The session holds the hash it was opened with, so a password change ends all others.
+function isAdmin() {
+    return hash_equals(adminPasswordHash(), (string)($_SESSION['admin'] ?? ''));
+}
+
+function requireAdmin() {
+    startAdminSession();
+    if (!isAdmin()) failWith('Please log in again', 401);
+    session_write_close();
 }
 
 function isOutlookEmail($email) {
@@ -194,10 +247,14 @@ function saveMicrosoftToken($email, $token, $oldRefreshToken = '') {
         'accessToken' => $token['access_token'],
         'expiresAt' => time() + (int)($token['expires_in'] ?? 0)
     ]);
-    // Write then rename, so a reader never sees a half-written file.
+    return writePrivateFile(tokenFile($email), $data);
+}
+
+// Write then rename, so a reader never sees a half-written file.
+function writePrivateFile($file, $data) {
     $temp = @tempnam(OTP_TOKEN_DIR, 'tmp');
     if ($temp === false) return false;
-    if (file_put_contents($temp, $data) === strlen($data) && rename($temp, tokenFile($email))) return true;
+    if (file_put_contents($temp, $data) === strlen($data) && rename($temp, $file)) return true;
     @unlink($temp);
     return false;
 }

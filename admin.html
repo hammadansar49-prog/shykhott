@@ -6,7 +6,6 @@
   <title>SHYKHOTT Admin Panel</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
-  <script src="./frontend/firebase-config.js?v=admin-password-2"></script>
   <style>
     :root{color-scheme:dark;--bg:#050505;--panel:#101010;--line:#262626;--gold:#FFD700;--gold-dark:#B8860B;--text:#fff;--muted:#9CA3AF;--danger:#7f1d1d}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 14% 8%,rgba(255,215,0,.12),transparent 24%),radial-gradient(circle at 92% 12%,rgba(229,9,20,.12),transparent 24%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
@@ -122,17 +121,24 @@
       <div id="app-status" class="status" role="status" aria-live="polite"></div>
     </section>
 
+    <section class="panel" style="margin-top:18px">
+      <form id="password-form" class="grid" style="margin:0">
+        <div>
+          <label for="current-password">Current admin password</label>
+          <input id="current-password" type="password" autocomplete="current-password" required>
+        </div>
+        <div>
+          <label for="new-password">New admin password</label>
+          <input id="new-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+        </div>
+        <button type="submit">Change password</button>
+      </form>
+      <div id="password-status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
   </main>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, orderBy, query, serverTimestamp, Timestamp, getDocs } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-
-    const firebaseConfig = window.OTP_FIREBASE_CONFIG;
-    const adminPassword = "shykh@hakahaksdhasjkah0546132113134sdasaass@@@";
-    const firebaseApp = initializeApp(firebaseConfig);
-    const db = getFirestore(firebaseApp);
-
     const login = document.getElementById("login");
     const appShell = document.getElementById("app");
     const loginForm = document.getElementById("login-form");
@@ -140,24 +146,64 @@
     const accountForm = document.getElementById("account-form");
     const accountsBody = document.getElementById("accounts-body");
     const appStatus = document.getElementById("app-status");
-    let accounts = [];
-    let unsubscribe = null;
 
-    loginForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (document.getElementById("admin-password").value !== adminPassword) {
-        loginStatus.textContent = "Incorrect password";
-        return;
-      }
-      sessionStorage.setItem("otpAdminUnlocked", "1");
-      showApp();
-    });
+    async function api(url, payload) {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+      if (response.status === 401) showLogin();
+      if (data.status === "error") throw new Error(data.message);
+      return data;
+    }
+    const adminApi = (payload) => api("/otp-admin.php", payload);
+    const outlookApi = (payload) => api("/otp-outlook.php", payload);
 
-    document.getElementById("logout").addEventListener("click", () => {
-      sessionStorage.removeItem("otpAdminUnlocked");
-      if (unsubscribe) unsubscribe();
+    function showLogin() {
+      connectRun++; // stop waiting for a Microsoft sign-in
       appShell.classList.add("hide");
       login.classList.remove("hide");
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      loginStatus.textContent = "Checking...";
+      try {
+        await adminApi({ action: "login", password: document.getElementById("admin-password").value });
+        loginForm.reset();
+        loginStatus.textContent = "";
+        await loadAccounts();
+      } catch (error) {
+        loginStatus.textContent = error.message;
+      }
+    });
+
+    document.getElementById("logout").addEventListener("click", async () => {
+      try {
+        await adminApi({ action: "logout" });
+        accountsBody.innerHTML = "";
+        showLogin();
+      } catch (error) {
+        appStatus.textContent = `Failed to log out: ${error.message}`;
+      }
+    });
+
+    document.getElementById("password-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = document.getElementById("password-status");
+      try {
+        await adminApi({
+          action: "password",
+          current: document.getElementById("current-password").value,
+          new: document.getElementById("new-password").value
+        });
+        event.target.reset();
+        status.textContent = "Admin password changed";
+      } catch (error) {
+        status.textContent = error.message;
+      }
     });
 
     // Outlook/Hotmail has no app password: Microsoft only allows its own sign-in.
@@ -171,17 +217,6 @@
       const outlook = isOutlook(document.getElementById("email").value);
       document.getElementById("app-password-field").classList.toggle("hide", outlook);
       document.getElementById("app-password").required = !outlook;
-    }
-
-    async function outlookApi(payload) {
-      const response = await fetch("/otp-outlook.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await response.json();
-      if (data.status === "error") throw new Error(data.message);
-      return data;
     }
 
     let connectRun = 0;
@@ -203,20 +238,9 @@
         }
         if (run !== connectRun) return;
         box.textContent = `${email} is connected.`;
-        document.querySelectorAll("[data-outlook]").forEach((cell) => {
-          if (cell.dataset.outlook === email) cell.textContent = "Microsoft: connected";
-        });
+        await loadAccounts();
       } catch (error) {
         if (run === connectRun) box.textContent = `Could not connect ${email}: ${error.message}`;
-      }
-    }
-
-    async function showOutlookStatus(cell, email) {
-      try {
-        const { connected } = await outlookApi({ action: "status", email });
-        cell.textContent = connected ? "Microsoft: connected" : "Microsoft: not connected";
-      } catch {
-        cell.textContent = "Microsoft: status unknown";
       }
     }
 
@@ -229,7 +253,8 @@
       button.disabled = true;
       appStatus.textContent = "Adding account...";
       try {
-        await addDoc(collection(db, "accounts"), { email, appPassword, addedAt: serverTimestamp() });
+        await adminApi({ action: "add", email, appPassword });
+        await loadAccounts();
         accountForm.reset();
         updatePasswordField();
         appStatus.textContent = "Account added";
@@ -241,83 +266,54 @@
       }
     });
 
-    function showApp() {
+    async function loadAccounts() {
+      const { accounts } = await adminApi({ action: "list" });
       login.classList.add("hide");
       appShell.classList.remove("hide");
-      subscribeAccounts();
-    }
-
-    function subscribeAccounts() {
-      if (unsubscribe) unsubscribe();
-      unsubscribe = onSnapshot(query(collection(db, "accounts"), orderBy("addedAt", "desc")), (snapshot) => {
-        if (snapshot.empty) {
-          accountsBody.innerHTML = '<tr><td class="empty" colspan="4">No accounts registered yet.</td></tr>';
-          document.getElementById("accounts-total").textContent = "0";
-          return;
+      document.getElementById("accounts-total").textContent = String(accounts.length);
+      accountsBody.innerHTML = accounts.length ? "" : '<tr><td class="empty" colspan="4">No accounts registered yet.</td></tr>';
+      accounts.forEach((account, index) => {
+        const access = account.outlook
+          ? `Microsoft: ${account.connected ? "connected" : "not connected"}`
+          : account.password;
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td class="email"><span class="acct-no">${index + 1}</span>${escapeHtml(account.email)}</td>
+          <td class="password">${escapeHtml(access)}</td>
+          <td>${new Date(account.addedAt * 1000).toLocaleString()}</td>
+          <td><button class="danger" type="button">Delete</button></td>
+        `;
+        row.querySelector("button").addEventListener("click", () => deleteAccount(account.email));
+        if (account.outlook) {
+          const connect = document.createElement("button");
+          connect.type = "button";
+          connect.className = "secondary";
+          connect.textContent = "Connect";
+          connect.addEventListener("click", () => connectOutlook(account.email));
+          row.lastElementChild.append(connect);
         }
-        accountsBody.innerHTML = "";
-        accounts = [];
-        let rowNo = 0;
-        document.getElementById("accounts-total").textContent = String(snapshot.size);
-        snapshot.forEach((accountDoc) => {
-          rowNo++;
-          const account = accountDoc.data();
-          if (account.email) accounts.push(account.email);
-          const row = document.createElement("tr");
-          row.innerHTML = `
-            <td class="email"><span class="acct-no">${rowNo}</span>${escapeHtml(account.email || "")}</td>
-            <td class="password">${maskPassword(account.appPassword || "")}</td>
-            <td>${formatDate(account.addedAt)}</td>
-            <td><button class="danger" type="button">Delete</button></td>
-          `;
-          row.querySelector("button").addEventListener("click", () => deleteAccount(accountDoc.id, account.email));
-          if (isOutlook(account.email)) {
-            const cell = row.querySelector(".password");
-            cell.dataset.outlook = account.email;
-            cell.textContent = "Microsoft: checking...";
-            showOutlookStatus(cell, account.email);
-            const connect = document.createElement("button");
-            connect.type = "button";
-            connect.className = "secondary";
-            connect.textContent = "Connect";
-            connect.addEventListener("click", () => connectOutlook(account.email));
-            row.lastElementChild.append(connect);
-          }
-          accountsBody.appendChild(row);
-        });
-      }, (error) => {
-        accountsBody.innerHTML = '<tr><td class="empty" colspan="4">Unable to load accounts.</td></tr>';
-        appStatus.textContent = error.message;
+        accountsBody.appendChild(row);
       });
     }
 
-    async function deleteAccount(id, email) {
+    async function deleteAccount(email) {
       if (!confirm(`Delete ${email}?`)) return;
       appStatus.textContent = "Deleting account...";
       try {
-        await deleteDoc(doc(db, "accounts", id));
+        await adminApi({ action: "delete", email });
+        await loadAccounts();
         appStatus.textContent = "Account deleted";
       } catch (error) {
         appStatus.textContent = `Failed to delete account: ${error.message}`;
       }
     }
 
-    function maskPassword(value) {
-      const clean = String(value).replace(/\s+/g, "");
-      if (!clean) return "";
-      return `${escapeHtml(clean.slice(0, 4))}********${escapeHtml(clean.slice(-4))}`;
-    }
-
-    function formatDate(timestamp) {
-      if (!timestamp || !timestamp.toDate) return "Pending";
-      return timestamp.toDate().toLocaleString();
-    }
-
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char]));
     }
 
-    if (sessionStorage.getItem("otpAdminUnlocked") === "1") showApp();
+    // Still logged in from before? Otherwise the login form stays.
+    loadAccounts().catch(() => {});
   </script>
 </body>
 </html>
