@@ -79,7 +79,7 @@ if ($action === 'delete') {
 if ($action === 'password') {
     if (!password_verify((string)($body['current'] ?? ''), adminPasswordHash())) failWith('Current password is incorrect', 400);
     $new = (string)($body['new'] ?? '');
-    if (strlen($new) < 12 || strlen($new) > 72) failWith('Use 12 to 72 characters for the new password', 400);
+    if (strlen($new) < 8 || strlen($new) > 72) failWith('Use 8 to 72 characters for the new password', 400);
     $hash = password_hash($new, PASSWORD_BCRYPT);
     if (!writePrivateFile(OTP_TOKEN_DIR . '/admin-hash', $hash)) failWith('The new password could not be saved');
     startAdminSession();
