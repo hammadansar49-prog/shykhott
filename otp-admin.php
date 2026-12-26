@@ -54,7 +54,7 @@ if ($action === 'list') {
             'addedAt' => $account['addedAt']
         ];
     }
-    respond(['status' => 'ok', 'accounts' => $list]);
+    respond(['status' => 'ok', 'accounts' => $list, 'clientId' => savedClientId()]);
 }
 
 if ($action === 'add') {
@@ -73,6 +73,21 @@ if ($action === 'delete') {
         unset($accounts[$email]);
     });
     if (hasMicrosoftToken($email)) unlink(tokenFile($email));
+    respond(['status' => 'ok']);
+}
+
+if ($action === 'client-id') {
+    $clientId = strtolower(trim((string)($body['clientId'] ?? '')));
+    if (!preg_match('/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/', $clientId)) {
+        failWith('Ye client ID sahi nahi. Overview page se "Application (client) ID" copy karein.', 400);
+    }
+    // Ask Microsoft before saving, so a wrong ID is caught here and not at Connect.
+    [$status, $device] = microsoftPost('/devicecode', ['client_id' => $clientId, 'scope' => OTP_MS_SCOPE]);
+    if (empty($device['device_code'])) {
+        failWith('Microsoft ne ye ID qabool nahi ki. Step 2 mein "personal Microsoft accounts" wala option check karein. Microsoft: '
+            . strtok($device['error_description'] ?? "HTTP $status", "\r\n"), 400);
+    }
+    if (!writePrivateFile(OTP_TOKEN_DIR . '/ms-client-id', $clientId)) failWith('The client ID could not be saved');
     respond(['status' => 'ok']);
 }
 

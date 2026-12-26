@@ -38,6 +38,9 @@ if ($action === 'poll') {
         if ($error === 'authorization_pending' || $error === 'slow_down') respond(['status' => 'pending']);
         if ($error === 'expired_token') failWith('The sign-in code expired. Click Connect again.', 400);
         if ($error === 'authorization_declined') failWith('The sign-in was declined.', 400);
+        if (strpos($token['error_description'] ?? '', 'AADSTS7000218') !== false) {
+            failWith('Microsoft setup ka step 3 baqi hai: "Allow public client flows" ko Yes kar ke Save karein, phir Connect dabayein.', 400);
+        }
         failWith('Microsoft sign-in failed: ' . ($token['error_description'] ?? "HTTP $status"));
     }
 

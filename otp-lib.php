@@ -214,10 +214,15 @@ function fetchOutlookMessages($email) {
 // Outlook/Hotmail no longer accepts passwords or app passwords over IMAP. The admin
 // signs in once (device code); after that the saved refresh token is used.
 
+// Saved from the admin panel; ms-config.php is the fallback. Empty when not set up.
+function savedClientId() {
+    $file = OTP_TOKEN_DIR . '/ms-client-id';
+    return trim(is_file($file) ? file_get_contents($file) : ((require __DIR__ . '/ms-config.php')['clientId'] ?? ''));
+}
+
 function microsoftClientId() {
-    $config = require __DIR__ . '/ms-config.php';
-    $clientId = trim($config['clientId'] ?? '');
-    if ($clientId === '') failWith('Outlook/Hotmail is not set up yet: add the Microsoft client ID in ms-config.php');
+    $clientId = savedClientId();
+    if ($clientId === '') failWith('Outlook/Hotmail is not set up yet: the admin must add the Microsoft client ID in the admin panel');
     return $clientId;
 }
 

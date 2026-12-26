@@ -22,6 +22,7 @@
     .acct-count{margin:4px 0 10px;font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em}.acct-count strong{color:#FFD700;font-size:18px;margin-left:4px}.acct-no{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;margin-right:12px;padding:0 6px;border-radius:9px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.35);color:#FFD700;font-size:12px;font-weight:900}
     table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:14px 10px;text-align:left;vertical-align:middle}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em}td{font-size:14px}.status{min-height:24px;margin-top:14px;color:var(--muted);font-size:13px;font-weight:700}
     td button+button{margin-left:8px}.ms-code{display:block;margin:10px 0;font:900 28px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--gold)}#ms-connect{margin-bottom:18px;padding:16px;border:1px solid rgba(255,215,0,.35);border-radius:14px;font-size:14px;line-height:1.6}#ms-connect a{color:var(--gold);font-weight:900}
+    #ms-setup{margin-bottom:18px;padding:16px;border:1px solid rgba(255,215,0,.35);border-radius:14px;font-size:14px;line-height:1.6}#ms-setup summary{cursor:pointer;font-weight:900;color:var(--gold)}#ms-setup ol{margin:14px 0;padding-left:22px}#ms-setup li{margin-bottom:16px}#ms-setup li a{display:inline-block;margin-top:8px;padding:9px 14px;border:1px solid rgba(255,215,0,.35);border-radius:11px;color:var(--gold);font-weight:900;text-decoration:none}
     .hide{display:none!important}.email{font-weight:900}.password{font-family:ui-monospace,Consolas,monospace;color:#d8d8d8}.empty{text-align:center;color:var(--muted);padding:28px}.top-actions{display:flex;gap:10px;align-items:center}
     .modal-backdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(10px)}
     .modal-backdrop.flex{display:flex}.modal-panel{position:relative;width:min(720px,100%);max-height:calc(100vh - 36px);overflow:auto}.modal-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:14px;background:#1a1a1a;color:#fff;border:1px solid rgba(255,255,255,.16);font-size:24px;line-height:1;z-index:2}
@@ -101,6 +102,26 @@
         </div>
         <button id="add-account" type="submit">Add account</button>
       </form>
+      <details id="ms-setup">
+        <summary>Outlook/Hotmail setup: <span id="ms-setup-state">checking...</span></summary>
+        <p>Ye setup sirf ek dafa hota hai. Phir saare Outlook/Hotmail accounts Connect button se chalenge. Computer par karna aasan hai.</p>
+        <ol>
+          <li><strong>Microsoft par login karein.</strong> Shop ka Microsoft account use karein. Agar Microsoft kahe ke pehle Azure account banayein, to wo bana kar yahan wapas aayein.<br>
+            <a href="https://entra.microsoft.com/" target="_blank" rel="noopener">1. Microsoft login kholein</a></li>
+          <li><strong>App register karein.</strong> Name mein <strong>shykhott</strong> likhein. "Supported account types" mein wo option chunein jis mein <strong>personal Microsoft accounts</strong> likha ho. Baqi khali chhor kar <strong>Register</strong> dabayein.<br>
+            <a href="https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade" target="_blank" rel="noopener">2. Register page kholein</a></li>
+          <li><strong>Sign-in ki ijazat dein.</strong> Apni app <strong>shykhott</strong> kholein, <strong>Authentication</strong> mein jayein, <strong>Allow public client flows</strong> ko <strong>Yes</strong> karein aur <strong>Save</strong> dabayein.<br>
+            <a href="https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade" target="_blank" rel="noopener">3. Apni apps kholein</a></li>
+          <li><strong>Client ID copy karein.</strong> Usi app ke <strong>Overview</strong> page par <strong>Application (client) ID</strong> ke saath copy ka button hai. Client secret ki zaroorat nahi.</li>
+          <li><strong>ID neeche paste kar ke Save dabayein.</strong> Phir har Outlook account par <strong>Connect</strong> dabayein.</li>
+        </ol>
+        <form id="client-id-form">
+          <label for="client-id">Application (client) ID</label>
+          <input id="client-id" type="text" autocomplete="off" spellcheck="false" placeholder="12345678-abcd-1234-abcd-123456789abc" required>
+          <button type="submit">Save client ID</button>
+        </form>
+        <div id="client-id-status" class="status" role="status" aria-live="polite"></div>
+      </details>
       <div id="ms-connect" class="hide" role="status" aria-live="polite"></div>
       <div class="acct-count">Total accounts: <strong id="accounts-total">0</strong></div>
       <div style="overflow:auto">
@@ -219,11 +240,44 @@
       document.getElementById("app-password").required = !outlook;
     }
 
+    const setup = document.getElementById("ms-setup");
+    let clientId = null;
+
+    // Opens the steps by itself while the client ID is missing.
+    function showClientId(value) {
+      if (value === clientId) return;
+      clientId = value;
+      setup.open = !value;
+      document.getElementById("client-id").value = value;
+      document.getElementById("ms-setup-state").textContent = value ? "done" : "client ID missing";
+    }
+
+    document.getElementById("client-id-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = document.getElementById("client-id-status");
+      status.textContent = "Microsoft se check ho raha hai...";
+      try {
+        await adminApi({ action: "client-id", clientId: document.getElementById("client-id").value });
+        await loadAccounts();
+        setup.open = true;
+        status.textContent = "Client ID save ho gayi. Ab Outlook account par Connect dabayein.";
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+
     let connectRun = 0;
     async function connectOutlook(email) {
+      if (!clientId) {
+        setup.open = true;
+        document.getElementById("client-id-status").textContent = `${email} connect karne se pehle upar wale steps poore karein.`;
+        setup.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
       const run = ++connectRun; // a newer Connect click stops the older one
       const box = document.getElementById("ms-connect");
       box.classList.remove("hide");
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
       box.textContent = "Starting Microsoft sign-in...";
       try {
         const start = await outlookApi({ action: "start", email });
@@ -267,7 +321,8 @@
     });
 
     async function loadAccounts() {
-      const { accounts } = await adminApi({ action: "list" });
+      const { accounts, clientId: savedId } = await adminApi({ action: "list" });
+      showClientId(savedId);
       login.classList.add("hide");
       appShell.classList.remove("hide");
       document.getElementById("accounts-total").textContent = String(accounts.length);

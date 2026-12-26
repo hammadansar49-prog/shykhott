@@ -59,9 +59,8 @@ For each Gmail inbox:
 
 For Outlook/Hotmail inboxes (Microsoft no longer accepts passwords or app passwords over IMAP):
 
-1. Once: at https://entra.microsoft.com open App registrations > New registration. For supported account types choose one that includes personal Microsoft accounts. Under Authentication, set "Allow public client flows" to Yes.
-2. Put the Application (client) ID in `ms-config.php` and upload it with `otp-lib.php`, `otp-fetch.php`, `otp-outlook.php`, `otp-health.php`, `admin.html` and `index.html`.
-3. For each account: click Connect in the admin panel, open the Microsoft link, enter the code and sign in to that mailbox.
+1. Once: open "Outlook/Hotmail setup" in the admin panel, follow the steps and save the client ID.
+2. For each account: click Connect, open the Microsoft link, enter the code and sign in to that mailbox.
 
 Sign-ins are saved in `otp-private`, one level above the website folder. `/otp-health.php` shows whether the client ID and that folder are ready. The Node versions (`local-otp-server.js`, `functions/`) do not support Microsoft sign-in.
 
