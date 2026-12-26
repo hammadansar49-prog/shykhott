@@ -59,11 +59,13 @@ For each Gmail inbox:
 - The Gmail account must have 2-Step Verification enabled.
 - Use a Gmail App Password, not the normal mailbox password.
 
-For Outlook/Hotmail inboxes:
+For Outlook/Hotmail inboxes (Microsoft no longer accepts passwords or app passwords over IMAP):
 
-- The system auto-detects Outlook/Hotmail from the email domain.
-- IMAP host is `outlook.office365.com` on port `993` with SSL.
-- Use an Outlook/Hotmail app password when 2-Step Verification is enabled. Normal passwords may be blocked by Microsoft security settings.
+1. Once: at https://entra.microsoft.com open App registrations > New registration. For supported account types choose one that includes personal Microsoft accounts. Under Authentication, set "Allow public client flows" to Yes.
+2. Put the Application (client) ID in `ms-config.php` and upload it with `otp-lib.php`, `otp-fetch.php`, `otp-outlook.php`, `otp-health.php`, `admin.html` and `index.html`.
+3. For each account: click Connect in the admin panel, open the Microsoft link, enter the code and sign in to that mailbox.
+
+Sign-ins are saved in `otp-private`, one level above the website folder. `/otp-health.php` shows whether the client ID and that folder are ready. The Node versions (`local-otp-server.js`, `functions/`) do not support Microsoft sign-in.
 
 ## Security Notes
 

@@ -3035,6 +3035,16 @@
               statusBox.innerHTML = 'No Netflix code found yet. Request a code from Netflix, then try again.';
             } else if (data.status === 'needs_code_request') {
               statusBox.innerHTML = '<span class="otp-modal-error">Netflix email has Get Code button, but no code yet. Request code from Netflix, then try again.</span>';
+            } else if (data.status === 'code_link' && data.codeLink) {
+              if (otpDismissTimer) clearTimeout(otpDismissTimer);
+              statusBox.innerHTML = `<div class="otp-result-label otp-code-type">Household code</div>
+                <p class="otp-result-email">For <strong>${escapeOtpText(email)}</strong></p>
+                <p class="otp-reset-text" style="margin-bottom: 14px">Netflix shows this code on its own page. Open it, then enter the code on your device.</p>
+                <a href="${escapeOtpText(data.codeLink)}" target="_blank" rel="noopener" class="otp-reset-btn" id="otpCodeLinkBtn">Open code page</a>
+                <div class="otp-timer" id="otpTimerLine"></div>
+                ${OTP_BACK_BTN}`;
+              startOtpCountdown(data.receivedAt, document.getElementById('otpTimerLine'));
+              showOtpResultScreen('otpCodeLinkBtn');
             } else if (data.status === 'reset_link' && data.resetLink) {
               if (otpDismissTimer) clearTimeout(otpDismissTimer);
               statusBox.innerHTML = `<div class="otp-result-label">Reset requested</div>
